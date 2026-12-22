@@ -985,6 +985,80 @@
     ]
   },
   {
+    "id": "rec_takbir_intiqal",
+    "isDefaultVariant": true,
+    "titleBM": "Takbir Intiqal — Allahu Akbar (Peralihan Gerakan)",
+    "titleEN": "Transition Takbir — Allahu Akbar (Between Movements)",
+    "khushukNoteBM": "Setiap kali berpindah gerakan (menunduk ke rukuk, turun ke sujud, duduk antara dua sujud, bangkit ke rakaat seterusnya atau duduk tasyahhud), ucapkan \"Allahu Akbar\" — kecuali ketika bangkit daripada rukuk (i'tidal) yang dibaca \"Sami'allahu liman hamidah\" (Sahih al-Bukhari 789).",
+    "khushukNoteEN": "Whenever transitioning between movements (bowing into ruku', going down to sujud, rising to sit, or standing up for the next rak'ah), say \"Allahu Akbar\" — except when rising from ruku' (i'tidal), where \"Sami'allahu liman hamidah\" is said instead (Sahih al-Bukhari 789).",
+    "fullArabic": "اللَّهُ أَكْبَرُ",
+    "transliteration": "Allāhu Akbar",
+    "fullTranslationBM": "Allah Maha Besar.",
+    "fullTranslationEN": "Allah is the Greatest.",
+    "sourceCitation": "Sahih al-Bukhari 789 — riwayat Abu Hurairah r.a. bahawa Nabi SAW bertakbir setiap kali turun dan bangkit dalam seluruh solat (kecuali bangkit daripada rukuk).",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbir intiqal (\"Allahu Akbar\") ketika berpindah antara rukun (kecuali bangkit dari rukuk) adalah sunat hai'at; meninggalkannya tidak membatalkan solat dan tidak memerlukan Sujud Sahwi.",
+        "summaryEN": "The transition takbir (\"Allahu Akbar\") when moving between pillars (except rising from ruku') is a sunat hai'at; omitting it neither invalidates the prayer nor requires Sujud Sahwi.",
+        "sourceCitation": "Sahih al-Bukhari 789; al-Fiqh al-Manhaji (Mazhab Syafi'i); Pejabat Mufti Wilayah Persekutuan — hukum takbir intiqal.",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbir intiqal ketika berpindah antara rukun adalah sunat; meninggalkannya tidak membatalkan solat dan tidak mewajibkan Sujud Sahwi.",
+        "summaryEN": "The transition takbir between pillars is sunnah; omitting it does not invalidate the prayer or require Sujud Sahwi.",
+        "sourceCitation": "Sahih al-Bukhari 789; Nur al-Idah / Maraqi al-Falah (Hanafi) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbir intiqal antara gerakan solat (kecuali bangkit dari rukuk) adalah sunat; meninggalkannya tidak membatalkan solat.",
+        "summaryEN": "The transition takbir between prayer movements (except rising from ruku') is sunnah; omitting it does not invalidate the prayer.",
+        "sourceCitation": "Sahih al-Bukhari 789; Mukhtasar Khalil / al-Sharh al-Kabir (Maliki) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbir intiqal adalah wajib menurut pandangan mu'tamad mazhab Hanbali; jika tertinggal kerana lupa, ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The transition takbir is wajib in the relied-upon Hanbali position; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Sahih al-Bukhari 789; Zad al-Mustaqni' / al-Rawd al-Murbi' (Hanbali) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "اللَّهُ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Tuhan Yang Maha Esa yang diingati pada setiap perubahan gerakan.",
+        "contextualEN": "Allah, remembered through every movement of the prayer.",
+        "transliteration": "Allāhu",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 2,
+        "arabic": "أَكْبَرُ",
+        "literalBM": "Maha Besar",
+        "literalEN": "the Greatest",
+        "contextualBM": "Mengagungkan Allah agar hati kekal fokus dari satu postur ke postur seterusnya.",
+        "contextualEN": "Magnifying Allah to keep the heart centered from one posture to the next.",
+        "transliteration": "Akbar",
+        "rootArabic": "ك ب ر"
+      }
+    ]
+  },
+  {
     "id": "rec_iftitah_wajjahtu",
     "variantGroup": "doa_iftitah",
     "isDefaultVariant": true,
@@ -7438,6 +7512,99 @@
         "summaryBM": "Salam pertama adalah rukun qauli terakhir; salam kedua adalah sunat.",
         "summaryEN": "The first salam is the final verbal pillar; the second salam is sunnah.",
         "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "السَّلَامُ",
+        "literalBM": "Kesejahteraan",
+        "literalEN": "Peace",
+        "contextualBM": "Salam penutup solat.",
+        "contextualEN": "The closing salutation of prayer.",
+        "transliteration": "s-salāmu",
+        "rootArabic": "س ل م"
+      },
+      {
+        "position": 2,
+        "arabic": "عَلَيْكُمْ",
+        "literalBM": "ke atas kamu",
+        "literalEN": "upon you",
+        "contextualBM": "Kesejahteraan untuk semua.",
+        "contextualEN": "Peace upon all.",
+        "transliteration": "ʿalaykum"
+      },
+      {
+        "position": 3,
+        "arabic": "وَرَحْمَةُ",
+        "literalBM": "dan rahmat",
+        "literalEN": "and mercy",
+        "contextualBM": "Rahmat Allah.",
+        "contextualEN": "Mercy of Allah.",
+        "transliteration": "wa raḥmatu",
+        "rootArabic": "ر ح م"
+      },
+      {
+        "position": 4,
+        "arabic": "اللَّهِ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Rahmat daripada Allah.",
+        "contextualEN": "Mercy from Allah.",
+        "transliteration": "llāhi",
+        "rootArabic": "أ ل ه"
+      }
+    ]
+  },
+  {
+    "id": "rec_salam_kedua",
+    "isDefaultVariant": true,
+    "titleBM": "Salam Kedua — Menoleh ke Kiri",
+    "titleEN": "Second Salam — Turning to the Left",
+    "khushukNoteBM": "Tolehkan muka ke sebelah kiri sambil mengucapkan salam penutup, mendoakan kesejahteraan dan rahmat Allah ke atas malaikat dan orang-orang beriman di sebelah kiri anda.",
+    "khushukNoteEN": "Turn your face to the left while offering the closing greeting of peace and mercy upon the angels and believers to your left.",
+    "fullArabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+    "transliteration": "As-salāmu ʿalaykum wa raḥmatullāh",
+    "fullTranslationBM": "Kesejahteraan dan rahmat Allah ke atas kamu.",
+    "fullTranslationEN": "May peace and the mercy of Allah be upon you.",
+    "sourceCitation": "Sunan an-Nasa'i 1325; Sunan Abi Dawud 996; Sahih Muslim 582 — salam ke kanan dan ke kiri riwayat Ibnu Mas'ud r.a.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam kedua sambil menoleh ke kiri adalah sunat hai'at; solat sudah sah dengan salam pertama, tetapi salam kedua menyempurnakan sunnah Nabi SAW.",
+        "summaryEN": "The second salam while turning to the left is a sunat hai'at; the prayer is already valid with the first salam, while the second completes the prophetic practice.",
+        "sourceCitation": "Sahih Muslim 582; Sunan an-Nasa'i 1325; al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam kedua ke kiri adalah sunat muakkad bagi menyempurnakan penutup solat mengikut amalan Nabi SAW.",
+        "summaryEN": "The second salam to the left is an emphasized sunnah completing the close of prayer per prophetic practice.",
+        "sourceCitation": "Sahih Muslim 582; Nur al-Idah / Maraqi al-Falah (Hanafi) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Dalam mazhab Maliki, imam dan munfarid lazimnya mencukupkan satu salam ke kanan; makmum menambah salam kedua ke kiri untuk menjawab salam imam dan jemaah di kirinya.",
+        "summaryEN": "In the Maliki school, the imam and solo worshipper normally conclude with a single salam to the right; a follower (ma'mum) adds the second salam to the left if others are present.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir (Maliki) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Kedua-dua salam (kanan dan kiri) adalah rukun qauli dalam solat fardhu menurut pandangan mu'tamad mazhab Hanbali.",
+        "summaryEN": "Both salams (to the right and to the left) are a verbal pillar in obligatory prayer according to the relied-upon Hanbali view.",
+        "sourceCitation": "Sahih Muslim 582; Sunan an-Nasa'i 1325; Zad al-Mustaqni' / al-Rawd al-Murbi' (Hanbali) — bab Sifat al-Salat.",
         "verificationStatus": "draft"
       }
     },

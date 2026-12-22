@@ -7,6 +7,7 @@ import {
   Clock,
   Layers,
   ListOrdered,
+  PlayCircle,
   X,
 } from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
@@ -21,6 +22,7 @@ import {
 import type { FiqhRule, KhushukDataset, MazhabId } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
+import { PrayerSimulator } from './PrayerSimulator.js';
 import { WordExplorer } from './WordExplorer.js';
 
 const LazyPostureViewport3D = lazy(() => import('./PostureViewport3D.js'));
@@ -53,6 +55,7 @@ export function SolatFlow({
   onInspectRule,
 }: SolatFlowProps) {
   const [tocOpen, setTocOpen] = useState(false);
+  const [flowMode, setFlowMode] = useState<'guide' | 'simulate'>('guide');
   const [postureMode, setPostureMode] = useState<'2d' | '3d'>('2d');
   const [prayerCategory, setPrayerCategory] = useState<'fardhu' | 'sunnah'>(() => {
     const matched = dataset.prayers.find((p) => p.id === activePrayerId);
@@ -175,15 +178,52 @@ export function SolatFlow({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setTocOpen((v) => !v)}
-            aria-expanded={tocOpen}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
-          >
-            <ListOrdered className="h-4 w-4 text-teal-700" />
-            <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="inline-flex rounded-xl bg-teal-50/90 p-1 text-xs font-bold ring-1 ring-teal-200"
+              role="group"
+              aria-label={language === 'bm' ? 'Mod aliran solat' : 'Solat flow mode'}
+            >
+              <button
+                type="button"
+                onClick={() => setFlowMode('guide')}
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 transition ${
+                  flowMode === 'guide'
+                    ? 'bg-teal-700 text-white shadow-sm'
+                    : 'text-teal-900 hover:bg-teal-100/70'
+                }`}
+              >
+                {language === 'bm' ? 'Panduan Langkah' : 'Step Guide'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFlowMode('simulate');
+                  setTocOpen(false);
+                }}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                  flowMode === 'simulate'
+                    ? 'bg-teal-700 text-white shadow-sm'
+                    : 'text-teal-900 hover:bg-teal-100/70'
+                }`}
+              >
+                <PlayCircle className="h-3.5 w-3.5" />
+                <span>{language === 'bm' ? 'Simulasi Bacaan' : 'Recitation Simulator'}</span>
+              </button>
+            </div>
+
+            {flowMode === 'guide' && (
+              <button
+                type="button"
+                onClick={() => setTocOpen((v) => !v)}
+                aria-expanded={tocOpen}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
+              >
+                <ListOrdered className="h-4 w-4 text-teal-700" />
+                <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex snap-x gap-2 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap sm:overflow-visible sm:pb-0">
@@ -219,7 +259,16 @@ export function SolatFlow({
         </div>
       </div>
 
-      {!selectedPrayer || !currentEntry ? null : (
+      {!selectedPrayer || !currentEntry ? null : flowMode === 'simulate' ? (
+        <PrayerSimulator
+          dataset={dataset}
+          prayer={selectedPrayer}
+          language={language}
+          activeMazhab={activeMazhab}
+          showTransliteration={showTransliteration}
+          onInspectRule={onInspectRule}
+        />
+      ) : (
         <>
           {/* Jumpable Visual Table of Contents (Bottom Sheet on Phone, Inline Card on Desktop) */}
           {tocOpen && (

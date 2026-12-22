@@ -219,5 +219,12 @@ describe('Phase 2 MVP Web App UI', () => {
     await user.click(screen.getByRole('button', { name: /Tanda Buku \(1\)/i }));
     await user.click(screen.getByRole('button', { name: /\[Pratonton\] Postur Tunduk \(Ruku'\)/i }));
     expect(await screen.findByText(/Langkah 2 \//i)).toBeInTheDocument();
+
+    // Switch to Recitation Simulator mode and step through spoken cues
+    await user.click(screen.getByRole('button', { name: /Simulasi Bacaan/i }));
+    expect(screen.getByTestId('prayer-simulator')).toBeInTheDocument();
+    expect(screen.getByText(/Simulasi Bacaan Solat Penuh/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Bacaan Seterusnya/i }));
+    expect(screen.getByText(/2 \/ 7/i)).toBeInTheDocument();
   });
 });
