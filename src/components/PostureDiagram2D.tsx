@@ -24,11 +24,11 @@ interface PostureSpec {
 
 function normalizeDiagramKey(diagramRef: string): string {
   const lower = diagramRef.toLowerCase();
+  if (lower.includes('tasyahhud') || lower.includes('tahiyat')) return 'tasyahhud';
+  if (lower.includes('julus') || lower.includes('duduk')) return 'julus';
   if (lower.includes('ruku')) return 'ruku';
   if (lower.includes('sujud')) return 'sujud';
-  if (lower.includes('tasyahhud') || lower.includes('tahiyat')) return 'tasyahhud';
   if (lower.includes('itidal') || lower.includes('iktidal')) return 'itidal';
-  if (lower.includes('julus') || lower.includes('duduk')) return 'julus';
   return 'qiyam';
 }
 

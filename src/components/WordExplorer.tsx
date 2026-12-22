@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AlertTriangle, Bookmark, Sparkles, Volume2 } from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
+import {
+  computeAudioSyncCoverage,
+  findActiveTokenPositionAtMs,
+  getTokenSeekSeconds,
+} from '../engine/audioSyncEngine.js';
 import type { FiqhRule, Recitation, WordToken } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 
@@ -29,12 +34,15 @@ export function WordExplorer({
   const [selectedTokenPos, setSelectedTokenPos] = useState<number | null>(
     activeRecitation?.tokens[0]?.position ?? null
   );
+  const [audioSyncedPos, setAudioSyncedPos] = useState<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   if (!activeRecitation) {
     return null;
   }
 
   const syafiiRule = activeRecitation.rulesByMazhab.syafii;
+  const syncCoverage = computeAudioSyncCoverage(activeRecitation.tokens);
   const activeToken: WordToken | undefined = activeRecitation.tokens.find(
     (t) => t.position === selectedTokenPos
   );
@@ -43,6 +51,25 @@ export function WordExplorer({
   const handleVariantChange = (nextRec: Recitation) => {
     setSelectedVariantId(nextRec.id);
     setSelectedTokenPos(nextRec.tokens[0]?.position ?? null);
+    setAudioSyncedPos(null);
+  };
+
+  const handleAudioTimeUpdate = () => {
+    if (!audioRef.current || !syncCoverage.isWordSyncAvailable) return;
+    const ms = Math.round(audioRef.current.currentTime * 1000);
+    const matchedPos = findActiveTokenPositionAtMs(activeRecitation.tokens, ms);
+    setAudioSyncedPos(matchedPos);
+    if (matchedPos !== null) {
+      setSelectedTokenPos(matchedPos);
+    }
+  };
+
+  const handleChipClick = (token: WordToken) => {
+    setSelectedTokenPos(token.position);
+    const seekSec = getTokenSeekSeconds(token);
+    if (seekSec !== null && audioRef.current && activeRecitation.audioUrl) {
+      audioRef.current.currentTime = seekSec;
+    }
   };
 
   const khushukNote =
@@ -154,17 +181,29 @@ export function WordExplorer({
         </p>
       </div>
 
-      {/* Phrase-Level Verified Human Audio (Strict Zero AI TTS Policy) */}
+      {/* Phrase & Word-Level Synced Verified Human Audio (Strict Zero AI TTS Policy) */}
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
         <Volume2 className="h-4 w-4 text-teal-700" />
         {activeRecitation.audioUrl ? (
-          <audio
-            controls
-            preload="none"
-            src={activeRecitation.audioUrl}
-            className="h-8 flex-1"
-            aria-label={language === 'bm' ? 'Audio bacaan manusia disahkan' : 'Verified human recitation audio'}
-          />
+          <>
+            <audio
+              ref={audioRef}
+              controls
+              preload="none"
+              src={activeRecitation.audioUrl}
+              onTimeUpdate={handleAudioTimeUpdate}
+              onEnded={() => setAudioSyncedPos(null)}
+              className="h-8 flex-1"
+              aria-label={language === 'bm' ? 'Audio bacaan manusia disahkan' : 'Verified human recitation audio'}
+            />
+            {syncCoverage.isWordSyncAvailable && (
+              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
+                {language === 'bm'
+                  ? `Segerak Kata ${syncCoverage.coveragePercent}%`
+                  : `Word Sync ${syncCoverage.coveragePercent}%`}
+              </span>
+            )}
+          </>
         ) : (
           <span className="text-xs text-slate-500">
             {language === 'bm'
@@ -185,15 +224,18 @@ export function WordExplorer({
         <div dir="rtl" className="flex flex-wrap gap-2">
           {activeRecitation.tokens.map((token) => {
             const isSelected = token.position === activeToken?.position;
+            const isAudioSynced = token.position === audioSyncedPos;
             return (
               <button
                 key={token.position}
                 type="button"
-                onClick={() => setSelectedTokenPos(token.position)}
+                onClick={() => handleChipClick(token)}
                 className={`group flex flex-col items-center rounded-xl border px-3 py-2 transition ${
-                  isSelected
-                    ? 'border-teal-600 bg-teal-50 ring-2 ring-teal-500/20'
-                    : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50'
+                  isAudioSynced
+                    ? 'arabic-audio-synced'
+                    : isSelected
+                      ? 'arabic-chip-active border-teal-600 bg-teal-50 ring-2 ring-teal-500/20'
+                      : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50'
                 }`}
               >
                 <span

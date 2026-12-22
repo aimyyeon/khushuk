@@ -1,6 +1,18 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+
+vi.mock('@react-three/fiber', () => ({
+  Canvas: ({ children }: { children?: unknown }) => (
+    <div data-testid="r3f-canvas">{children as never}</div>
+  ),
+  useFrame: () => {},
+}));
+
+vi.mock('@react-three/drei', () => ({
+  ContactShadows: () => null,
+  OrbitControls: () => null,
+}));
 import { App } from '../src/App.js';
 import { createKhushukDb, type KhushukDatabase } from '../src/db/khushukDb.js';
 import {
@@ -107,5 +119,34 @@ describe('Phase 2 MVP Web App UI', () => {
     // Answer the first question and wait for retention update to persist
     await user.click(screen.getByRole('button', { name: /Rukun \(Wajib/i }));
     expect(await screen.findByRole('button', { name: /Soalan Seterusnya/i })).toBeInTheDocument();
+  });
+
+  it('lazy-loads the Phase 3 3D Posture Engine with gender toggles and 7 Sujud markers', async () => {
+    const user = userEvent.setup();
+    const db = makeTestDb();
+    const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
+
+    render(<App db={db} initialBundle={previewBundle} />);
+
+    // Open Solat Walkthrough and jump to Sujud (step index 2)
+    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
+    await user.click(screen.getByRole('button', { name: /Seterusnya/i }));
+    await user.click(screen.getByRole('button', { name: /Seterusnya/i }));
+
+    // Switch Visual Mode from 2D SVG to lazy-loaded 3D Engine
+    await user.click(screen.getByRole('button', { name: /3D Engine/i }));
+
+    expect(
+      await screen.findByText(/Enjin Postur 3D \(Manekin Tanpa Wajah\)/i, {}, { timeout: 10000 })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/7 Titik Sentuhan Sujud/i)).toBeInTheDocument();
+
+    // Toggle gender posture to Female and verify Syafi'i kinematic note updates
+    await user.click(screen.getByRole('button', { name: /^Wanita$/i }));
+    expect(screen.getByText(/Wanita \(Mazhab Syafi'i\)/i)).toBeInTheDocument();
+
+    // Select Sujud grounding point #7
+    await user.click(screen.getByRole('button', { name: '#7' }));
+    expect(screen.getByText(/Titik 7: Perut Jari Kaki Kiri/i)).toBeInTheDocument();
   });
 });

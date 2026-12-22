@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Box,
   ChevronLeft,
   ChevronRight,
   Clock,
+  Layers,
   ListOrdered,
 } from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
@@ -15,6 +17,8 @@ import type { FiqhRule, KhushukDataset } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
 import { WordExplorer } from './WordExplorer.js';
+
+const LazyPostureViewport3D = lazy(() => import('./PostureViewport3D.js'));
 
 export interface SolatFlowProps {
   dataset: KhushukDataset;
@@ -42,6 +46,7 @@ export function SolatFlow({
   onInspectRule,
 }: SolatFlowProps) {
   const [tocOpen, setTocOpen] = useState(false);
+  const [postureMode, setPostureMode] = useState<'2d' | '3d'>('2d');
 
   // MVP Phase 2 strictly scopes to Fardhu prayers
   const fardhuPrayers = useMemo(
@@ -275,13 +280,68 @@ export function SolatFlow({
         </div>
       </section>
 
-      {/* Main Content Grid: 2D SVG Posture Diagram + Word-by-Word Recitation Explorer */}
+      {/* Main Content Grid: 2D/3D Posture Engine + Word-by-Word Recitation Explorer */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <PostureDiagram2D
-            diagramRef={currentEntry.step.postureDiagram2D}
-            language={language}
-          />
+        <div className="space-y-3 lg:col-span-5">
+          <div
+            className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"
+            role="group"
+            aria-label={language === 'bm' ? 'Mod paparan postur' : 'Posture renderer mode'}
+          >
+            <span className="text-xs font-semibold text-slate-600">
+              {language === 'bm' ? 'Mod Visual:' : 'Visual Mode:'}
+            </span>
+            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setPostureMode('2d')}
+                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
+                  postureMode === '2d'
+                    ? 'bg-white text-teal-800 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>2D SVG</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPostureMode('3d')}
+                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
+                  postureMode === '3d'
+                    ? 'bg-white text-teal-800 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Box className="h-3.5 w-3.5" />
+                <span>3D Engine</span>
+              </button>
+            </div>
+          </div>
+
+          {postureMode === '2d' ? (
+            <PostureDiagram2D
+              diagramRef={currentEntry.step.postureDiagram2D}
+              language={language}
+            />
+          ) : (
+            <Suspense
+              fallback={
+                <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xs font-semibold text-slate-500">
+                  {language === 'bm'
+                    ? 'Memuatkan Enjin Postur 3D...'
+                    : 'Loading 3D Posture Engine...'}
+                </div>
+              }
+            >
+              <LazyPostureViewport3D
+                animationKey={currentEntry.step.model3DAnimationKey}
+                diagramRef={currentEntry.step.postureDiagram2D}
+                language={language}
+                genderNotes={currentEntry.effectiveSyafiiRule.genderNotes}
+              />
+            </Suspense>
+          )}
         </div>
 
         <div className="space-y-4 lg:col-span-7">
