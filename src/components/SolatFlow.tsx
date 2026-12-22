@@ -510,6 +510,7 @@ export function SolatFlow({
                     variants={variants}
                     language={language}
                     activeMazhab={activeMazhab}
+                    activePrayerId={selectedPrayer.id}
                     showTransliteration={showTransliteration}
                     isBookmarked={(recId) => isBookmarked('recitation', recId)}
                     onToggleBookmark={(recId) => onToggleBookmark('recitation', recId)}

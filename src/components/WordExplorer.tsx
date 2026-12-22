@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   Bookmark,
   ChevronLeft,
   ChevronRight,
@@ -13,6 +14,7 @@ import {
   findActiveTokenPositionAtMs,
   getTokenSeekSeconds,
 } from '../engine/audioSyncEngine.js';
+import { getVariantTabLabel, resolvePreferredVariantId } from '../engine/datasetLoader.js';
 import { resolveRuleForMazhab } from '../engine/mazhabResolver.js';
 import type { FiqhRule, MazhabId, Recitation, WordToken } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
@@ -21,6 +23,7 @@ export interface WordExplorerProps {
   variants: Recitation[];
   language: AppLanguage;
   activeMazhab: MazhabId;
+  activePrayerId?: string | null;
   showTransliteration: boolean;
   isBookmarked: (recitationId: string) => boolean;
   onToggleBookmark: (recitationId: string) => void;
@@ -31,12 +34,17 @@ export function WordExplorer({
   variants,
   language,
   activeMazhab,
+  activePrayerId,
   showTransliteration,
   isBookmarked,
   onToggleBookmark,
   onInspectRule,
 }: WordExplorerProps) {
-  const defaultVariant = variants.find((v) => v.isDefaultVariant) ?? variants[0];
+  const preferredVariantId = resolvePreferredVariantId(variants, activeMazhab, activePrayerId);
+  const defaultVariant =
+    variants.find((v) => v.id === preferredVariantId) ??
+    variants.find((v) => v.isDefaultVariant) ??
+    variants[0];
   const [selectedVariantId, setSelectedVariantId] = useState<string>(defaultVariant?.id ?? '');
   const activeRecitation =
     variants.find((v) => v.id === selectedVariantId) ?? defaultVariant;
@@ -46,6 +54,13 @@ export function WordExplorer({
   );
   const [audioSyncedPos, setAudioSyncedPos] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    setSelectedVariantId(preferredVariantId);
+    const nextRec = variants.find((v) => v.id === preferredVariantId) ?? variants[0];
+    setSelectedTokenPos(nextRec?.tokens[0]?.position ?? null);
+    setAudioSyncedPos(null);
+  }, [preferredVariantId, variants]);
 
   if (!activeRecitation) {
     return null;
@@ -111,7 +126,7 @@ export function WordExplorer({
           </h3>
           {variants.length > 1 && (
             <div className="mt-2 flex flex-wrap gap-1.5" role="tablist">
-              {variants.map((variant, idx) => (
+              {variants.map((variant) => (
                 <button
                   key={variant.id}
                   type="button"
@@ -124,7 +139,7 @@ export function WordExplorer({
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  {language === 'bm' ? `Varian ${idx + 1}` : `Variant ${idx + 1}`}
+                  {getVariantTabLabel(variant, language)}
                 </button>
               ))}
             </div>
@@ -363,6 +378,17 @@ export function WordExplorer({
             )}
           </div>
         )}
+      </div>
+
+      {/* Primary Textual Source Provenance Footer */}
+      <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
+        <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
+        <p className="min-w-0 flex-1">
+          <span className="font-semibold text-slate-700">
+            {language === 'bm' ? 'Sumber Bacaan:' : 'Textual Source:'}
+          </span>{' '}
+          {activeRecitation.sourceCitation}
+        </p>
       </div>
     </article>
   );

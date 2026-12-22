@@ -14,7 +14,7 @@
         "requiresTumaninah": false,
         "summaryBM": "Niat qasad melakukan solat fardhu tertentu di dalam hati ketika takbiratul ihram adalah rukun qalbi; tidak disyaratkan melafazkannya.",
         "summaryEN": "The intention (qasd) to perform the specified obligatory prayer in the heart at the opening takbir is a pillar of the heart; verbalising it is not required.",
-        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "sourceCitation": "Pejabat Mufti Wilayah Persekutuan, Irsyad al-Fatwa Siri ke-815; al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Niat.",
         "verificationStatus": "draft"
       },
       "hanafi": {
@@ -23,7 +23,7 @@
         "requiresTumaninah": false,
         "summaryBM": "Niat adalah syarat sah solat, bukan rukun; memadai di dalam hati dan disunatkan melafazkannya, dengan menentukan solat yang dilakukan.",
         "summaryEN": "Intention is a condition of validity, not a pillar; it suffices in the heart and verbalising it is recommended, while specifying the prayer being performed.",
-        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Niat.",
         "verificationStatus": "draft"
       },
       "maliki": {
@@ -32,7 +32,7 @@
         "requiresTumaninah": false,
         "summaryBM": "Niat qasad solat tertentu adalah rukun qalbi yang wajib disertakan pada takbiratul ihram.",
         "summaryEN": "The intention to perform the specified prayer is a pillar of the heart that must accompany the opening takbir.",
-        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Niat.",
         "verificationStatus": "draft"
       },
       "hanbali": {
@@ -41,11 +41,19 @@
         "requiresTumaninah": false,
         "summaryBM": "Niat adalah syarat sah solat, bukan rukun; dilakukan di dalam hati dan disunatkan melafazkannya.",
         "summaryEN": "Intention is a condition of validity, not a pillar; it is made in the heart and verbalising it is recommended.",
-        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Niat.",
         "verificationStatus": "draft"
       }
     },
-    "recitationIds": []
+    "recitationIds": [
+      "rec_niat",
+      "rec_niat_zohor",
+      "rec_niat_asar",
+      "rec_niat_maghrib",
+      "rec_niat_isyak",
+      "rec_niat_dhuha",
+      "rec_niat_tahajjud"
+    ]
   },
   {
     "id": "takbiratul_ihram",
@@ -192,7 +200,9 @@
       }
     },
     "recitationIds": [
-      "rec_iftitah"
+      "rec_iftitah_wajjahtu",
+      "rec_iftitah",
+      "rec_iftitah_baid"
     ]
   },
   {
@@ -242,18 +252,73 @@
       }
     },
     "recitationIds": [
+      "rec_taawwudh",
       "fatihah_1",
       "fatihah_2",
       "fatihah_3",
       "fatihah_4",
       "fatihah_5",
       "fatihah_6",
-      "fatihah_7"
+      "fatihah_7",
+      "rec_amin"
+    ]
+  },
+  {
+    "id": "bacaan_surah",
+    "order": 6,
+    "nameBM": "Membaca Surah",
+    "nameEN": "Reciting a Surah",
+    "arabicName": "قِرَاءَةُ السُّورَةِ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca surah selepas al-Fatihah pada dua rakaat pertama adalah sunat hai'ah; meninggalkannya tidak memerlukan Sujud Sahwi.",
+        "summaryEN": "Reciting a surah after al-Fatihah in the first two rak'ahs is a sunat hai'ah; omitting it does not require Sujud Sahwi.",
+        "sourceCitation": "Pejabat Mufti Wilayah Persekutuan, al-Kafi #1905; al-Majmu' Sharh al-Muhadhdhab; al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca surah atau sekurang-kurangnya tiga ayat selepas al-Fatihah pada dua rakaat pertama adalah wajib; kelalaian ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting a surah or at least three verses after al-Fatihah in the first two rak'ahs is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca surah selepas al-Fatihah pada dua rakaat pertama adalah sunat; tidak wajib.",
+        "summaryEN": "Reciting a surah after al-Fatihah in the first two rak'ahs is sunnah; it is not obligatory.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca surah selepas al-Fatihah pada dua rakaat pertama adalah sunat muakkad (mustahabb), bukan wajib.",
+        "summaryEN": "Reciting a surah after al-Fatihah in the first two rak'ahs is an emphasized sunnah (mustahabb), not obligatory.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "surah_ikhlas",
+      "surah_kawthar",
+      "surah_falaq",
+      "surah_nas"
     ]
   },
   {
     "id": "rukuk",
-    "order": 6,
+    "order": 7,
     "nameBM": "Rukuk",
     "nameEN": "Bowing (Ruku')",
     "arabicName": "الرُّكُوعُ",
@@ -298,12 +363,13 @@
       }
     },
     "recitationIds": [
-      "rec_rukuk"
+      "rec_rukuk",
+      "rec_rukuk_alt"
     ]
   },
   {
     "id": "itidal",
-    "order": 7,
+    "order": 8,
     "nameBM": "I'tidal",
     "nameEN": "Rising from Ruku' (I'tidal)",
     "arabicName": "الِاعْتِدَالُ",
@@ -348,12 +414,13 @@
       }
     },
     "recitationIds": [
-      "rec_itidal"
+      "rec_itidal",
+      "rec_itidal_alt"
     ]
   },
   {
     "id": "sujud",
-    "order": 8,
+    "order": 9,
     "nameBM": "Sujud",
     "nameEN": "Prostration (Sujud)",
     "arabicName": "السُّجُودُ",
@@ -404,12 +471,13 @@
       }
     },
     "recitationIds": [
-      "rec_sujud"
+      "rec_sujud",
+      "rec_sujud_alt"
     ]
   },
   {
     "id": "duduk_antara_sujud",
-    "order": 9,
+    "order": 10,
     "nameBM": "Duduk Antara Dua Sujud",
     "nameEN": "Sitting Between Two Prostrations",
     "arabicName": "الْجُلُوسُ بَيْنَ السَّجْدَتَيْنِ",
@@ -454,12 +522,14 @@
       }
     },
     "recitationIds": [
-      "rec_duduk_antara_sujud"
+      "rec_duduk_antara_sujud",
+      "rec_duduk_antara_sujud_hasan",
+      "rec_duduk_antara_sujud_ringkas"
     ]
   },
   {
     "id": "duduk_tasyahhud_awal",
-    "order": 10,
+    "order": 11,
     "nameBM": "Duduk Tasyahhud Awal",
     "nameEN": "First Tasyahhud Sitting",
     "arabicName": "الْجُلُوسُ لِلتَّشَهُّدِ الْأَوَّلِ",
@@ -504,12 +574,13 @@
       }
     },
     "recitationIds": [
-      "rec_tasyahhud_awal"
+      "rec_tasyahhud_awal",
+      "rec_tasyahhud_awal_ibn_masud"
     ]
   },
   {
     "id": "duduk_tasyahhud_akhir",
-    "order": 11,
+    "order": 12,
     "nameBM": "Duduk Tasyahhud Akhir",
     "nameEN": "Final Tasyahhud Sitting",
     "arabicName": "الْجُلُوسُ لِلتَّشَهُّدِ الْأَخِيرِ",
@@ -557,7 +628,7 @@
   },
   {
     "id": "membaca_tasyahhud_akhir",
-    "order": 12,
+    "order": 13,
     "nameBM": "Membaca Tasyahhud Akhir",
     "nameEN": "Reciting the Final Tasyahhud",
     "arabicName": "قِرَاءَةُ التَّشَهُّدِ الْأَخِيرِ",
@@ -602,12 +673,13 @@
       }
     },
     "recitationIds": [
-      "rec_tasyahhud_akhir"
+      "rec_tasyahhud_akhir",
+      "rec_tasyahhud_akhir_ibn_masud"
     ]
   },
   {
     "id": "selawat_kepada_nabi",
-    "order": 13,
+    "order": 14,
     "nameBM": "Selawat ke atas Nabi",
     "nameEN": "Salawat upon the Prophet",
     "arabicName": "الصَّلَاةُ عَلَى النَّبِيِّ",
@@ -657,7 +729,7 @@
   },
   {
     "id": "qunut_subuh_syafii",
-    "order": 14,
+    "order": 15,
     "nameBM": "Qunut Subuh (Syafi'i)",
     "nameEN": "Subuh Qunut (Shafi'i)",
     "arabicName": "قُنُوتُ الصُّبْحِ",
@@ -707,7 +779,7 @@
   },
   {
     "id": "qunut_subuh_maliki",
-    "order": 15,
+    "order": 16,
     "nameBM": "Qunut Subuh sebelum Rukuk (Maliki)",
     "nameEN": "Subuh Qunut before Ruku' (Maliki)",
     "arabicName": "قُنُوتُ الصُّبْحِ قَبْلَ الرُّكُوعِ",
@@ -756,8 +828,58 @@
     ]
   },
   {
+    "id": "doa_sebelum_salam",
+    "order": 17,
+    "nameBM": "Doa Sebelum Salam",
+    "nameEN": "Supplication Before Salam",
+    "arabicName": "الدُّعَاءُ قَبْلَ السَّلَامِ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca doa perlindungan daripada empat perkara selepas selawat Ibrahimiyyah dan sebelum salam adalah sunat hai'at yang sangat dianjurkan.",
+        "summaryEN": "Reciting the supplication seeking refuge from the four trials after the Ibrahimiyyah salawat and before salam is a strongly recommended sunat hai'at.",
+        "sourceCitation": "Sahih Muslim 588a; al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdoa dengan doa ma'thur termasuk doa perlindungan daripada empat perkara sebelum salam adalah sunat.",
+        "summaryEN": "Making prophetic supplications including seeking refuge from the four trials before salam is sunnah.",
+        "sourceCitation": "Sahih Muslim 588a; Nur al-Idah / Maraqi al-Falah (Hanafi) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdoa selepas tasyahhud dan selawat sebelum salam termasuk berlindung daripada empat perkara adalah sunat (mandub).",
+        "summaryEN": "Supplicating after tashahhud and salawat before salam, including seeking refuge from the four trials, is sunnah (mandub).",
+        "sourceCitation": "Sahih Muslim 588a; Mukhtasar Khalil / al-Sharh al-Kabir (Maliki) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Memohon perlindungan daripada empat perkara sebelum salam adalah sunat muakkad mengikut pandangan mu'tamad mazhab Hanbali (dan sebahagian ulama menilainya wajib).",
+        "summaryEN": "Seeking refuge from the four trials before salam is an emphasized sunnah in the relied-upon Hanbali position (with a strict minority view treating it as wajib).",
+        "sourceCitation": "Sahih Muslim 588a; Zad al-Mustaqni' / al-Rawd al-Murbi' (Hanbali) — bab Sifat al-Salat.",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_doa_sebelum_salam"
+    ]
+  },
+  {
     "id": "salam_pertama",
-    "order": 16,
+    "order": 18,
     "nameBM": "Salam Pertama",
     "nameEN": "First Salam",
     "arabicName": "السَّلَامُ الْأَوَّلُ",
@@ -807,7 +929,7 @@
   },
   {
     "id": "tertib",
-    "order": 17,
+    "order": 19,
     "nameBM": "Tertib",
     "nameEN": "Tertib (Prescribed Order)",
     "arabicName": "التَّرْتِيبُ",

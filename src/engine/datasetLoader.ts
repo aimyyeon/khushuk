@@ -93,6 +93,85 @@ export function groupRecitationsByVariant(
   }));
 }
 
+const PRAYER_NIAT_VARIANT_MAP: Record<string, string> = {
+  fardhu_subuh: 'rec_niat',
+  fardhu_zohor: 'rec_niat_zohor',
+  fardhu_asar: 'rec_niat_asar',
+  fardhu_maghrib: 'rec_niat_maghrib',
+  fardhu_isyak: 'rec_niat_isyak',
+  sunnah_dhuha: 'rec_niat_dhuha',
+  sunnah_tahajjud: 'rec_niat_tahajjud',
+};
+
+export function resolvePreferredVariantId(
+  variants: ReadonlyArray<Recitation>,
+  activeMazhab: MazhabId,
+  activePrayerId?: string | null
+): string {
+  const fallback = variants.find((v) => v.isDefaultVariant)?.id ?? variants[0]?.id ?? '';
+  if (variants.length <= 1) {
+    return fallback;
+  }
+
+  const group = variants[0]?.variantGroup;
+  const hasId = (id: string | undefined): id is string =>
+    Boolean(id && variants.some((v) => v.id === id));
+
+  if (group === 'lafaz_niat' && activePrayerId) {
+    const mapped = PRAYER_NIAT_VARIANT_MAP[activePrayerId];
+    if (hasId(mapped)) {
+      return mapped;
+    }
+  }
+
+  if (group === 'doa_iftitah' && (activeMazhab === 'hanafi' || activeMazhab === 'hanbali')) {
+    if (hasId('rec_iftitah')) {
+      return 'rec_iftitah';
+    }
+  }
+
+  if (group === 'tasyahhud_awal' && activeMazhab !== 'syafii') {
+    if (hasId('rec_tasyahhud_awal_ibn_masud')) {
+      return 'rec_tasyahhud_awal_ibn_masud';
+    }
+  }
+
+  if (group === 'tasyahhud_akhir' && activeMazhab !== 'syafii') {
+    if (hasId('rec_tasyahhud_akhir_ibn_masud')) {
+      return 'rec_tasyahhud_akhir_ibn_masud';
+    }
+  }
+
+  return fallback;
+}
+
+export function getVariantTabLabel(
+  recitation: Pick<Recitation, 'variantGroup' | 'titleBM' | 'titleEN'>,
+  language: 'bm' | 'en'
+): string {
+  const title = language === 'bm' ? recitation.titleBM : recitation.titleEN;
+  const parts = title.split(' — ');
+
+  if (recitation.variantGroup === 'lafaz_niat') {
+    const head = parts[0] ?? title;
+    return head
+      .replace(/^Lafaz Niat Solat Sunat\s+/i, '')
+      .replace(/^Lafaz Niat Solat\s+/i, '')
+      .replace(/^Niyyah Formula for\s+/i, '')
+      .trim();
+  }
+
+  if (recitation.variantGroup === 'surah_pilihan') {
+    return (parts[0] ?? title).trim();
+  }
+
+  if (parts.length > 1 && parts[1]) {
+    return parts[1].trim();
+  }
+
+  return title;
+}
+
 export function parseAndValidateDatasetBundle(
   raw: { steps: unknown; recitations: unknown; prayers: unknown },
   isPreviewMode = false

@@ -27,6 +27,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -52,6 +56,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -101,6 +109,10 @@
         "rakaatIndex": 2
       },
       {
+        "stepId": "doa_sebelum_salam",
+        "rakaatIndex": 2
+      },
+      {
         "stepId": "salam_pertama",
         "rakaatIndex": 2
       },
@@ -138,6 +150,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -163,6 +179,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -255,6 +275,10 @@
       },
       {
         "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "doa_sebelum_salam",
         "rakaatIndex": 4
       },
       {
@@ -295,6 +319,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -320,6 +348,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -412,6 +444,10 @@
       },
       {
         "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "doa_sebelum_salam",
         "rakaatIndex": 4
       },
       {
@@ -452,6 +488,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -477,6 +517,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -541,6 +585,10 @@
       },
       {
         "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "doa_sebelum_salam",
         "rakaatIndex": 3
       },
       {
@@ -581,6 +629,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -606,6 +658,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -701,6 +757,10 @@
         "rakaatIndex": 4
       },
       {
+        "stepId": "doa_sebelum_salam",
+        "rakaatIndex": 4
+      },
+      {
         "stepId": "salam_pertama",
         "rakaatIndex": 4
       },
@@ -738,6 +798,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -763,6 +827,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -795,6 +863,10 @@
       },
       {
         "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "doa_sebelum_salam",
         "rakaatIndex": 2
       },
       {
@@ -835,6 +907,10 @@
         "rakaatIndex": 1
       },
       {
+        "stepId": "bacaan_surah",
+        "rakaatIndex": 1
+      },
+      {
         "stepId": "rukuk",
         "rakaatIndex": 1
       },
@@ -860,6 +936,10 @@
       },
       {
         "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_surah",
         "rakaatIndex": 2
       },
       {
@@ -892,6 +972,10 @@
       },
       {
         "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "doa_sebelum_salam",
         "rakaatIndex": 2
       },
       {

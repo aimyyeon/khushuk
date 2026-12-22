@@ -67,11 +67,11 @@ AI text-to-speech (TTS) engines are **strictly prohibited** for Arabic prayer re
 
 ## **Primary Trusted Sources (Populated Across All Four Mazhabs)**
 
-* **Quran:** *Surah al-Fatihah* 1:1–7 via [Quran.com API v4](https://api.quran.com/api/v4) — Uthmani text, transliteration, Saheeh International (EN, translation ID 20) and Abdullah Muhammad Basmeih (BM, translation ID 39); audio by Mishary Rashid Alafasy via `cdn.islamic.network` (128 kbps).  
-* **Hadith & dhikr wording:** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, and Sunan Ibn Majah — specific hadith numbers recorded per entry and checked against [Sunnah.com](https://sunnah.com/).  
-* **Fiqh (Syafi'i):** *Al-Fiqh al-Manhaji 'ala Mazhab al-Imam al-Syafi'i* (Dr. Mustafa al-Khin, Dr. Mustafa al-Bugha, Ali al-Syarbaji), *Matan Abi Syuja'* / *al-Ghayah wa al-Taqrib*, and *Safinatun Najah* (Salim bin Sumair al-Hadhrami).  
+* **Quran:** *Surah al-Fatihah* 1:1–7, *Surah al-Kawthar* 108:1–3, *Surah al-Ikhlas* 112:1–4, *Surah al-Falaq* 113:1–5, and *Surah an-Nas* 114:1–6 via [Quran.com](https://quran.com/) / [Quran.com API v4](https://api.quran.com/api/v4) — Uthmani text, transliteration, Saheeh International (EN, translation ID 20) and Abdullah Muhammad Basmeih (BM, translation ID 39); human audio by Mishary Rashid Alafasy via `cdn.islamic.network` (128 kbps).  
+* **Hadith & dhikr wording:** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, and Sunan Ibn Majah — specific hadith numbers and gradings recorded per entry and checked against [Sunnah.com](https://sunnah.com/).  
+* **Fiqh (Syafi'i):** *Al-Fiqh al-Manhaji 'ala Mazhab al-Imam al-Syafi'i* (Dr. Mustafa al-Khin, Dr. Mustafa al-Bugha, Ali al-Syarbaji), *Matan Abi Syuja'* / *al-Ghayah wa al-Taqrib*, *Safinatun Najah* (Salim bin Sumair al-Hadhrami), and *al-Manhaj al-Qawim*.  
 * **Fiqh (Hanafi, Maliki, Hanbali):** *Nur al-Idah* / *Maraqi al-Falah* (Hanafi); *Mukhtasar Khalil* / *al-Sharh al-Kabir* and [malikifiqhqa.com](https://malikifiqhqa.com/) for the Maliki Subuh qunut wording/position; *Zad al-Mustaqni'* / *al-Rawd al-Murbi'* (Hanbali); cross-mazhab comparison from *al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah*.  
-* **Malaysian context:** JAKIM E-Solat guidance and Pejabat Mufti Wilayah Persekutuan (*Irsyad al-Fatwa*, *Al-Kafi li al-Fatawi*) remain the reference frame for local Syafi'i practice.
+* **Malaysian context:** JAKIM E-Solat guidance (`e-solat.gov.my`, doa/niat pages) and Pejabat Mufti Wilayah Persekutuan (*Irsyad al-Fatwa* Siri ke-815 on verbal niyyah; *al-Kafi li al-Fatawi* #1905 on surah after al-Fatihah) remain the reference frame for local Syafi'i practice.
 
 ## **Verification Lifecycle**
 
