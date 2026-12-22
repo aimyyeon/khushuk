@@ -46,3 +46,10 @@ npm run preview        # Serve production dist/ locally
 - Dynamic step/rule resolution (`src/engine/mazhabResolver.ts`) supporting conditional inclusions (e.g., `qunut_subuh`) and standing hand posture rewrites (`Qabd` vs. Maliki `Sadl`) across both 2D SVG and 3D kinematics.
 - Four-Mazhab Jurisprudential Comparison Matrix (`src/components/MazhabMatrix.tsx`).
 - Fardhu & Sunnah prayer category modules in `SolatFlow.tsx`.
+
+### Mobile / Phone GUI Ergonomics
+- PWA safe-area viewport (`viewport-fit=cover`, iOS/Android standalone meta tags) and touch ergonomics (`touch-action: manipulation`, tap-highlight suppression, `100dvh` layout).
+- Fixed native-style bottom tab navigation bar on phones (`<768px`) transitioning to the top tab bar on desktop (`>=768px`), with a compact mobile top app bar and safe-area padding.
+- Sticky thumb-zone step navigation dock + horizontal swipe support and bottom-sheet Jumpable TOC in `SolatFlow.tsx`, plus tappable bookmark jump-to-step in `App.tsx`.
+- Word-by-Word Prev/Next stepper controls in `WordExplorer.tsx`, enlarged SVG hotspot touch targets in `PostureDiagram2D.tsx`, `touch-none` pinch/orbit 3D viewport in `PostureViewport3D.tsx`, stacked phone comparison cards in `MazhabMatrix.tsx`, and scrollable swipe-to-dismiss `CitationDrawer.tsx`.
+- Zero-dependency Python Phone GUI & PWA Readiness Auditor (`tools/audit_mobile_ui.py`, `npm run audit:mobile`) wired into `scripts/verify-all.sh` and `tools/test_tools.py`.

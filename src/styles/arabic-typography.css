@@ -9,6 +9,8 @@
   --khushuk-abad: #2563eb;
   --khushuk-haiat: #059669;
   --khushuk-surface: #f8fafc;
+  --khushuk-safe-top: env(safe-area-inset-top, 0px);
+  --khushuk-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .arabic-script {
@@ -44,6 +46,19 @@
 
 .khushuk-drawer-enter {
   animation: khushukSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 640px) {
+  .arabic-script {
+    line-height: 2.35;
+    word-spacing: 0.08em;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .arabic-chip-active {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

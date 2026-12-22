@@ -220,7 +220,7 @@ export function PostureViewport3D({
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
@@ -230,8 +230,8 @@ export function PostureViewport3D({
           </p>
           <p className="text-[11px] text-slate-500">
             {language === 'bm'
-              ? 'Seret untuk putar 360° • Skrol untuk zum'
-              : 'Drag to orbit 360° • Scroll to zoom'}
+              ? 'Seret untuk putar 360° • Cubit atau skrol untuk zum'
+              : 'Drag to orbit 360° • Pinch or scroll to zoom'}
           </p>
         </div>
 
@@ -245,7 +245,7 @@ export function PostureViewport3D({
           <button
             type="button"
             onClick={() => setGender('male')}
-            className={`rounded-md px-2.5 py-1 transition ${
+            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
               gender === 'male'
                 ? 'bg-white text-teal-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -256,7 +256,7 @@ export function PostureViewport3D({
           <button
             type="button"
             onClick={() => setGender('female')}
-            className={`rounded-md px-2.5 py-1 transition ${
+            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
               gender === 'female'
                 ? 'bg-white text-teal-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -269,7 +269,7 @@ export function PostureViewport3D({
 
       {webglSupported ? (
         <WebGLErrorBoundary fallback={fallbackBox}>
-          <div className="h-64 w-full overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-b from-slate-50 to-slate-100">
+          <div className="h-60 w-full touch-none overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-b from-slate-50 to-slate-100 sm:h-64">
             <Canvas shadows camera={{ position: [1.85, 1.35, 1.85], fov: 40 }}>
               <ambientLight intensity={0.7} />
               <directionalLight position={[3, 5, 3]} intensity={1.0} castShadow />
@@ -325,7 +325,7 @@ export function PostureViewport3D({
                 key={pt.id}
                 type="button"
                 onClick={() => setActiveSujudPointId(pt.id)}
-                className={`rounded-full px-2.5 py-0.5 text-xs font-bold transition ${
+                className={`min-h-[34px] min-w-[38px] rounded-full px-3 py-1 text-xs font-bold transition active:scale-[0.97] ${
                   pt.id === activePoint.id
                     ? 'bg-red-600 text-white'
                     : 'bg-white text-slate-700 ring-1 ring-red-200 hover:bg-red-100'

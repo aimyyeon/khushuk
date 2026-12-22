@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  ArrowRight,
   BookOpenCheck,
   Bookmark,
   Brain,
@@ -34,6 +35,7 @@ import {
 import {
   createStructuralPreviewDataset,
   parseAndValidateDatasetBundle,
+  resolvePrayerSequence,
   type DatasetLoadBundle,
 } from './engine/datasetLoader.js';
 import { MAZHAB_LIST, MAZHAB_PROFILES } from './engine/mazhabResolver.js';
@@ -169,6 +171,29 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     setBundle(staticBundle);
   };
 
+  const handleOpenBookmark = (kind: 'step' | 'recitation', targetId: string) => {
+    const targetStepId =
+      kind === 'step'
+        ? targetId
+        : bundle.dataset.steps.find((s) => s.recitationIds.includes(targetId))?.id;
+
+    if (targetStepId) {
+      for (const prayer of bundle.dataset.prayers) {
+        const sequence = resolvePrayerSequence(bundle.dataset, prayer, settings.activeMazhab);
+        const matchIdx = sequence.findIndex((entry) => entry.step.id === targetStepId);
+        if (matchIdx !== -1) {
+          void updateSettings({
+            activePrayerId: prayer.id,
+            activeStepIndex: matchIdx,
+          });
+          setActiveTab('flow');
+          return;
+        }
+      }
+    }
+    setActiveTab('flow');
+  };
+
   const handleImportJsonBundle = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -206,34 +231,36 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   const lang = settings.language;
 
   return (
-    <div className="min-h-screen bg-khushuk-surface text-slate-900">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
-              <BookOpenCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-slate-900">
-                  Khushuk
-                </h1>
-                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
-                  {MAZHAB_PROFILES[settings.activeMazhab].shortLabel}
-                </span>
+    <div className="min-h-[100dvh] bg-khushuk-surface text-slate-900">
+      {/* Sticky Top App Bar (Compact on Phone, Full on Desktop) */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
+                <BookOpenCheck className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
-              <p className="text-[11px] text-slate-500">
-                {lang === 'bm'
-                  ? 'Latihan Pra-Solat Luar Talian • Bukan untuk dilihat semasa solat'
-                  : 'Offline Pre-Prayer Trainer • Never for live in-prayer viewing'}
-              </p>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <h1 className="text-base font-extrabold tracking-tight text-slate-900">
+                    Khushuk
+                  </h1>
+                  <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
+                    {MAZHAB_PROFILES[settings.activeMazhab].shortLabel}
+                  </span>
+                </div>
+                <p className="truncate text-[11px] text-slate-500">
+                  {lang === 'bm'
+                    ? 'Latihan Pra-Solat Luar Talian • Bukan untuk dilihat semasa solat'
+                    : 'Offline Pre-Prayer Trainer • Never for live in-prayer viewing'}
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:gap-2">
             {/* Global Mazhab Switcher (Phase 4) */}
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-900">
+            <label className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-900">
               <Scale className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
               <select
                 aria-label={lang === 'bm' ? 'Pilih Mazhab' : 'Select Mazhab'}
@@ -257,7 +284,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             <button
               type="button"
               onClick={handleToggleLanguage}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
               aria-label="Toggle language BM or EN"
             >
               <Languages className="h-3.5 w-3.5 text-teal-700" />
@@ -269,7 +296,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
               type="button"
               onClick={handleToggleTransliteration}
               aria-pressed={settings.showTransliteration}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
                 settings.showTransliteration
                   ? 'border-amber-300 bg-amber-50 text-amber-900'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -282,67 +309,82 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Navigation Tabs */}
-        <nav className="mx-auto flex max-w-5xl gap-1 px-4 pb-2" aria-label="Main navigation">
+      {/* Responsive Navigation: Fixed Bottom Tab Bar on Phone (<md), Top Tab Strip on Desktop (md+) */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md md:static md:inset-auto md:z-auto md:border-b md:border-t-0 md:bg-white md:px-0 md:py-2 md:shadow-none"
+        aria-label="Main navigation"
+      >
+        <div className="mx-auto grid max-w-5xl grid-cols-4 gap-1 md:flex md:items-center md:gap-1.5 md:px-4">
           <button
             type="button"
             onClick={() => setActiveTab('recall')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            aria-current={activeTab === 'recall' ? 'page' : undefined}
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'recall'
-                ? 'bg-teal-700 text-white'
+                ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
-            <Brain className="h-4 w-4" />
-            <span>{lang === 'bm' ? 'Kuiz 2 Minit' : '2-Min Active Recall'}</span>
+            <Brain className="h-4 w-4 shrink-0" />
+            <span className="max-w-full truncate">
+              {lang === 'bm' ? 'Kuiz 2 Minit' : '2-Min Active Recall'}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('flow')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            aria-current={activeTab === 'flow' ? 'page' : undefined}
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'flow'
-                ? 'bg-teal-700 text-white'
+                ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
-            <Compass className="h-4 w-4" />
-            <span>{lang === 'bm' ? 'Aliran Solat' : 'Solat Walkthrough'}</span>
+            <Compass className="h-4 w-4 shrink-0" />
+            <span className="max-w-full truncate">
+              {lang === 'bm' ? 'Aliran Solat' : 'Solat Walkthrough'}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('matrix')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            aria-current={activeTab === 'matrix' ? 'page' : undefined}
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'matrix'
-                ? 'bg-teal-700 text-white'
+                ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
-            <Scale className="h-4 w-4" />
-            <span>{lang === 'bm' ? 'Matriks Mazhab' : 'Mazhab Matrix'}</span>
+            <Scale className="h-4 w-4 shrink-0" />
+            <span className="max-w-full truncate">
+              {lang === 'bm' ? 'Matriks Mazhab' : 'Mazhab Matrix'}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('bookmarks')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            aria-current={activeTab === 'bookmarks' ? 'page' : undefined}
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'bookmarks'
-                ? 'bg-teal-700 text-white'
+                ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
-            <Bookmark className="h-4 w-4" />
-            <span>
+            <Bookmark className="h-4 w-4 shrink-0" />
+            <span className="max-w-full truncate">
               {lang === 'bm' ? 'Tanda Buku' : 'Bookmarks'} ({bookmarks.length})
             </span>
           </button>
-        </nav>
-      </header>
+        </div>
+      </nav>
 
-      <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
+      <main className="mx-auto max-w-5xl space-y-4 px-3 py-4 pb-nav-safe sm:space-y-5 sm:px-4 sm:py-6 md:pb-8">
         {/* Governance & Curated Dataset Banner */}
         {(bundle.isEmpty || bundle.isPreviewMode) && (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <section className="rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 sm:p-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
                 <div className="text-xs leading-relaxed text-amber-950">
@@ -373,7 +415,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   <button
                     type="button"
                     onClick={handleLoadPreview}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-800"
+                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] hover:bg-teal-800 sm:flex-none"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>
@@ -384,13 +426,13 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   <button
                     type="button"
                     onClick={handleResetToStatic}
-                    className="rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                    className="min-h-[42px] flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 active:scale-[0.98] hover:bg-amber-100 sm:flex-none"
                   >
                     {lang === 'bm' ? 'Keluar Pratonton' : 'Exit Preview'}
                   </button>
                 )}
 
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                <label className="inline-flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 active:scale-[0.98] hover:bg-slate-50 sm:flex-none">
                   <Upload className="h-3.5 w-3.5" />
                   <span>{lang === 'bm' ? 'Import JSON' : 'Import JSON'}</span>
                   <input
@@ -407,7 +449,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
 
         {/* Tab 1: Primary Landing Viewport — Elevated 2-Min Active Recall */}
         {activeTab === 'recall' && (
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             <ActiveRecallQuiz
               dataset={bundle.dataset}
               language={lang}
@@ -419,7 +461,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             />
 
             {!bundle.isEmpty && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-bold text-slate-900">
                     {lang === 'bm'
@@ -435,7 +477,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                 <button
                   type="button"
                   onClick={() => setActiveTab('flow')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white active:scale-[0.98] hover:bg-teal-800 sm:w-auto"
                 >
                   <Compass className="h-4 w-4" />
                   <span>{lang === 'bm' ? 'Buka Aliran Solat' : 'Open Solat Flow'}</span>
@@ -473,9 +515,9 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           />
         )}
 
-        {/* Tab 3: Bookmarks */}
+        {/* Tab 4: Bookmarks */}
         {activeTab === 'bookmarks' && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-bold text-slate-900">
               {lang === 'bm' ? 'Tanda Buku Disimpan' : 'Saved Bookmarks'}
             </h2>
@@ -509,18 +551,23 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   return (
                     <li
                       key={bm.id}
-                      className="flex items-center justify-between gap-3 py-3 text-sm"
+                      className="flex items-center justify-between gap-2 py-3 text-sm"
                     >
-                      <div>
-                        <span className="me-2 rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase text-slate-600">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenBookmark(bm.kind, bm.targetId)}
+                        className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1 text-left transition hover:bg-slate-50"
+                      >
+                        <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase text-slate-600">
                           {bm.kind}
                         </span>
-                        <span className="font-semibold text-slate-900">{title}</span>
-                      </div>
+                        <span className="truncate font-semibold text-slate-900">{title}</span>
+                        <ArrowRight className="ms-auto h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => void handleToggleBookmark(bm.kind, bm.targetId)}
-                        className="text-xs font-semibold text-red-600 hover:underline"
+                        className="min-h-[40px] shrink-0 rounded-lg px-2.5 text-xs font-semibold text-red-600 hover:bg-red-50"
                       >
                         {lang === 'bm' ? 'Buang' : 'Remove'}
                       </button>

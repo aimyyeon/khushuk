@@ -69,12 +69,12 @@ export function FiqhBadge({ rule, scope, language, onInspect }: FiqhBadgeProps) 
     <button
       type="button"
       onClick={() => onInspect(rule, scope)}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-slate-400 ${style.bg}`}
+      className={`inline-flex min-h-[34px] max-w-full items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-1 sm:min-h-0 sm:py-1 ${style.bg}`}
       aria-label={`${scopePrefix}: ${label} — ${language === 'bm' ? 'Lihat rujukan' : 'View citation'}`}
     >
       <span className="opacity-85">{scopePrefix}:</span>
-      <span>{label}</span>
-      <Info className="h-3.5 w-3.5 opacity-90" aria-hidden="true" />
+      <span className="truncate">{label}</span>
+      <Info className="h-3.5 w-3.5 shrink-0 opacity-90" aria-hidden="true" />
     </button>
   );
 }

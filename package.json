@@ -11,12 +11,13 @@
     "validate:data:prod": "tsx scripts/validate-data.ts --production",
     "export:review": "tsx scripts/export-review.ts",
     "audit:python": "python3 tools/audit_dataset.py --data-dir src/data",
+    "audit:mobile": "python3 tools/audit_mobile_ui.py --root .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "verify": "npm run validate:data && npm run audit:python && npm test && npm run build"
+    "verify": "npm run validate:data && npm run audit:python && npm run audit:mobile && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.1.1",

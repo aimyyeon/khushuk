@@ -502,9 +502,9 @@ export function PostureDiagram2D({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
             {language === 'bm' ? 'Diagram Postur 2D' : '2D Posture Diagram'}
           </p>
@@ -513,14 +513,14 @@ export function PostureDiagram2D({
           </h3>
         </div>
         <div
-          className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium"
+          className="inline-flex shrink-0 rounded-lg bg-slate-100 p-0.5 text-xs font-medium"
           role="group"
           aria-label={language === 'bm' ? 'Pandangan postur' : 'Posture view angle'}
         >
           <button
             type="button"
             onClick={() => handleViewChange('side')}
-            className={`rounded-md px-2.5 py-1 transition ${
+            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
               view === 'side' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -529,7 +529,7 @@ export function PostureDiagram2D({
           <button
             type="button"
             onClick={() => handleViewChange('front')}
-            className={`rounded-md px-2.5 py-1 transition ${
+            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
               view === 'front' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -541,7 +541,7 @@ export function PostureDiagram2D({
       <div className="relative flex justify-center rounded-xl border border-slate-100 bg-slate-50/70 p-2">
         <svg
           viewBox="0 0 240 212"
-          className="h-52 w-full max-w-[260px]"
+          className="h-52 w-full max-w-[260px] sm:h-56"
           role="img"
           aria-label={language === 'bm' ? spec.labelBM : spec.labelEN}
         >
@@ -563,6 +563,8 @@ export function PostureDiagram2D({
                 }}
                 className="cursor-pointer focus:outline-none"
               >
+                {/* Invisible enlarged hit area for phone touch ergonomics */}
+                <circle cx={spot.cx} cy={spot.cy} r={18} fill="transparent" />
                 <circle
                   cx={spot.cx}
                   cy={spot.cy}
@@ -589,7 +591,7 @@ export function PostureDiagram2D({
 
       {currentHotspot && (
         <div className="mt-3 rounded-xl border border-teal-100 bg-teal-50/60 p-3">
-          <div className="mb-1 flex flex-wrap items-center gap-1.5">
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
             {hotspots.map((spot) => {
               const isSelected = spot.id === currentHotspot.id;
               return (
@@ -597,7 +599,7 @@ export function PostureDiagram2D({
                   key={spot.id}
                   type="button"
                   onClick={() => setActiveId(spot.id)}
-                  className={`rounded-full px-2 py-0.5 text-xs font-semibold transition ${
+                  className={`min-h-[34px] min-w-[36px] rounded-full px-3 py-1 text-xs font-semibold transition active:scale-[0.97] ${
                     isSelected
                       ? 'bg-red-600 text-white'
                       : 'bg-white text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100'

@@ -1,5 +1,12 @@
 import { useRef, useState } from 'react';
-import { AlertTriangle, Bookmark, Sparkles, Volume2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Volume2,
+} from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
 import {
   computeAudioSyncCoverage,
@@ -47,9 +54,11 @@ export function WordExplorer({
   const resolvedRule = resolveRuleForMazhab(activeRecitation.rulesByMazhab, activeMazhab);
   const activeRule = resolvedRule?.rule;
   const syncCoverage = computeAudioSyncCoverage(activeRecitation.tokens);
-  const activeToken: WordToken | undefined = activeRecitation.tokens.find(
+  const activeTokenIndex = activeRecitation.tokens.findIndex(
     (t) => t.position === selectedTokenPos
   );
+  const activeToken: WordToken | undefined =
+    activeTokenIndex >= 0 ? activeRecitation.tokens[activeTokenIndex] : undefined;
   const bookmarked = isBookmarked(activeRecitation.id);
 
   const handleVariantChange = (nextRec: Recitation) => {
@@ -76,14 +85,27 @@ export function WordExplorer({
     }
   };
 
+  const handleStepToken = (delta: -1 | 1) => {
+    if (activeRecitation.tokens.length === 0) return;
+    const baseIndex = activeTokenIndex >= 0 ? activeTokenIndex : 0;
+    const nextIdx = Math.min(
+      Math.max(0, baseIndex + delta),
+      activeRecitation.tokens.length - 1
+    );
+    const nextToken = activeRecitation.tokens[nextIdx];
+    if (nextToken) {
+      handleChipClick(nextToken);
+    }
+  };
+
   const khushukNote =
     language === 'bm' ? activeRecitation.khushukNoteBM : activeRecitation.khushukNoteEN;
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5">
       {/* Header + Dual-Scope Recitation Fiqh Badge */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+        <div className="min-w-0 flex-1">
           <h3 className="text-base font-bold text-slate-900">
             {language === 'bm' ? activeRecitation.titleBM : activeRecitation.titleEN}
           </h3>
@@ -96,7 +118,7 @@ export function WordExplorer({
                   role="tab"
                   aria-selected={variant.id === activeRecitation.id}
                   onClick={() => handleVariantChange(variant)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-medium transition active:scale-[0.98] ${
                     variant.id === activeRecitation.id
                       ? 'bg-teal-700 text-white'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -121,7 +143,7 @@ export function WordExplorer({
           <button
             type="button"
             onClick={() => onToggleBookmark(activeRecitation.id)}
-            className={`rounded-lg border p-1.5 transition ${
+            className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border p-2 transition active:scale-[0.96] sm:min-h-0 sm:min-w-0 sm:rounded-lg sm:p-1.5 ${
               bookmarked
                 ? 'border-amber-300 bg-amber-50 text-amber-700'
                 : 'border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-800'
@@ -143,7 +165,7 @@ export function WordExplorer({
 
       {/* Khushuk Reflection Card (PRD FR-3) */}
       {khushukNote && (
-        <div className="mt-4 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/70 p-3.5">
+        <div className="mt-3.5 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/70 p-3.5">
           <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-teal-800">
             <Sparkles className="h-3.5 w-3.5 text-amber-600" />
             <span>{language === 'bm' ? 'Refleksi Khushuk' : 'Khushuk Reflection'}</span>
@@ -153,11 +175,11 @@ export function WordExplorer({
       )}
 
       {/* Full Arabic Context (Strict RTL Isolation) */}
-      <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+      <div className="mt-3.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 sm:mt-4 sm:p-4">
         <p
           dir="rtl"
           lang="ar"
-          className="font-arabic text-right text-2xl leading-[2.3] text-slate-900 sm:text-3xl"
+          className="break-words text-right font-arabic text-2xl leading-[2.35] text-slate-900 sm:text-3xl sm:leading-[2.3]"
         >
           {activeRecitation.fullArabic}
         </p>
@@ -186,9 +208,18 @@ export function WordExplorer({
       </div>
 
       {/* Phrase & Word-Level Synced Verified Human Audio (Strict Zero AI TTS Policy) */}
-      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
-        <Volume2 className="h-4 w-4 text-teal-700" />
-        {activeRecitation.audioUrl ? (
+      <div className="mt-3 flex flex-col gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex items-center gap-2">
+          <Volume2 className="h-4 w-4 shrink-0 text-teal-700" />
+          {!activeRecitation.audioUrl && (
+            <span className="text-xs text-slate-500">
+              {language === 'bm'
+                ? 'Audio bacaan manusia bertauliah belum dipautkan (Tiada TTS AI dibenarkan).'
+                : 'Verified human audio recording pending (Zero AI TTS Policy).'}
+            </span>
+          )}
+        </div>
+        {activeRecitation.audioUrl && (
           <>
             <audio
               ref={audioRef}
@@ -197,28 +228,22 @@ export function WordExplorer({
               src={activeRecitation.audioUrl}
               onTimeUpdate={handleAudioTimeUpdate}
               onEnded={() => setAudioSyncedPos(null)}
-              className="h-8 flex-1"
+              className="h-10 w-full min-w-0 sm:h-8 sm:flex-1"
               aria-label={language === 'bm' ? 'Audio bacaan manusia disahkan' : 'Verified human recitation audio'}
             />
             {syncCoverage.isWordSyncAvailable && (
-              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
+              <span className="self-start rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200 sm:self-auto">
                 {language === 'bm'
                   ? `Segerak Kata ${syncCoverage.coveragePercent}%`
                   : `Word Sync ${syncCoverage.coveragePercent}%`}
               </span>
             )}
           </>
-        ) : (
-          <span className="text-xs text-slate-500">
-            {language === 'bm'
-              ? 'Audio bacaan manusia bertauliah belum dipautkan (Tiada TTS AI dibenarkan).'
-              : 'Verified human audio recording pending (Zero AI TTS Policy).'}
-          </span>
         )}
       </div>
 
       {/* Interactive Word-by-Word Chips (Strict RTL Order) */}
-      <div className="mt-5">
+      <div className="mt-4 sm:mt-5">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
           {language === 'bm'
             ? 'Pecahan Kata demi Kata (Klik kalimah untuk semak maksud)'
@@ -234,7 +259,7 @@ export function WordExplorer({
                 key={token.position}
                 type="button"
                 onClick={() => handleChipClick(token)}
-                className={`group flex flex-col items-center rounded-xl border px-3 py-2 transition ${
+                className={`group flex min-h-[52px] min-w-[60px] flex-col items-center justify-center rounded-xl border px-3 py-2 transition active:scale-[0.97] ${
                   isAudioSynced
                     ? 'arabic-audio-synced'
                     : isSelected
@@ -257,10 +282,10 @@ export function WordExplorer({
           })}
         </div>
 
-        {/* Selected Word Inspector Panel */}
+        {/* Selected Word Inspector Panel with Phone-Friendly Prev/Next Word Stepper */}
         {activeToken && (
           <div
-            className="mt-3 rounded-xl border border-teal-200 bg-teal-50/40 p-4"
+            className="mt-3 rounded-xl border border-teal-200 bg-teal-50/40 p-3.5 sm:p-4"
             aria-live="polite"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
@@ -271,16 +296,45 @@ export function WordExplorer({
               >
                 {activeToken.arabic}
               </span>
-              {activeToken.rootArabic && (
-                <div className="flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs text-slate-700 ring-1 ring-slate-200">
-                  <span className="font-medium text-slate-500">
-                    {language === 'bm' ? 'Kata Akar:' : 'Root:'}
-                  </span>
-                  <span dir="rtl" lang="ar" className="font-arabic text-base text-slate-900">
-                    {activeToken.rootArabic}
-                  </span>
-                </div>
-              )}
+
+              <div className="flex flex-wrap items-center gap-2">
+                {activeToken.rootArabic && (
+                  <div className="flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs text-slate-700 ring-1 ring-slate-200">
+                    <span className="font-medium text-slate-500">
+                      {language === 'bm' ? 'Kata Akar:' : 'Root:'}
+                    </span>
+                    <span dir="rtl" lang="ar" className="font-arabic text-base text-slate-900">
+                      {activeToken.rootArabic}
+                    </span>
+                  </div>
+                )}
+
+                {activeRecitation.tokens.length > 1 && (
+                  <div className="inline-flex items-center gap-1 rounded-lg bg-white p-0.5 ring-1 ring-slate-200">
+                    <button
+                      type="button"
+                      disabled={activeTokenIndex <= 0}
+                      onClick={() => handleStepToken(-1)}
+                      aria-label={language === 'bm' ? 'Kalimah terdahulu' : 'Previous word'}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 disabled:opacity-35"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <span className="px-1 text-[11px] font-bold text-slate-600">
+                      {activeTokenIndex + 1}/{activeRecitation.tokens.length}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={activeTokenIndex >= activeRecitation.tokens.length - 1}
+                      onClick={() => handleStepToken(1)}
+                      aria-label={language === 'bm' ? 'Kalimah berikutnya' : 'Next word'}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 disabled:opacity-35"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">

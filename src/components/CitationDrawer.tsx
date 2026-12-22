@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BookOpen, CheckCircle2, Clock, ShieldAlert, X } from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
 import { MAZHAB_PROFILES } from '../engine/mazhabResolver.js';
@@ -38,20 +38,44 @@ function getConsequenceText(classification: FiqhClassification, language: AppLan
 }
 
 export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawerProps) {
+  const dragStartYRef = useRef<number | null>(null);
+
   useEffect(() => {
     if (!rule) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [rule, onClose]);
 
   if (!rule) {
     return null;
   }
+
+  const handleHandleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    if (touch) {
+      dragStartYRef.current = touch.clientY;
+    }
+  };
+
+  const handleHandleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const startY = dragStartYRef.current;
+    dragStartYRef.current = null;
+    const touch = event.changedTouches[0];
+    if (startY !== null && touch && touch.clientY - startY > 60) {
+      onClose();
+    }
+  };
 
   const label = getClassificationLabel(rule.classification, language);
   const isVerified = rule.verificationStatus === 'verified_by_asatizah';
@@ -69,13 +93,19 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
       aria-label={language === 'bm' ? 'Rujukan Fiqh' : 'Fiqh Citation Drawer'}
     >
       <div
-        className="khushuk-drawer-enter w-full max-w-2xl rounded-t-3xl bg-white p-6 shadow-2xl"
+        className="khushuk-drawer-enter max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-200" />
+        <div
+          className="cursor-grab py-1"
+          onTouchStart={handleHandleTouchStart}
+          onTouchEnd={handleHandleTouchEnd}
+        >
+          <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200" />
+        </div>
 
-        <div className="flex items-start justify-between gap-4">
-          <div>
+        <div className="flex items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               {scope === 'posture'
                 ? language === 'bm'
@@ -85,12 +115,12 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
                   ? `Hukum Peringkat Bacaan • ${mazhabName}`
                   : `Recitation-Level Ruling • ${mazhabName}`}
             </p>
-            <h2 className="mt-1 text-xl font-bold text-slate-900">{label}</h2>
+            <h2 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">{label}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 active:scale-[0.95] hover:bg-slate-100 hover:text-slate-900"
             aria-label={language === 'bm' ? 'Tutup laci rujukan' : 'Close citation drawer'}
           >
             <X className="h-5 w-5" />

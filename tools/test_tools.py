@@ -13,6 +13,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from audit_dataset import audit_dataset, count_arabic_metrics  # noqa: E402
+from audit_mobile_ui import audit_mobile_gui  # noqa: E402
 from generate_manifest import build_integrity_manifest  # noqa: E402
 
 
@@ -99,6 +100,12 @@ class TestKhushukPythonTools(unittest.TestCase):
 
             report = audit_dataset(data_dir)
             self.assertEqual(report["missingCitations"], ["recitations.uncited_rec"])
+
+    def test_mobile_gui_audit_passes_for_workspace(self) -> None:
+        repo_root = TOOLS_DIR.parent
+        report = audit_mobile_gui(repo_root)
+        self.assertEqual(report["failedChecks"], [])
+        self.assertEqual(report["passedChecks"], report["totalChecks"])
 
 
 if __name__ == "__main__":

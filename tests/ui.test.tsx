@@ -174,5 +174,50 @@ describe('Phase 2 MVP Web App UI', () => {
     expect(screen.getByText(/Matriks Perbandingan Empat Mazhab/i)).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: /Maliki/i })).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: /Hanbali/i })).toBeInTheDocument();
+
+    // Verify phone-friendly stacked Mazhab comparison cards also render and open citations
+    const mobileCards = screen.getByTestId('mazhab-mobile-cards');
+    const mobileBadges = within(mobileCards).getAllByRole('button', { name: /Lihat rujukan/i });
+    expect(mobileBadges.length).toBeGreaterThan(0);
+    await user.click(mobileBadges[0]!);
+    expect(screen.getByRole('dialog', { name: /Rujukan Fiqh/i })).toBeInTheDocument();
+  });
+
+  it('supports phone GUI ergonomics: Word Explorer stepper, TOC bottom sheet, and tappable bookmarks', async () => {
+    const user = userEvent.setup();
+    const db = makeTestDb();
+    const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
+
+    render(<App db={db} initialBundle={previewBundle} />);
+
+    // Open Solat Walkthrough via bottom/top navigation
+    const flowTab = screen.getByRole('button', { name: /^Aliran Solat$/i });
+    await user.click(flowTab);
+    expect(flowTab).toHaveAttribute('aria-current', 'page');
+
+    // Step through Arabic words using the mobile-friendly Word Explorer stepper
+    await user.click(screen.getByRole('button', { name: /Kalimah berikutnya/i }));
+    expect(
+      screen.getByText('[Maksud konteks perkataan kedua dalam pratonton]')
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Kalimah terdahulu/i }));
+    expect(
+      screen.getByText('[Maksud konteks perkataan pertama dalam pratonton]')
+    ).toBeInTheDocument();
+
+    // Open Jumpable TOC bottom sheet and jump to step 2 (Ruku')
+    await user.click(screen.getByRole('button', { name: /Isi Kandungan \(Tertib\)/i }));
+    const tocNav = screen.getByRole('navigation', { name: /Senarai langkah solat/i });
+    await user.click(within(tocNav).getByRole('button', { name: /2\./i }));
+    expect(screen.getByText(/Langkah 2 \//i)).toBeInTheDocument();
+
+    // Bookmark Ruku', return to step 1, then tap the bookmark to jump directly back to Ruku'
+    await user.click(screen.getByRole('button', { name: /Tanda buku langkah/i }));
+    await user.click(screen.getByRole('button', { name: /Sebelum/i }));
+    expect(screen.getByText(/Langkah 1 \//i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Tanda Buku \(1\)/i }));
+    await user.click(screen.getByRole('button', { name: /\[Pratonton\] Postur Tunduk \(Ruku'\)/i }));
+    expect(await screen.findByText(/Langkah 2 \//i)).toBeInTheDocument();
   });
 });

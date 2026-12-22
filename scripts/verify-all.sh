@@ -4,9 +4,10 @@ set -euo pipefail
 echo "==> [1/6] Validating static JSON datasets (TypeScript/Zod)..."
 npm run validate:data
 
-echo "==> [2/6] Running Python unit tests, harakat audit & SHA-256 manifest..."
+echo "==> [2/6] Running Python unit tests, harakat audit, phone GUI audit & SHA-256 manifest..."
 python3 -m unittest discover -s tools -v
 python3 tools/audit_dataset.py --data-dir src/data
+python3 tools/audit_mobile_ui.py --root .
 python3 tools/generate_manifest.py --data-dir src/data --out exports/dataset-integrity-manifest.json
 
 echo "==> [3/6] Compiling & running Java 21 Fiqh Citation Verifier (when javac available)..."

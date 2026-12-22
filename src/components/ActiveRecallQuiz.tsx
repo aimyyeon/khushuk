@@ -173,40 +173,41 @@ export function ActiveRecallQuiz({
   };
 
   const currentQuestion = questions[currentIndex];
+  const timerPercent = Math.round((remainingSec / QUIZ_DURATION_SECONDS) * 100);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Retention Stats Bar */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <p className="text-xs font-medium text-slate-500">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
+          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Item Dijejak' : 'Items Tracked'}
           </p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">
+          <p className="mt-0.5 text-xl font-bold text-slate-900 sm:mt-1 sm:text-2xl">
             {retentionSummary.totalTracked}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <p className="text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
+          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Perlu Ulangkaji' : 'Due for Review'}
           </p>
-          <p className="mt-1 text-2xl font-bold text-amber-600">
+          <p className="mt-0.5 text-xl font-bold text-amber-600 sm:mt-1 sm:text-2xl">
             {retentionSummary.dueNow}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <p className="text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
+          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Dikuasai' : 'Mastered'}
           </p>
-          <p className="mt-1 text-2xl font-bold text-emerald-700">
+          <p className="mt-0.5 text-xl font-bold text-emerald-700 sm:mt-1 sm:text-2xl">
             {retentionSummary.masteredCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-          <p className="text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
+          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Ketepatan Purata' : 'Avg Accuracy'}
           </p>
-          <p className="mt-1 text-2xl font-bold text-teal-700">
+          <p className="mt-0.5 text-xl font-bold text-teal-700 sm:mt-1 sm:text-2xl">
             {retentionSummary.averageAccuracyPercent}%
           </p>
         </div>
@@ -214,16 +215,16 @@ export function ActiveRecallQuiz({
 
       {/* Idle: Launchpad */}
       {phase === 'idle' && (
-        <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-teal-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="flex items-center gap-2 text-teal-700">
-            <Brain className="h-5 w-5" />
+            <Brain className="h-5 w-5 shrink-0" />
             <span className="text-xs font-bold uppercase tracking-wider">
               {language === 'bm'
                 ? 'Latihan Ingatan Aktif Pra-Solat (2 Minit)'
                 : 'Pre-Prayer Active Recall Engine (2 Minutes)'}
             </span>
           </div>
-          <h2 className="mt-2 text-xl font-bold text-slate-900">
+          <h2 className="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
             {language === 'bm'
               ? 'Mantapkan Maksud Sebelum Masuk Waktu Solat'
               : 'Internalize Meanings Before You Stand for Solat'}
@@ -234,19 +235,19 @@ export function ActiveRecallQuiz({
               : 'Choose a 2-minute retrieval drill. Your spaced-repetition schedule and scores persist locally in your browser.'}
           </p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3">
             {MODULE_OPTIONS.map((mod) => (
               <button
                 key={mod.id}
                 type="button"
                 onClick={() => startQuiz(mod.id)}
                 disabled={dataset.recitations.length === 0 && dataset.steps.length === 0}
-                className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left transition hover:border-teal-500 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[68px] flex-col items-start justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition active:scale-[0.99] hover:border-teal-500 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-50 sm:p-4"
               >
                 <span className="text-sm font-bold text-slate-900">
                   {language === 'bm' ? mod.labelBM : mod.labelEN}
                 </span>
-                <span className="mt-1 text-xs text-slate-600">
+                <span className="mt-1 text-xs leading-relaxed text-slate-600">
                   {language === 'bm' ? mod.descBM : mod.descEN}
                 </span>
               </button>
@@ -257,8 +258,8 @@ export function ActiveRecallQuiz({
 
       {/* Active Quiz Session */}
       {phase === 'active' && currentQuestion && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <div className="flex items-center justify-between gap-3 pb-2.5">
             <span className="text-xs font-bold uppercase tracking-wide text-teal-700">
               {language === 'bm'
                 ? `Soalan ${currentIndex + 1} / ${questions.length}`
@@ -269,13 +270,19 @@ export function ActiveRecallQuiz({
               {formatTimer(remainingSec)}
             </span>
           </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-teal-600 transition-all duration-500"
+              style={{ width: `${timerPercent}%` }}
+            />
+          </div>
 
           <h3 className="mt-4 text-base font-bold text-slate-900">
             {language === 'bm' ? currentQuestion.promptBM : currentQuestion.promptEN}
           </h3>
 
           {currentQuestion.arabicFocus && (
-            <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 p-4 text-center">
+            <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-center sm:p-4">
               <p
                 dir="rtl"
                 lang="ar"
@@ -289,7 +296,7 @@ export function ActiveRecallQuiz({
           {currentQuestion.sequencePreview && (
             <div
               dir="rtl"
-              className="mt-4 flex flex-wrap justify-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-4"
+              className="mt-4 flex flex-wrap justify-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3.5 sm:p-4"
             >
               {currentQuestion.sequencePreview.map((slot, idx) => (
                 <span
@@ -308,7 +315,7 @@ export function ActiveRecallQuiz({
             </div>
           )}
 
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-2">
             {currentQuestion.choices.map((choice) => {
               const isPicked = selectedChoice === choice.id;
               const isCorrect = choice.id === currentQuestion.correctChoiceId;
@@ -331,7 +338,7 @@ export function ActiveRecallQuiz({
                   type="button"
                   disabled={selectedChoice !== null}
                   onClick={() => void handleAnswer(choice.id)}
-                  className={`rounded-xl border p-3.5 text-left text-sm font-semibold transition ${btnStyle}`}
+                  className={`min-h-[52px] rounded-xl border p-3.5 text-left text-sm font-semibold transition active:scale-[0.99] ${btnStyle}`}
                 >
                   {choice.arabic ? (
                     <span
@@ -350,7 +357,7 @@ export function ActiveRecallQuiz({
           </div>
 
           {selectedChoice !== null && (
-            <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:mt-5">
               <div className="flex items-center gap-2 text-sm font-bold">
                 {selectedChoice === currentQuestion.correctChoiceId ? (
                   <>
@@ -380,7 +387,7 @@ export function ActiveRecallQuiz({
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-4 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+                className="mt-4 min-h-[44px] w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white active:scale-[0.98] hover:bg-teal-800 sm:w-auto sm:py-2"
               >
                 {currentIndex + 1 >= questions.length
                   ? language === 'bm'
@@ -397,7 +404,7 @@ export function ActiveRecallQuiz({
 
       {/* Finished Summary */}
       {phase === 'finished' && (
-        <section className="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm">
+        <section className="rounded-2xl border border-emerald-200 bg-white p-5 text-center shadow-sm sm:p-6">
           <Trophy className="mx-auto h-10 w-10 text-amber-500" />
           <h3 className="mt-3 text-xl font-bold text-slate-900">
             {language === 'bm' ? 'Sesi Ingatan Aktif Selesai!' : 'Active Recall Complete!'}
@@ -413,11 +420,11 @@ export function ActiveRecallQuiz({
             );
           })()}
 
-          <div className="mt-5 flex justify-center gap-3">
+          <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3">
             <button
               type="button"
               onClick={() => startQuiz(selectedModule)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white active:scale-[0.98] hover:bg-teal-800"
             >
               <RotateCcw className="h-4 w-4" />
               <span>{language === 'bm' ? 'Ulang Latihan' : 'Drill Again'}</span>
@@ -425,7 +432,7 @@ export function ActiveRecallQuiz({
             <button
               type="button"
               onClick={() => setPhase('idle')}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 active:scale-[0.98] hover:bg-slate-50"
             >
               {language === 'bm' ? 'Tukar Modul' : 'Change Module'}
             </button>
