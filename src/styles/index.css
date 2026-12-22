@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .font-arabic,
+  .font-arabic-display {
+    font-feature-settings: 'kern' 1, 'liga' 1, 'mark' 1, 'mkmk' 1;
+    text-rendering: optimizeLegibility;
+  }
+}

@@ -2,10 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  loadValidatedDatasetFromDir,
-  validateRawDataset,
-} from '../src/validators/datasetValidator.js';
+import { loadValidatedDatasetFromDir } from '../src/validators/datasetFsLoader.js';
+import { validateRawDataset } from '../src/validators/datasetValidator.js';
 import { createSyntheticDataset } from './fixtures/syntheticDataset.js';
 
 const tempDirs: string[] = [];

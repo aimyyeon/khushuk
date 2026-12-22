@@ -18,7 +18,7 @@ These baseline constraints are immutable across every autonomous coding session 
    - Rumi transliteration must remain opt-in (OFF by default) with an explicit theological disclaimer.
 
 5. **Phased Scope Discipline**
-   - Strictly respect phase boundaries defined in `README-khushuk.md`:
+   - Strictly respect phase boundaries defined in `README.md`:
      - Phase 1: Schemas, static data architecture, validation runners, and asatizah export tooling only. No UI, no 3D models, no audio assets, no browser state storage.
    - Keep external runtime dependencies minimal.
 

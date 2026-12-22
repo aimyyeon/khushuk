@@ -1,4 +1,4 @@
-// Core Data Contracts for Khushuk Domain (aligned with README-khushuk.md Section 5)
+// Core Data Contracts for Khushuk Domain (aligned with README.md Section 5)
 
 export type MazhabId = 'syafii' | 'hanafi' | 'maliki' | 'hanbali';
 

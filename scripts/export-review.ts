@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { resolve } from 'node:path';
 import { writeReviewArtifacts } from '../src/exporters/reviewExporter.js';
-import { loadValidatedDatasetFromDir } from '../src/validators/datasetValidator.js';
+import { loadValidatedDatasetFromDir } from '../src/validators/datasetFsLoader.js';
 
 function main(): void {
   const dataDir = resolve(process.cwd(), process.env.KHUSHUK_DATA_DIR ?? 'src/data');

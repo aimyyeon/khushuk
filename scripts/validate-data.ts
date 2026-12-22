@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { resolve } from 'node:path';
-import { loadRawDatasetFromDir, validateRawDataset } from '../src/validators/datasetValidator.js';
+import { loadRawDatasetFromDir } from '../src/validators/datasetFsLoader.js';
+import { validateRawDataset } from '../src/validators/datasetValidator.js';
 
 function main(): void {
   const args = new Set(process.argv.slice(2));
