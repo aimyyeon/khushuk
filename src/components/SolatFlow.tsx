@@ -62,6 +62,16 @@ export function SolatFlow({
     return matched?.type ?? 'fardhu';
   });
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const prevStepKeyRef = useRef<string | null>(null);
+
+  const scrollToTop = () => {
+    if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  };
 
   useEffect(() => {
     if (!activePrayerId) return;
@@ -88,6 +98,17 @@ export function SolatFlow({
 
   const handPosture = getStandingHandPosture(activeMazhab);
 
+  const clampedIndex = sequence.length > 0 ? Math.min(Math.max(0, activeStepIndex), sequence.length - 1) : 0;
+  const stepKey = selectedPrayer ? `${selectedPrayer.id}:${clampedIndex}` : null;
+
+  useEffect(() => {
+    if (!stepKey) return;
+    if (prevStepKeyRef.current !== null && prevStepKeyRef.current !== stepKey) {
+      scrollToTop();
+    }
+    prevStepKeyRef.current = stepKey;
+  }, [stepKey]);
+
   const handleCategoryChange = (nextCategory: 'fardhu' | 'sunnah') => {
     setPrayerCategory(nextCategory);
     const firstInCategory = dataset.prayers.find((p) => p.type === nextCategory);
@@ -107,11 +128,17 @@ export function SolatFlow({
     );
   }
 
-  const clampedIndex = sequence.length > 0 ? Math.min(Math.max(0, activeStepIndex), sequence.length - 1) : 0;
   const currentEntry = sequence[clampedIndex];
   const groupedRecitations = currentEntry ? groupRecitationsByVariant(currentEntry.recitations) : [];
   const progressPercent = sequence.length > 0 ? Math.round(((clampedIndex + 1) / sequence.length) * 100) : 0;
   const stepBookmarked = currentEntry ? isBookmarked('step', currentEntry.step.id) : false;
+
+  const goToStep = (nextIndex: number) => {
+    if (nextIndex === clampedIndex) {
+      scrollToTop();
+    }
+    onSelectStepIndex(nextIndex);
+  };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
     const touch = event.touches[0];
@@ -130,9 +157,9 @@ export function SolatFlow({
     if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
 
     if (dx < 0 && clampedIndex < sequence.length - 1) {
-      onSelectStepIndex(clampedIndex + 1);
+      goToStep(clampedIndex + 1);
     } else if (dx > 0 && clampedIndex > 0) {
-      onSelectStepIndex(clampedIndex - 1);
+      goToStep(clampedIndex - 1);
     }
   };
 
@@ -144,11 +171,13 @@ export function SolatFlow({
     tocByRakaat.set(item.rakaatIndex, list);
   }
 
+  const nextEntry = clampedIndex < sequence.length - 1 ? sequence[clampedIndex + 1] : undefined;
+
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Category Toggle (Fardhu vs Sunnah — Phase 4) + Prayer Selector Bar */}
+      {/* Zone 1: Compact Prayer & Mode Selector */}
       <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div
             className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold"
             role="group"
@@ -178,51 +207,37 @@ export function SolatFlow({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div
-              className="inline-flex rounded-xl bg-teal-50/90 p-1 text-xs font-bold ring-1 ring-teal-200"
-              role="group"
-              aria-label={language === 'bm' ? 'Mod aliran solat' : 'Solat flow mode'}
+          <div
+            className="inline-flex rounded-xl bg-teal-50/90 p-1 text-xs font-bold ring-1 ring-teal-200"
+            role="group"
+            aria-label={language === 'bm' ? 'Mod aliran solat' : 'Solat flow mode'}
+          >
+            <button
+              type="button"
+              onClick={() => setFlowMode('guide')}
+              className={`min-h-[36px] rounded-lg px-3 py-1.5 transition ${
+                flowMode === 'guide'
+                  ? 'bg-teal-700 text-white shadow-sm'
+                  : 'text-teal-900 hover:bg-teal-100/70'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => setFlowMode('guide')}
-                className={`min-h-[36px] rounded-lg px-3 py-1.5 transition ${
-                  flowMode === 'guide'
-                    ? 'bg-teal-700 text-white shadow-sm'
-                    : 'text-teal-900 hover:bg-teal-100/70'
-                }`}
-              >
-                {language === 'bm' ? 'Panduan Langkah' : 'Step Guide'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFlowMode('simulate');
-                  setTocOpen(false);
-                }}
-                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
-                  flowMode === 'simulate'
-                    ? 'bg-teal-700 text-white shadow-sm'
-                    : 'text-teal-900 hover:bg-teal-100/70'
-                }`}
-              >
-                <PlayCircle className="h-3.5 w-3.5" />
-                <span>{language === 'bm' ? 'Simulasi Bacaan' : 'Recitation Simulator'}</span>
-              </button>
-            </div>
-
-            {flowMode === 'guide' && (
-              <button
-                type="button"
-                onClick={() => setTocOpen((v) => !v)}
-                aria-expanded={tocOpen}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
-              >
-                <ListOrdered className="h-4 w-4 text-teal-700" />
-                <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
-              </button>
-            )}
+              {language === 'bm' ? 'Panduan Langkah' : 'Step Guide'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFlowMode('simulate');
+                setTocOpen(false);
+              }}
+              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                flowMode === 'simulate'
+                  ? 'bg-teal-700 text-white shadow-sm'
+                  : 'text-teal-900 hover:bg-teal-100/70'
+              }`}
+            >
+              <PlayCircle className="h-3.5 w-3.5" />
+              <span>{language === 'bm' ? 'Simulasi Bacaan' : 'Recitation Simulator'}</span>
+            </button>
           </div>
         </div>
 
@@ -244,7 +259,7 @@ export function SolatFlow({
                     onSelectPrayer(prayer.id);
                     onSelectStepIndex(0);
                   }}
-                  className={`min-h-[42px] shrink-0 snap-start rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-[0.98] ${
+                  className={`min-h-[40px] shrink-0 snap-start rounded-xl px-3.5 py-1.5 text-sm font-semibold transition active:scale-[0.98] ${
                     isActive
                       ? 'bg-teal-700 text-white shadow-sm'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -270,6 +285,177 @@ export function SolatFlow({
         />
       ) : (
         <>
+          {/* Zone 2: Unified Step Hero, Progress & Quick-Skip Card */}
+          <section
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            {/* Slim Top Progress Bar */}
+            <div className="h-1.5 w-full bg-slate-100" aria-hidden="true">
+              <div
+                className="h-full bg-teal-600 transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+
+            {/* Integrated Step Position & Skip-to-Part Toolbar */}
+            <div
+              data-testid="solat-quick-jump"
+              className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5 sm:px-5"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-700">
+                  {language === 'bm'
+                    ? `Rakaat ${currentEntry.rakaatIndex} daripada ${selectedPrayer.rakaatCount} • Langkah ${clampedIndex + 1} / ${sequence.length}`
+                    : `Rakaat ${currentEntry.rakaatIndex} of ${selectedPrayer.rakaatCount} • Step ${clampedIndex + 1} / ${sequence.length}`}
+                </span>
+                {tocByRakaat.size > 1 && (
+                  <div
+                    className="inline-flex rounded-lg bg-white p-0.5 ring-1 ring-slate-200"
+                    role="group"
+                    aria-label={language === 'bm' ? 'Pilih rakaat' : 'Jump to rakaat'}
+                  >
+                    {Array.from(tocByRakaat.entries()).map(([rakaat, items]) => {
+                      const firstStep = items[0];
+                      if (!firstStep) return null;
+                      const isActiveRakaat = rakaat === currentEntry.rakaatIndex;
+                      return (
+                        <button
+                          key={rakaat}
+                          type="button"
+                          onClick={() => goToStep(firstStep.sequenceIndex)}
+                          aria-pressed={isActiveRakaat}
+                          className={`min-h-[28px] rounded-md px-2 py-0.5 text-xs font-bold transition ${
+                            isActiveRakaat
+                              ? 'bg-teal-700 text-white shadow-sm'
+                              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                          }`}
+                        >
+                          R{rakaat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label={
+                    language === 'bm' ? 'Pilih bahagian solat' : 'Skip to part of prayer'
+                  }
+                  value={clampedIndex}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (Number.isInteger(parsed) && parsed >= 0 && parsed < sequence.length) {
+                      goToStep(parsed);
+                    }
+                  }}
+                  className="min-h-[36px] max-w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-teal-500 focus:outline-none sm:max-w-[230px]"
+                >
+                  {Array.from(tocByRakaat.entries()).map(([rakaat, items]) => (
+                    <optgroup key={rakaat} label={`Rakaat ${rakaat}`}>
+                      {items.map((item) => (
+                        <option key={item.sequenceIndex} value={item.sequenceIndex}>
+                          {item.sequenceIndex + 1}.{' '}
+                          {language === 'bm' ? item.step.nameBM : item.step.nameEN}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => setTocOpen((v) => !v)}
+                  aria-expanded={tocOpen}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
+                    tocOpen
+                      ? 'border-teal-300 bg-teal-50 text-teal-900'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <ListOrdered className="h-3.5 w-3.5 text-teal-700" />
+                  <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Active Step Title, Ruling & Mandatory Tuma'ninah */}
+            <div className="p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h2 className="text-lg font-bold text-slate-900 sm:text-2xl">
+                      {language === 'bm' ? currentEntry.step.nameBM : currentEntry.step.nameEN}
+                    </h2>
+                    <span
+                      dir="rtl"
+                      lang="ar"
+                      className="font-arabic text-2xl leading-[1.9] text-teal-900"
+                    >
+                      {currentEntry.step.arabicName}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <FiqhBadge
+                    rule={currentEntry.effectiveRule}
+                    scope="posture"
+                    language={language}
+                    onInspect={onInspectRule}
+                  />
+                  {currentEntry.isFallbackToSyafii && (
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.6875rem] font-medium text-slate-600">
+                      {language === 'bm'
+                        ? `Rujukan ${MAZHAB_PROFILES[activeMazhab].shortLabel} belum dikurasi (papar Syafi'i)`
+                        : `${MAZHAB_PROFILES[activeMazhab].shortLabel} ruling pending (showing Syafi'i)`}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onToggleBookmark('step', currentEntry.step.id)}
+                    className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border p-2 transition active:scale-[0.96] ${
+                      stepBookmarked
+                        ? 'border-amber-300 bg-amber-50 text-amber-700'
+                        : 'border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+                    }`}
+                    aria-label={
+                      stepBookmarked
+                        ? language === 'bm'
+                          ? 'Buang tanda buku langkah'
+                          : 'Remove step bookmark'
+                        : language === 'bm'
+                          ? 'Tanda buku langkah'
+                          : 'Bookmark step'
+                    }
+                  >
+                    <Bookmark className="h-4 w-4" fill={stepBookmarked ? 'currentColor' : 'none'} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mandatory Tuma'ninah Validation Callout (PRD FR-1) */}
+              {currentEntry.effectiveRule.requiresTumaninah && (
+                <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 sm:text-sm">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                  <p>
+                    <strong>
+                      {language === 'bm'
+                        ? 'Kriteria Wajib — Tuma\'ninah:'
+                        : 'Mandatory Criteria — Tuma\'ninah:'}
+                    </strong>{' '}
+                    {language === 'bm'
+                      ? 'Berhenti seketika dalam keadaan tenang sebelum beralih ke rukun seterusnya.'
+                      : 'Pause briefly in complete physical stillness before moving to the next pillar.'}
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+
           {/* Jumpable Visual Table of Contents (Bottom Sheet on Phone, Inline Card on Desktop) */}
           {tocOpen && (
             <div
@@ -301,7 +487,7 @@ export function SolatFlow({
                   {Array.from(tocByRakaat.entries()).map(([rakaat, items]) => (
                     <div key={rakaat}>
                       <p className="mb-2 text-xs font-bold uppercase tracking-wide text-teal-800">
-                        {language === 'bm' ? `Rakaat ${rakaat}` : `Rakaat ${rakaat}`}
+                        {`Rakaat ${rakaat}`}
                       </p>
                       <div className="space-y-1.5">
                         {items.map((item) => {
@@ -311,7 +497,7 @@ export function SolatFlow({
                               key={`${rakaat}-${item.sequenceIndex}`}
                               type="button"
                               onClick={() => {
-                                onSelectStepIndex(item.sequenceIndex);
+                                goToStep(item.sequenceIndex);
                                 setTocOpen(false);
                               }}
                               className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium transition active:scale-[0.99] ${
@@ -342,115 +528,9 @@ export function SolatFlow({
             </div>
           )}
 
-          {/* Tertib Sequence Progress Bar */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
-              <span>
-                {language === 'bm'
-                  ? `Rakaat ${currentEntry.rakaatIndex} daripada ${selectedPrayer.rakaatCount} • Langkah ${clampedIndex + 1} / ${sequence.length}`
-                  : `Rakaat ${currentEntry.rakaatIndex} of ${selectedPrayer.rakaatCount} • Step ${clampedIndex + 1} / ${sequence.length}`}
-              </span>
-              <span>{progressPercent}%</span>
-            </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-              <div
-                className="h-full rounded-full bg-teal-600 transition-all duration-300"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Active Step Header Card (Supports Left/Right Swipe on Phone) */}
-          <section
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
-                  {language === 'bm'
-                    ? `Tertib #${clampedIndex + 1} • Rakaat ${currentEntry.rakaatIndex}`
-                    : `Sequence #${clampedIndex + 1} • Rakaat ${currentEntry.rakaatIndex}`}
-                </p>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h2 className="text-lg font-bold text-slate-900 sm:text-2xl">
-                    {language === 'bm' ? currentEntry.step.nameBM : currentEntry.step.nameEN}
-                  </h2>
-                  <span
-                    dir="rtl"
-                    lang="ar"
-                    className="font-arabic text-2xl leading-[1.9] text-teal-900"
-                  >
-                    {currentEntry.step.arabicName}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <FiqhBadge
-                  rule={currentEntry.effectiveRule}
-                  scope="posture"
-                  language={language}
-                  onInspect={onInspectRule}
-                />
-                {currentEntry.isFallbackToSyafii && (
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
-                    {language === 'bm'
-                      ? `Rujukan ${MAZHAB_PROFILES[activeMazhab].shortLabel} belum dikurasi (papar Syafi'i)`
-                      : `${MAZHAB_PROFILES[activeMazhab].shortLabel} ruling pending (showing Syafi'i)`}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => onToggleBookmark('step', currentEntry.step.id)}
-                  className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border p-2 transition active:scale-[0.96] sm:min-h-0 sm:min-w-0 sm:rounded-lg sm:p-1.5 ${
-                    stepBookmarked
-                      ? 'border-amber-300 bg-amber-50 text-amber-700'
-                      : 'border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-800'
-                  }`}
-                  aria-label={
-                    stepBookmarked
-                      ? language === 'bm'
-                        ? 'Buang tanda buku langkah'
-                        : 'Remove step bookmark'
-                      : language === 'bm'
-                        ? 'Tanda buku langkah'
-                        : 'Bookmark step'
-                  }
-                >
-                  <Bookmark className="h-4 w-4" fill={stepBookmarked ? 'currentColor' : 'none'} />
-                </button>
-              </div>
-            </div>
-
-            {/* Mandatory Tuma'ninah Validation Callout (PRD FR-1) */}
-            {currentEntry.effectiveRule.requiresTumaninah && (
-              <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 sm:text-sm">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-                <p>
-                  <strong>
-                    {language === 'bm'
-                      ? 'Kriteria Wajib — Tuma\'ninah:'
-                      : 'Mandatory Criteria — Tuma\'ninah:'}
-                  </strong>{' '}
-                  {language === 'bm'
-                    ? 'Berhenti seketika dalam keadaan tenang sebelum beralih ke rukun seterusnya.'
-                    : 'Pause briefly in complete physical stillness before moving to the next pillar.'}
-                </p>
-              </div>
-            )}
-
-            <p className="mt-3 text-[11px] text-slate-400 md:hidden">
-              {language === 'bm'
-                ? 'Leret kiri/kanan pada kad ini atau guna butang bawah untuk tukar langkah.'
-                : 'Swipe left/right on this card or use the bottom bar to move between steps.'}
-            </p>
-          </section>
-
-          {/* Main Content Grid: 2D/3D Posture Engine + Word-by-Word Recitation Explorer */}
-          <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-5">
+          {/* Zone 3: Focused Study Area (Posture Viewer + Word-by-Word Recitations) */}
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-start">
+            <div className="space-y-2.5 lg:sticky lg:top-24 lg:col-span-5">
               {currentEntry.step.postureDiagram2D === 'tertib' ? (
                 <div
                   data-testid="tertib-info-card"
@@ -479,20 +559,20 @@ export function SolatFlow({
                   </p>
                 </div>
               ) : (
-                <>
+                <div className="space-y-2">
                   <div
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"
+                    className="flex items-center justify-between px-1"
                     role="group"
                     aria-label={language === 'bm' ? 'Mod paparan postur' : 'Posture renderer mode'}
                   >
-                    <span className="text-xs font-semibold text-slate-600">
-                      {language === 'bm' ? 'Mod Visual:' : 'Visual Mode:'}
+                    <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      {language === 'bm' ? 'Panduan Postur' : 'Posture Guide'}
                     </span>
-                    <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                    <div className="inline-flex rounded-xl bg-slate-200/70 p-0.5 text-xs font-bold">
                       <button
                         type="button"
                         onClick={() => setPostureMode('2d')}
-                        className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-3 py-1 transition ${
+                        className={`inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2.5 py-1 transition ${
                           postureMode === '2d'
                             ? 'bg-white text-teal-800 shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
@@ -504,7 +584,7 @@ export function SolatFlow({
                       <button
                         type="button"
                         onClick={() => setPostureMode('3d')}
-                        className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-3 py-1 transition ${
+                        className={`inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2.5 py-1 transition ${
                           postureMode === '3d'
                             ? 'bg-white text-teal-800 shadow-sm'
                             : 'text-slate-600 hover:text-slate-900'
@@ -541,7 +621,7 @@ export function SolatFlow({
                       />
                     </Suspense>
                   )}
-                </>
+                </div>
               )}
             </div>
 
@@ -570,27 +650,35 @@ export function SolatFlow({
             </div>
           </div>
 
-          {/* Sticky Thumb-Zone Step Navigation Bar (Floats above Bottom Nav on Phone, Inline Card on Desktop) */}
+          {/* Zone 4: Sticky Thumb-Zone Step Navigation Bar */}
           <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 rounded-2xl border border-slate-200/90 bg-white/95 p-2.5 shadow-lg backdrop-blur-md md:static md:z-auto md:p-4 md:shadow-sm">
             <div className="flex items-center justify-between gap-2.5">
               <button
                 type="button"
                 disabled={clampedIndex === 0}
-                onClick={() => onSelectStepIndex(clampedIndex - 1)}
+                onClick={() => goToStep(clampedIndex - 1)}
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition active:scale-[0.98] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-4"
               >
                 <ChevronLeft className="h-4 w-4 shrink-0" />
                 <span>{language === 'bm' ? 'Sebelum' : 'Previous'}</span>
               </button>
 
-              <span className="hidden text-xs font-bold text-slate-500 sm:inline">
-                {clampedIndex + 1} / {sequence.length}
-              </span>
+              <div className="hidden min-w-0 flex-col items-center text-center sm:flex">
+                <span className="text-xs font-bold text-slate-700">
+                  {clampedIndex + 1} / {sequence.length}
+                </span>
+                {nextEntry && (
+                  <span className="max-w-[240px] truncate text-[0.6875rem] text-slate-500">
+                    {language === 'bm' ? 'Seterusnya: ' : 'Up next: '}
+                    {language === 'bm' ? nextEntry.step.nameBM : nextEntry.step.nameEN}
+                  </span>
+                )}
+              </div>
 
               <button
                 type="button"
                 disabled={clampedIndex >= sequence.length - 1}
-                onClick={() => onSelectStepIndex(clampedIndex + 1)}
+                onClick={() => goToStep(clampedIndex + 1)}
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white transition active:scale-[0.98] hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-4"
               >
                 <span>{language === 'bm' ? 'Seterusnya' : 'Next Step'}</span>

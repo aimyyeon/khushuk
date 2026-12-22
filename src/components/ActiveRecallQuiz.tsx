@@ -180,7 +180,7 @@ export function ActiveRecallQuiz({
       {/* Retention Stats Bar */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
-          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[0.6875rem] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Item Dijejak' : 'Items Tracked'}
           </p>
           <p className="mt-0.5 text-xl font-bold text-slate-900 sm:mt-1 sm:text-2xl">
@@ -188,7 +188,7 @@ export function ActiveRecallQuiz({
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
-          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[0.6875rem] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Perlu Ulangkaji' : 'Due for Review'}
           </p>
           <p className="mt-0.5 text-xl font-bold text-amber-600 sm:mt-1 sm:text-2xl">
@@ -196,7 +196,7 @@ export function ActiveRecallQuiz({
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
-          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[0.6875rem] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Dikuasai' : 'Mastered'}
           </p>
           <p className="mt-0.5 text-xl font-bold text-emerald-700 sm:mt-1 sm:text-2xl">
@@ -204,7 +204,7 @@ export function ActiveRecallQuiz({
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-3.5">
-          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[0.6875rem] font-medium text-slate-500 sm:text-xs">
             {language === 'bm' ? 'Ketepatan Purata' : 'Avg Accuracy'}
           </p>
           <p className="mt-0.5 text-xl font-bold text-teal-700 sm:mt-1 sm:text-2xl">

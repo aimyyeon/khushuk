@@ -63,7 +63,7 @@ export function MazhabMatrix({
                     {language === 'bm' ? profile.labelBM : profile.labelEN}
                   </span>
                   {isSelected && (
-                    <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[0.625rem] font-bold text-white">
                       {language === 'bm' ? 'Aktif' : 'Active'}
                     </span>
                   )}
@@ -71,7 +71,7 @@ export function MazhabMatrix({
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                   {language === 'bm' ? profile.summaryBM : profile.summaryEN}
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-semibold">
+                <div className="mt-2.5 flex flex-wrap gap-1.5 text-[0.625rem] font-semibold">
                   <span className="rounded bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">
                     Qiyam: {profile.handPosture.toUpperCase()}
                   </span>
@@ -116,7 +116,7 @@ export function MazhabMatrix({
               {rows.map((row) => (
                 <div key={row.id} className="space-y-2.5 p-3.5">
                   <div>
-                    <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-600">
+                    <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-slate-600">
                       {row.scope}
                     </span>
                     <p className="mt-1 text-sm font-bold text-slate-900">
@@ -151,7 +151,7 @@ export function MazhabMatrix({
                               onInspect={onInspectRule}
                             />
                           ) : (
-                            <span className="text-[11px] italic text-slate-400">
+                            <span className="text-[0.6875rem] italic text-slate-400">
                               {language === 'bm' ? 'Belum dikurasi' : 'Pending curation'}
                             </span>
                           )}
@@ -187,7 +187,7 @@ export function MazhabMatrix({
                   {rows.map((row) => (
                     <tr key={row.id} className="hover:bg-slate-50/70">
                       <td className="sticky left-0 z-10 bg-white px-4 py-3">
-                        <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-600">
+                        <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-slate-600">
                           {row.scope}
                         </span>
                         <p className="mt-1 font-semibold text-slate-900">
@@ -211,7 +211,7 @@ export function MazhabMatrix({
                                 onInspect={onInspectRule}
                               />
                             ) : (
-                              <span className="text-[11px] italic text-slate-400">
+                              <span className="text-[0.6875rem] italic text-slate-400">
                                 {language === 'bm' ? 'Belum dikurasi' : 'Pending curation'}
                               </span>
                             )}

@@ -5,9 +5,26 @@
 
 @layer base {
   html {
+    font-size: 100%;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: contain;
+  }
+
+  html[data-text-size='sm'] {
+    font-size: 90%;
+  }
+
+  html[data-text-size='md'] {
+    font-size: 100%;
+  }
+
+  html[data-text-size='lg'] {
+    font-size: 115%;
+  }
+
+  html[data-text-size='xl'] {
+    font-size: 130%;
   }
 
   body {

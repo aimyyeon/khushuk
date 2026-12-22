@@ -36,6 +36,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
       language: 'bm',
       activeMazhab: 'syafii',
       showTransliteration: false,
+      textSize: 'md',
       activePrayerId: null,
       activeStepIndex: 0,
     });
@@ -45,6 +46,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
         language: 'en',
         activeMazhab: 'maliki',
         showTransliteration: true,
+        textSize: 'lg',
         activePrayerId: 'subuh',
         activeStepIndex: 3,
       },
@@ -54,9 +56,19 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
       language: 'en',
       activeMazhab: 'maliki',
       showTransliteration: true,
+      textSize: 'lg',
       activePrayerId: 'subuh',
       activeStepIndex: 3,
     });
+
+    await saveUserSettings({ textSize: 'sm' }, db);
+    expect((await loadUserSettings(db)).textSize).toBe('sm');
+    await saveUserSettings({ textSize: 'xl' }, db);
+    expect((await loadUserSettings(db)).textSize).toBe('xl');
+
+    // Invalid textSize falls back safely to 'md'
+    await db.preferences.put({ key: 'textSize', value: 'huge' });
+    expect((await loadUserSettings(db)).textSize).toBe('md');
 
     await saveUserSettings({ activeMazhab: 'hanafi' }, db);
     expect((await loadUserSettings(db)).activeMazhab).toBe('hanafi');

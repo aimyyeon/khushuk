@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import type { MazhabId } from '../types/domain.js';
 
 export type AppLanguage = 'bm' | 'en';
+export type TextSizePreset = 'sm' | 'md' | 'lg' | 'xl';
 export type QuizModuleType = 'word_meaning' | 'fill_blank' | 'fiqh_sort' | 'mixed';
 
 export interface UserPreferenceRecord {
@@ -42,6 +43,7 @@ export interface UserSettings {
   language: AppLanguage;
   activeMazhab: MazhabId;
   showTransliteration: boolean; // MUST default to false per PRD FR-3
+  textSize: TextSizePreset;
   activePrayerId: string | null;
   activeStepIndex: number;
 }
@@ -50,6 +52,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   language: 'bm',
   activeMazhab: 'syafii',
   showTransliteration: false,
+  textSize: 'md',
   activePrayerId: null,
   activeStepIndex: 0,
 };
@@ -89,6 +92,11 @@ export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise
       ? mazhabRaw
       : 'syafii';
   const showTransliteration = map.get('showTransliteration') === 'true';
+  const textSizeRaw = map.get('textSize');
+  const textSize: TextSizePreset =
+    textSizeRaw === 'sm' || textSizeRaw === 'lg' || textSizeRaw === 'xl'
+      ? textSizeRaw
+      : 'md';
   const activePrayerId = map.get('activePrayerId') ?? null;
   const parsedIndex = Number(map.get('activeStepIndex') ?? '0');
   const activeStepIndex = Number.isInteger(parsedIndex) && parsedIndex >= 0 ? parsedIndex : 0;
@@ -97,6 +105,7 @@ export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise
     language,
     activeMazhab,
     showTransliteration,
+    textSize,
     activePrayerId: activePrayerId === '' ? null : activePrayerId,
     activeStepIndex,
   };
@@ -115,6 +124,9 @@ export async function saveUserSettings(
   }
   if (patch.showTransliteration !== undefined) {
     entries.push({ key: 'showTransliteration', value: String(patch.showTransliteration) });
+  }
+  if (patch.textSize !== undefined) {
+    entries.push({ key: 'textSize', value: patch.textSize });
   }
   if (patch.activePrayerId !== undefined) {
     entries.push({ key: 'activePrayerId', value: patch.activePrayerId ?? '' });

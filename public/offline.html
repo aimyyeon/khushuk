@@ -9,6 +9,18 @@
       * {
         box-sizing: border-box;
       }
+      html[data-text-size='sm'] {
+        font-size: 90%;
+      }
+      html[data-text-size='md'] {
+        font-size: 100%;
+      }
+      html[data-text-size='lg'] {
+        font-size: 115%;
+      }
+      html[data-text-size='xl'] {
+        font-size: 130%;
+      }
       body {
         margin: 0;
         min-height: 100dvh;
@@ -30,6 +42,26 @@
         padding: 1.75rem 1.5rem;
         text-align: center;
         box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .text-size-btn {
+        margin-top: 0;
+        width: auto;
+        min-height: 36px;
+        background: #f1f5f9;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
       }
       .badge {
         display: inline-block;
@@ -70,7 +102,17 @@
   </head>
   <body>
     <main class="card">
-      <span class="badge">Khushuk PWA • Offline Mode</span>
+      <div class="card-header">
+        <span class="badge">Khushuk PWA • Offline Mode</span>
+        <button
+          id="text-size-toggle"
+          type="button"
+          class="text-size-btn"
+          aria-label="Laraskan saiz teks / Adjust text size"
+        >
+          Aa 100%
+        </button>
+      </div>
       <h1>Anda sedang berada di luar talian</h1>
       <p>
         Khushuk direka sebagai latihan pra-solat luar talian. Muat semula halaman apabila
@@ -78,5 +120,41 @@
       </p>
       <button type="button" onclick="window.location.reload()">Muat Semula / Retry</button>
     </main>
+    <script>
+      (function () {
+        var presets = [
+          { id: 'sm', pct: 90 },
+          { id: 'md', pct: 100 },
+          { id: 'lg', pct: 115 },
+          { id: 'xl', pct: 130 },
+        ];
+        var key = 'khushuk_text_size';
+        var btn = document.getElementById('text-size-toggle');
+        var current = 'md';
+        try {
+          var saved = window.localStorage.getItem(key);
+          if (saved && presets.some(function (p) { return p.id === saved; })) {
+            current = saved;
+          }
+        } catch (e) {}
+        function apply(id) {
+          current = id;
+          document.documentElement.dataset.textSize = id;
+          var match = presets.find(function (p) { return p.id === id; }) || presets[1];
+          if (btn) btn.textContent = 'Aa ' + match.pct + '%';
+          try {
+            window.localStorage.setItem(key, id);
+          } catch (e) {}
+        }
+        apply(current);
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var idx = presets.findIndex(function (p) { return p.id === current; });
+            var next = presets[(idx + 1) % presets.length];
+            apply(next.id);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

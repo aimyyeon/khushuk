@@ -227,4 +227,99 @@ describe('Phase 2 MVP Web App UI', () => {
     await user.click(screen.getByRole('button', { name: /Bacaan Seterusnya/i }));
     expect(screen.getByText(/2 \/ 7/i)).toBeInTheDocument();
   });
+
+  it('provides a persistent text size adjustment button on every page and persists selection', async () => {
+    const user = userEvent.setup();
+    const db = makeTestDb();
+    const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
+
+    render(<App db={db} initialBundle={previewBundle} />);
+
+    // Default text size is md (100%)
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'md');
+
+    const getSizeButton = () => screen.getByRole('button', { name: /Laraskan saiz teks/i });
+    expect(getSizeButton()).toHaveTextContent('Aa');
+
+    // Open text size panel on Active Recall landing page and increase to Large (115%)
+    await user.click(getSizeButton());
+    const panel = screen.getByRole('region', { name: /Kawalan saiz teks/i });
+    await user.click(within(panel).getByRole('button', { name: /Besarkan saiz teks/i }));
+
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'lg');
+    expect(getSizeButton()).toHaveTextContent('115%');
+
+    // Close with Escape
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: /Kawalan saiz teks/i })).not.toBeInTheDocument();
+
+    // Navigate across every other page and verify the button remains present & active
+    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
+    expect(getSizeButton()).toHaveTextContent('115%');
+
+    await user.click(screen.getByRole('button', { name: /Matriks Mazhab/i }));
+    expect(getSizeButton()).toHaveTextContent('115%');
+
+    await user.click(screen.getByRole('button', { name: /Tanda Buku/i }));
+    expect(getSizeButton()).toHaveTextContent('115%');
+
+    // Adjust via preset buttons (XL -> S -> Reset to 100%)
+    await user.click(getSizeButton());
+    const panelOnBookmarks = screen.getByRole('region', { name: /Kawalan saiz teks/i });
+    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Sangat Besar \(130%\)/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'xl');
+    expect(getSizeButton()).toHaveTextContent('130%');
+    expect(within(panelOnBookmarks).getByRole('button', { name: /Besarkan saiz teks/i })).toBeDisabled();
+
+    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Kecil \(90%\)/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'sm');
+    expect(getSizeButton()).toHaveTextContent('90%');
+    expect(within(panelOnBookmarks).getByRole('button', { name: /Kecilkan saiz teks/i })).toBeDisabled();
+
+    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Set Semula \(100%\)/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'md');
+    expect(getSizeButton()).toHaveTextContent('Aa');
+  });
+
+  it('shows target language on language toggle, scrolls to top on Next, and lets user skip directly to any prayer part', async () => {
+    const user = userEvent.setup();
+    const db = makeTestDb();
+    const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
+    const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+
+    try {
+      render(<App db={db} initialBundle={previewBundle} />);
+
+      // App defaults to BM -> button shows EN; switching to EN -> button shows BM
+      const langButton = screen.getByRole('button', { name: /Toggle language/i });
+      expect(langButton).toHaveTextContent('EN');
+      await user.click(langButton);
+      expect(langButton).toHaveTextContent('BM');
+
+      // Open Solat Walkthrough
+      await user.click(await screen.findByRole('button', { name: /Solat Walkthrough/i }));
+      scrollToSpy.mockClear();
+
+      // Press Next Step -> advances step and scrolls back to top
+      await user.click(screen.getByRole('button', { name: /Next Step/i }));
+      expect(await screen.findByText(/Step 2 \//i)).toBeInTheDocument();
+      expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+
+      // Skip directly to a chosen part of prayer via the Quick Jump dropdown
+      scrollToSpy.mockClear();
+      const quickJumpSelect = screen.getByLabelText(/Skip to part of prayer/i);
+      await user.selectOptions(quickJumpSelect, '2');
+      expect(await screen.findByText(/Step 3 \//i)).toBeInTheDocument();
+      expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+
+      // Skip directly to Rakaat 2 via R2 quick-jump pill
+      scrollToSpy.mockClear();
+      const quickJump = screen.getByTestId('solat-quick-jump');
+      await user.click(within(quickJump).getByRole('button', { name: /^R2$/i }));
+      expect(await screen.findByText(/Rakaat 2 of 2/i)).toBeInTheDocument();
+      expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+    } finally {
+      scrollToSpy.mockRestore();
+    }
+  });
 });

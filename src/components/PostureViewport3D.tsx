@@ -228,7 +228,7 @@ export function PostureViewport3D({
               ? 'Enjin Postur 3D (Manekin Tanpa Wajah)'
               : '3D Posture Engine (Faceless Mannequin)'}
           </p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[0.6875rem] text-slate-500">
             {language === 'bm'
               ? 'Seret untuk putar 360° • Cubit atau skrol untuk zum'
               : 'Drag to orbit 360° • Pinch or scroll to zoom'}

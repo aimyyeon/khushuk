@@ -229,7 +229,7 @@ export function PrayerSimulator({
           </div>
 
           <div
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 text-[11px] font-bold"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 text-[0.6875rem] font-bold"
             role="group"
             aria-label={language === 'bm' ? 'Kelajuan simulasi' : 'Simulation pace'}
           >
@@ -274,19 +274,19 @@ export function PrayerSimulator({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {currentCue.isTakbirTransition && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900 ring-1 ring-amber-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[0.6875rem] font-bold text-amber-900 ring-1 ring-amber-300">
                   <ArrowDownUp className="h-3 w-3" />
                   {language === 'bm' ? 'Takbir Peralihan' : 'Transition Takbir'}
                 </span>
               )}
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${voiceMeta.className}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold ring-1 ${voiceMeta.className}`}
               >
                 <VoiceIcon className="h-3 w-3" />
                 {voiceMeta.label}
               </span>
               {currentCue.repeatCount > 1 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[0.6875rem] font-bold text-emerald-800 ring-1 ring-emerald-200">
                   <Repeat className="h-3 w-3" />
                   {language === 'bm'
                     ? `Sunat baca ${currentCue.repeatCount}×`
@@ -364,7 +364,7 @@ export function PrayerSimulator({
                 <p className="text-sm italic text-slate-700">
                   {currentCue.recitation.transliteration}
                 </p>
-                <p className="flex items-start gap-1.5 text-[11px] text-amber-800">
+                <p className="flex items-start gap-1.5 text-[0.6875rem] text-amber-800">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>
                     {language === 'bm'
@@ -403,7 +403,7 @@ export function PrayerSimulator({
 
           {/* Quick Word-Tap Strip for Instant Meaning */}
           <div className="mt-3.5">
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <p className="mb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500">
               {language === 'bm'
                 ? 'Ketik mana-mana kalimah untuk semak maksud:'
                 : 'Tap any word to check its meaning:'}
@@ -452,7 +452,7 @@ export function PrayerSimulator({
           </div>
 
           {/* Primary Textual Source Citation */}
-          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-[0.6875rem] text-slate-600">
             <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
             <p className="min-w-0 flex-1">{currentCue.recitation.sourceCitation}</p>
           </div>
@@ -569,7 +569,7 @@ export function PrayerSimulator({
                           </span>
                           {item.repeatCount > 1 && (
                             <span
-                              className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                              className={`rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold ${
                                 active
                                   ? 'bg-white/20 text-white'
                                   : 'bg-emerald-100 text-emerald-800'

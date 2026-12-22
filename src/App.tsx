@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpenCheck,
@@ -30,6 +30,7 @@ import {
   type KhushukDatabase,
   type QuizSessionRecord,
   type RetentionItemRecord,
+  type TextSizePreset,
   type UserSettings,
 } from './db/khushukDb.js';
 import {
@@ -44,6 +45,7 @@ import { ActiveRecallQuiz } from './components/ActiveRecallQuiz.js';
 import { CitationDrawer } from './components/CitationDrawer.js';
 import { MazhabMatrix } from './components/MazhabMatrix.js';
 import { SolatFlow } from './components/SolatFlow.js';
+import { TextSizeButton, TextSizePanel } from './components/TextSizeControl.js';
 
 type ActiveTab = 'recall' | 'flow' | 'matrix' | 'bookmarks';
 
@@ -75,6 +77,45 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     rule: FiqhRule | null;
     scope: 'posture' | 'recitation';
   }>({ rule: null, scope: 'posture' });
+  const [textSizeOpen, setTextSizeOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.textSize = settings.textSize;
+    try {
+      window.localStorage.setItem('khushuk_text_size', settings.textSize);
+    } catch {
+      // Ignore storage restrictions in private browsing or test sandboxes
+    }
+  }, [settings.textSize]);
+
+  useEffect(() => {
+    if (!textSizeOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setTextSizeOpen(false);
+      }
+    };
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setTextSizeOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+    };
+  }, [textSizeOpen]);
 
   useEffect(() => {
     let mounted = true;
@@ -122,6 +163,10 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
 
   const handleToggleTransliteration = () => {
     void updateSettings({ showTransliteration: !settings.showTransliteration });
+  };
+
+  const handleChangeTextSize = (nextSize: TextSizePreset) => {
+    void updateSettings({ textSize: nextSize });
   };
 
   const handleToggleBookmark = async (kind: 'step' | 'recitation', targetId: string) => {
@@ -233,8 +278,11 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   return (
     <div className="min-h-[100dvh] bg-khushuk-surface text-slate-900">
       {/* Sticky Top App Bar (Compact on Phone, Full on Desktop) */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md"
+      >
+        <div className="relative mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
@@ -245,11 +293,11 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   <h1 className="text-base font-extrabold tracking-tight text-slate-900">
                     Khushuk
                   </h1>
-                  <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
+                  <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-teal-800 ring-1 ring-teal-200">
                     {MAZHAB_PROFILES[settings.activeMazhab].shortLabel}
                   </span>
                 </div>
-                <p className="truncate text-[11px] text-slate-500">
+                <p className="truncate text-[0.6875rem] text-slate-500">
                   {lang === 'bm'
                     ? 'Latihan Pra-Solat Luar Talian • Bukan untuk dilihat semasa solat'
                     : 'Offline Pre-Prayer Trainer • Never for live in-prayer viewing'}
@@ -280,15 +328,20 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                 ))}
               </select>
             </label>
-            {/* Persistent BM / EN Language Toggle */}
+            {/* Persistent BM / EN Language Toggle (shows target language to switch to) */}
             <button
               type="button"
               onClick={handleToggleLanguage}
               className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
               aria-label="Toggle language BM or EN"
+              title={
+                lang === 'bm'
+                  ? 'Tukar ke Bahasa Inggeris (EN)'
+                  : 'Switch to Bahasa Melayu (BM)'
+              }
             >
               <Languages className="h-3.5 w-3.5 text-teal-700" />
-              <span>{lang === 'bm' ? 'BM' : 'EN'}</span>
+              <span>{lang === 'en' ? 'BM' : 'EN'}</span>
             </button>
 
             {/* Opt-In Rumi Transliteration Toggle (OFF by default per PRD FR-3) */}
@@ -307,7 +360,24 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                 {settings.showTransliteration ? 'ON' : 'OFF'}
               </span>
             </button>
+
+            {/* Persistent Text Size Adjustment Control (visible on every page) */}
+            <TextSizeButton
+              value={settings.textSize}
+              language={lang}
+              isOpen={textSizeOpen}
+              onToggleOpen={() => setTextSizeOpen((prev) => !prev)}
+            />
           </div>
+
+          {textSizeOpen && (
+            <TextSizePanel
+              value={settings.textSize}
+              language={lang}
+              onChange={handleChangeTextSize}
+              onClose={() => setTextSizeOpen(false)}
+            />
+          )}
         </div>
       </header>
 
@@ -321,7 +391,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             type="button"
             onClick={() => setActiveTab('recall')}
             aria-current={activeTab === 'recall' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'recall'
                 ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -336,7 +406,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             type="button"
             onClick={() => setActiveTab('flow')}
             aria-current={activeTab === 'flow' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'flow'
                 ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -351,7 +421,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             type="button"
             onClick={() => setActiveTab('matrix')}
             aria-current={activeTab === 'matrix' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'matrix'
                 ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -366,7 +436,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             type="button"
             onClick={() => setActiveTab('bookmarks')}
             aria-current={activeTab === 'bookmarks' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
               activeTab === 'bookmarks'
                 ? 'bg-teal-700 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -558,7 +628,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                         onClick={() => handleOpenBookmark(bm.kind, bm.targetId)}
                         className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1 text-left transition hover:bg-slate-50"
                       >
-                        <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase text-slate-600">
+                        <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase text-slate-600">
                           {bm.kind}
                         </span>
                         <span className="truncate font-semibold text-slate-900">{title}</span>
