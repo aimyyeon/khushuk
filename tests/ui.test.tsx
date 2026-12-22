@@ -117,7 +117,7 @@ describe('Phase 2 MVP Web App UI', () => {
     expect(screen.getByText(/Soalan 1 \//i)).toBeInTheDocument();
 
     // Answer the first question and wait for retention update to persist
-    await user.click(screen.getByRole('button', { name: /Rukun \(Wajib/i }));
+    await user.click(screen.getByRole('button', { name: /Rukun \/ Wajib/i }));
     expect(await screen.findByRole('button', { name: /Soalan Seterusnya/i })).toBeInTheDocument();
   });
 
@@ -148,5 +148,31 @@ describe('Phase 2 MVP Web App UI', () => {
     // Select Sujud grounding point #7
     await user.click(screen.getByRole('button', { name: '#7' }));
     expect(screen.getByText(/Titik 7: Perut Jari Kaki Kiri/i)).toBeInTheDocument();
+  });
+
+  it('supports Phase 4 Global Mazhab Switcher, dynamic Qunut rewrite, Sunnah module, and Mazhab Matrix', async () => {
+    const user = userEvent.setup();
+    const db = makeTestDb();
+    const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
+
+    render(<App db={db} initialBundle={previewBundle} />);
+
+    // Open Solat Flow: under Syafi'i, preview Fardhu has 8 steps (includes conditional Qunut)
+    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
+    expect(screen.getByText(/Langkah 1 \/ 8/i)).toBeInTheDocument();
+
+    // Switch Global Mazhab to Hanafi -> dynamic rewrite omits Qunut (now 7 steps)
+    await user.selectOptions(screen.getByLabelText(/Pilih Mazhab/i), 'hanafi');
+    expect(await screen.findByText(/Langkah 1 \/ 7/i)).toBeInTheDocument();
+
+    // Switch to Sunnah prayers category
+    await user.click(screen.getByRole('button', { name: /Solat Sunat/i }));
+    expect(screen.getByText(/Modul Solat Sunat 2 Rakaat/i)).toBeInTheDocument();
+
+    // Open Mazhab Matrix tab and verify all 4 mazhab columns
+    await user.click(screen.getByRole('button', { name: /Matriks Mazhab/i }));
+    expect(screen.getByText(/Matriks Perbandingan Empat Mazhab/i)).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Maliki/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Hanbali/i })).toBeInTheDocument();
   });
 });

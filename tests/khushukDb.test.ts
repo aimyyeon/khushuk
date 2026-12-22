@@ -34,6 +34,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
     const initial = await loadUserSettings(db);
     expect(initial).toEqual({
       language: 'bm',
+      activeMazhab: 'syafii',
       showTransliteration: false,
       activePrayerId: null,
       activeStepIndex: 0,
@@ -42,6 +43,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
     const updated = await saveUserSettings(
       {
         language: 'en',
+        activeMazhab: 'maliki',
         showTransliteration: true,
         activePrayerId: 'subuh',
         activeStepIndex: 3,
@@ -50,10 +52,16 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
     );
     expect(updated).toEqual({
       language: 'en',
+      activeMazhab: 'maliki',
       showTransliteration: true,
       activePrayerId: 'subuh',
       activeStepIndex: 3,
     });
+
+    await saveUserSettings({ activeMazhab: 'hanafi' }, db);
+    expect((await loadUserSettings(db)).activeMazhab).toBe('hanafi');
+    await saveUserSettings({ activeMazhab: 'hanbali' }, db);
+    expect((await loadUserSettings(db)).activeMazhab).toBe('hanbali');
 
     // Clearing activePrayerId and empty patch no-op
     await saveUserSettings({ activePrayerId: null }, db);

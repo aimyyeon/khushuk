@@ -35,10 +35,13 @@ describe('Phase 3 Posture Kinematics Engine', () => {
     const tasyahhud = getMannequinPose('tasyahhud', 'female');
     expect(tasyahhud.rightForearm.position[2]).not.toEqual(julus.rightForearm.position[2]);
 
-    const qiyamMale = getMannequinPose('qiyam', 'male');
-    const qiyamFemale = getMannequinPose('qiyam', 'female');
+    const qiyamMale = getMannequinPose('qiyam', 'male', 'qabd');
+    const qiyamFemale = getMannequinPose('qiyam', 'female', 'qabd');
+    const qiyamSadl = getMannequinPose('qiyam', 'male', 'sadl');
     const itidal = getMannequinPose('itidal', 'male');
     expect(qiyamMale.leftUpperArm.rotation[2]).not.toEqual(qiyamFemale.leftUpperArm.rotation[2]);
+    expect(qiyamSadl.leftForearm.position[2]).toBe(0);
+    expect(qiyamSadl.elbowSpreadNoteEN).toContain('Sadl');
     expect(itidal.leftForearm.position[2]).toBe(0);
   });
 });

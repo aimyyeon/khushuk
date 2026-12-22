@@ -9,7 +9,11 @@ node_modules/
 # Build & compilation outputs
 dist/
 build/
+services/fiqh-verifier/build/
 *.tsbuildinfo
+*.class
+__pycache__/
+*.pyc
 
 # Test & coverage artifacts
 coverage/

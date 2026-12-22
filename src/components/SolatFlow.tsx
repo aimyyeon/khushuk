@@ -13,7 +13,11 @@ import {
   groupRecitationsByVariant,
   resolvePrayerSequence,
 } from '../engine/datasetLoader.js';
-import type { FiqhRule, KhushukDataset } from '../types/domain.js';
+import {
+  MAZHAB_PROFILES,
+  getStandingHandPosture,
+} from '../engine/mazhabResolver.js';
+import type { FiqhRule, KhushukDataset, MazhabId } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
 import { WordExplorer } from './WordExplorer.js';
@@ -23,6 +27,7 @@ const LazyPostureViewport3D = lazy(() => import('./PostureViewport3D.js'));
 export interface SolatFlowProps {
   dataset: KhushukDataset;
   language: AppLanguage;
+  activeMazhab: MazhabId;
   showTransliteration: boolean;
   activePrayerId: string | null;
   activeStepIndex: number;
@@ -36,6 +41,7 @@ export interface SolatFlowProps {
 export function SolatFlow({
   dataset,
   language,
+  activeMazhab,
   showTransliteration,
   activePrayerId,
   activeStepIndex,
@@ -47,36 +53,38 @@ export function SolatFlow({
 }: SolatFlowProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const [postureMode, setPostureMode] = useState<'2d' | '3d'>('2d');
+  const [prayerCategory, setPrayerCategory] = useState<'fardhu' | 'sunnah'>('fardhu');
 
-  // MVP Phase 2 strictly scopes to Fardhu prayers
-  const fardhuPrayers = useMemo(
-    () => dataset.prayers.filter((p) => p.type === 'fardhu'),
-    [dataset.prayers]
+  const filteredPrayers = useMemo(
+    () => dataset.prayers.filter((p) => p.type === prayerCategory),
+    [dataset.prayers, prayerCategory]
   );
 
   const selectedPrayer =
-    fardhuPrayers.find((p) => p.id === activePrayerId) ?? fardhuPrayers[0] ?? null;
+    filteredPrayers.find((p) => p.id === activePrayerId) ?? filteredPrayers[0] ?? null;
 
   const sequence = useMemo(
-    () => (selectedPrayer ? resolvePrayerSequence(dataset, selectedPrayer) : []),
-    [dataset, selectedPrayer]
+    () => (selectedPrayer ? resolvePrayerSequence(dataset, selectedPrayer, activeMazhab) : []),
+    [dataset, selectedPrayer, activeMazhab]
   );
 
-  if (!selectedPrayer || sequence.length === 0) {
+  const handPosture = getStandingHandPosture(activeMazhab);
+
+  if (dataset.prayers.length === 0) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
         {language === 'bm'
-          ? 'Tiada aliran solat fardhu dimuatkan.'
-          : 'No Fardhu prayer sequence loaded.'}
+          ? 'Tiada aliran solat dimuatkan.'
+          : 'No prayer sequence loaded.'}
       </div>
     );
   }
 
-  const clampedIndex = Math.min(Math.max(0, activeStepIndex), sequence.length - 1);
-  const currentEntry = sequence[clampedIndex]!;
-  const groupedRecitations = groupRecitationsByVariant(currentEntry.recitations);
-  const progressPercent = Math.round(((clampedIndex + 1) / sequence.length) * 100);
-  const stepBookmarked = isBookmarked('step', currentEntry.step.id);
+  const clampedIndex = sequence.length > 0 ? Math.min(Math.max(0, activeStepIndex), sequence.length - 1) : 0;
+  const currentEntry = sequence[clampedIndex];
+  const groupedRecitations = currentEntry ? groupRecitationsByVariant(currentEntry.recitations) : [];
+  const progressPercent = sequence.length > 0 ? Math.round(((clampedIndex + 1) / sequence.length) * 100) : 0;
+  const stepBookmarked = currentEntry ? isBookmarked('step', currentEntry.step.id) : false;
 
   // Group TOC items by Rakaat
   const tocByRakaat = new Map<number, typeof sequence>();
@@ -88,41 +96,89 @@ export function SolatFlow({
 
   return (
     <div className="space-y-5">
-      {/* Prayer Selector Bar + Jumpable TOC Trigger */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          {fardhuPrayers.map((prayer) => {
-            const isActive = prayer.id === selectedPrayer.id;
-            return (
-              <button
-                key={prayer.id}
-                type="button"
-                onClick={() => {
-                  onSelectPrayer(prayer.id);
-                  onSelectStepIndex(0);
-                }}
-                className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-teal-700 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                <span>{language === 'bm' ? prayer.nameBM : prayer.nameEN}</span>
-                <span className="ms-1.5 text-xs opacity-80">({prayer.rakaatCount}R)</span>
-              </button>
-            );
-          })}
+      {/* Category Toggle (Fardhu vs Sunnah — Phase 4) + Prayer Selector Bar */}
+      <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold"
+            role="group"
+            aria-label={language === 'bm' ? 'Kategori solat' : 'Prayer category'}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setPrayerCategory('fardhu');
+                onSelectStepIndex(0);
+              }}
+              className={`rounded-lg px-3 py-1.5 transition ${
+                prayerCategory === 'fardhu'
+                  ? 'bg-white text-teal-800 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {language === 'bm' ? 'Solat Fardhu' : 'Fardhu Prayers'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPrayerCategory('sunnah');
+                onSelectStepIndex(0);
+              }}
+              className={`rounded-lg px-3 py-1.5 transition ${
+                prayerCategory === 'sunnah'
+                  ? 'bg-white text-teal-800 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {language === 'bm' ? 'Solat Sunat' : 'Sunnah Prayers'}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setTocOpen((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          >
+            <ListOrdered className="h-4 w-4 text-teal-700" />
+            <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setTocOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-        >
-          <ListOrdered className="h-4 w-4 text-teal-700" />
-          <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {filteredPrayers.length === 0 ? (
+            <p className="text-xs text-slate-500">
+              {language === 'bm'
+                ? 'Tiada modul solat dalam kategori ini lagi.'
+                : 'No prayer modules curated in this category yet.'}
+            </p>
+          ) : (
+            filteredPrayers.map((prayer) => {
+              const isActive = prayer.id === selectedPrayer?.id;
+              return (
+                <button
+                  key={prayer.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectPrayer(prayer.id);
+                    onSelectStepIndex(0);
+                  }}
+                  className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? 'bg-teal-700 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  <span>{language === 'bm' ? prayer.nameBM : prayer.nameEN}</span>
+                  <span className="ms-1.5 text-xs opacity-80">({prayer.rakaatCount}R)</span>
+                </button>
+              );
+            })
+          )}
+        </div>
       </div>
+
+      {!selectedPrayer || !currentEntry ? null : (
+        <>
 
       {/* Jumpable Visual Table of Contents */}
       {tocOpen && (
@@ -213,11 +269,18 @@ export function SolatFlow({
 
           <div className="flex flex-wrap items-center gap-2">
             <FiqhBadge
-              rule={currentEntry.effectiveSyafiiRule}
+              rule={currentEntry.effectiveRule}
               scope="posture"
               language={language}
               onInspect={onInspectRule}
             />
+            {currentEntry.isFallbackToSyafii && (
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                {language === 'bm'
+                  ? `Rujukan ${MAZHAB_PROFILES[activeMazhab].shortLabel} belum dikurasi (papar Syafi'i)`
+                  : `${MAZHAB_PROFILES[activeMazhab].shortLabel} ruling pending (showing Syafi'i)`}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => onToggleBookmark('step', currentEntry.step.id)}
@@ -242,7 +305,7 @@ export function SolatFlow({
         </div>
 
         {/* Mandatory Tuma'ninah Validation Callout (PRD FR-1) */}
-        {currentEntry.effectiveSyafiiRule.requiresTumaninah && (
+        {currentEntry.effectiveRule.requiresTumaninah && (
           <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900">
             <Clock className="h-4 w-4 shrink-0 text-amber-700" />
             <p>
@@ -323,6 +386,7 @@ export function SolatFlow({
             <PostureDiagram2D
               diagramRef={currentEntry.step.postureDiagram2D}
               language={language}
+              handPosture={handPosture}
             />
           ) : (
             <Suspense
@@ -338,7 +402,8 @@ export function SolatFlow({
                 animationKey={currentEntry.step.model3DAnimationKey}
                 diagramRef={currentEntry.step.postureDiagram2D}
                 language={language}
-                genderNotes={currentEntry.effectiveSyafiiRule.genderNotes}
+                handPosture={handPosture}
+                genderNotes={currentEntry.effectiveRule.genderNotes}
               />
             </Suspense>
           )}
@@ -357,6 +422,7 @@ export function SolatFlow({
                 key={`${currentEntry.step.id}-${groupKey}`}
                 variants={variants}
                 language={language}
+                activeMazhab={activeMazhab}
                 showTransliteration={showTransliteration}
                 isBookmarked={(recId) => isBookmarked('recitation', recId)}
                 onToggleBookmark={(recId) => onToggleBookmark('recitation', recId)}
@@ -366,6 +432,8 @@ export function SolatFlow({
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

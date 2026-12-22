@@ -17,13 +17,14 @@ import {
   computeNextReview,
   computeRetentionSummary,
 } from '../engine/spacedRepetition.js';
-import type { KhushukDataset } from '../types/domain.js';
+import type { KhushukDataset, MazhabId } from '../types/domain.js';
 
 const QUIZ_DURATION_SECONDS = 120;
 
 export interface ActiveRecallQuizProps {
   dataset: KhushukDataset;
   language: AppLanguage;
+  activeMazhab: MazhabId;
   retentionItems: RetentionItemRecord[];
   recentSessions: QuizSessionRecord[];
   onRecordRetention: (record: RetentionItemRecord) => Promise<void>;
@@ -76,6 +77,7 @@ function formatTimer(seconds: number): string {
 export function ActiveRecallQuiz({
   dataset,
   language,
+  activeMazhab,
   retentionItems,
   recentSessions,
   onRecordRetention,
@@ -110,6 +112,7 @@ export function ActiveRecallQuiz({
     const generated = generateActiveRecallQuiz(dataset, {
       module,
       language,
+      activeMazhab,
       maxQuestions: 8,
       retentionItems,
     });

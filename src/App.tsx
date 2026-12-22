@@ -6,6 +6,7 @@ import {
   Compass,
   Eye,
   Languages,
+  Scale,
   ShieldCheck,
   Upload,
 } from 'lucide-react';
@@ -35,12 +36,14 @@ import {
   parseAndValidateDatasetBundle,
   type DatasetLoadBundle,
 } from './engine/datasetLoader.js';
-import type { FiqhRule } from './types/domain.js';
+import { MAZHAB_LIST, MAZHAB_PROFILES } from './engine/mazhabResolver.js';
+import type { FiqhRule, MazhabId } from './types/domain.js';
 import { ActiveRecallQuiz } from './components/ActiveRecallQuiz.js';
 import { CitationDrawer } from './components/CitationDrawer.js';
+import { MazhabMatrix } from './components/MazhabMatrix.js';
 import { SolatFlow } from './components/SolatFlow.js';
 
-type ActiveTab = 'recall' | 'flow' | 'bookmarks';
+type ActiveTab = 'recall' | 'flow' | 'matrix' | 'bookmarks';
 
 export interface AppProps {
   db?: KhushukDatabase;
@@ -217,7 +220,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   Khushuk
                 </h1>
                 <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
-                  Mazhab Syafi&apos;i
+                  {MAZHAB_PROFILES[settings.activeMazhab].shortLabel}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500">
@@ -229,6 +232,27 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Global Mazhab Switcher (Phase 4) */}
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-900">
+              <Scale className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+              <select
+                aria-label={lang === 'bm' ? 'Pilih Mazhab' : 'Select Mazhab'}
+                value={settings.activeMazhab}
+                onChange={(e) =>
+                  void updateSettings({
+                    activeMazhab: e.target.value as MazhabId,
+                    activeStepIndex: 0,
+                  })
+                }
+                className="bg-transparent text-xs font-bold text-teal-900 focus:outline-none"
+              >
+                {MAZHAB_LIST.map((m) => (
+                  <option key={m} value={m}>
+                    {MAZHAB_PROFILES[m].shortLabel}
+                  </option>
+                ))}
+              </select>
+            </label>
             {/* Persistent BM / EN Language Toggle */}
             <button
               type="button"
@@ -284,6 +308,18 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           >
             <Compass className="h-4 w-4" />
             <span>{lang === 'bm' ? 'Aliran Solat' : 'Solat Walkthrough'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('matrix')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              activeTab === 'matrix'
+                ? 'bg-teal-700 text-white'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+          >
+            <Scale className="h-4 w-4" />
+            <span>{lang === 'bm' ? 'Matriks Mazhab' : 'Mazhab Matrix'}</span>
           </button>
           <button
             type="button"
@@ -375,6 +411,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             <ActiveRecallQuiz
               dataset={bundle.dataset}
               language={lang}
+              activeMazhab={settings.activeMazhab}
               retentionItems={retentionItems}
               recentSessions={recentSessions}
               onRecordRetention={handleRecordRetention}
@@ -408,11 +445,12 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           </div>
         )}
 
-        {/* Tab 2: Step-by-Step Solat Flow */}
+        {/* Tab 2: Step-by-Step Solat Flow (Fardhu & Sunnah + Dynamic Mazhab Rewrites) */}
         {activeTab === 'flow' && (
           <SolatFlow
             dataset={bundle.dataset}
             language={lang}
+            activeMazhab={settings.activeMazhab}
             showTransliteration={settings.showTransliteration}
             activePrayerId={settings.activePrayerId}
             activeStepIndex={settings.activeStepIndex}
@@ -420,6 +458,17 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             onSelectStepIndex={(idx) => void updateSettings({ activeStepIndex: idx })}
             isBookmarked={isBookmarked}
             onToggleBookmark={(kind, id) => void handleToggleBookmark(kind, id)}
+            onInspectRule={(rule, scope) => setDrawerState({ rule, scope })}
+          />
+        )}
+
+        {/* Tab 3: Multi-Mazhab Jurisprudential Matrix (Phase 4) */}
+        {activeTab === 'matrix' && (
+          <MazhabMatrix
+            dataset={bundle.dataset}
+            activeMazhab={settings.activeMazhab}
+            language={lang}
+            onSelectMazhab={(m) => void updateSettings({ activeMazhab: m, activeStepIndex: 0 })}
             onInspectRule={(rule, scope) => setDrawerState({ rule, scope })}
           />
         )}

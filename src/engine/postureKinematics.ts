@@ -1,3 +1,5 @@
+import type { StandingHandPosture } from './mazhabResolver.js';
+
 export type GenderPostureMode = 'male' | 'female';
 export type PosturePoseKey = 'qiyam' | 'ruku' | 'itidal' | 'sujud' | 'julus' | 'tasyahhud';
 
@@ -121,7 +123,8 @@ export function resolvePosturePoseKey(
  */
 export function getMannequinPose(
   poseKey: PosturePoseKey,
-  gender: GenderPostureMode
+  gender: GenderPostureMode,
+  handPosture: StandingHandPosture = 'qabd'
 ): MannequinPose {
   const isMale = gender === 'male';
   const hipHalfWidth = isMale ? 0.12 : 0.105;
@@ -207,8 +210,9 @@ export function getMannequinPose(
     };
   }
 
-  // Qiyam & I'tidal
-  const isQiyam = poseKey === 'qiyam';
+  // Qiyam (Qabd vs. Sadl) & I'tidal
+  const isFoldedQabd = poseKey === 'qiyam' && handPosture === 'qabd';
+  const isSadl = poseKey === 'qiyam' && handPosture === 'sadl';
   return {
     poseKey,
     gender,
@@ -217,29 +221,41 @@ export function getMannequinPose(
     head: { position: [0, 1.64, 0.02], rotation: [0.18, 0, 0] },
     leftUpperArm: {
       position: [shoulderHalfWidth, 1.24, 0],
-      rotation: [isQiyam ? -0.35 : 0.05, 0, isMale ? -0.08 : -0.03],
+      rotation: [isFoldedQabd ? -0.35 : 0.05, 0, isMale ? -0.08 : -0.03],
     },
     rightUpperArm: {
       position: [-shoulderHalfWidth, 1.24, 0],
-      rotation: [isQiyam ? -0.35 : 0.05, 0, isMale ? 0.08 : 0.03],
+      rotation: [isFoldedQabd ? -0.35 : 0.05, 0, isMale ? 0.08 : 0.03],
     },
     leftForearm: {
-      position: [isQiyam ? 0.06 : shoulderHalfWidth + 0.02, isQiyam ? 1.08 : 0.92, isQiyam ? 0.14 : 0],
-      rotation: [isQiyam ? -1.45 : 0, 0, isQiyam ? 0.9 : 0],
+      position: [
+        isFoldedQabd ? 0.06 : shoulderHalfWidth + 0.02,
+        isFoldedQabd ? 1.08 : 0.92,
+        isFoldedQabd ? 0.14 : 0,
+      ],
+      rotation: [isFoldedQabd ? -1.45 : 0, 0, isFoldedQabd ? 0.9 : 0],
     },
     rightForearm: {
-      position: [isQiyam ? -0.06 : -(shoulderHalfWidth + 0.02), isQiyam ? 1.1 : 0.92, isQiyam ? 0.16 : 0],
-      rotation: [isQiyam ? -1.45 : 0, 0, isQiyam ? -0.9 : 0],
+      position: [
+        isFoldedQabd ? -0.06 : -(shoulderHalfWidth + 0.02),
+        isFoldedQabd ? 1.1 : 0.92,
+        isFoldedQabd ? 0.16 : 0,
+      ],
+      rotation: [isFoldedQabd ? -1.45 : 0, 0, isFoldedQabd ? -0.9 : 0],
     },
     leftThigh: { position: [hipHalfWidth, 0.68, 0], rotation: [0, 0, 0] },
     rightThigh: { position: [-hipHalfWidth, 0.68, 0], rotation: [0, 0, 0] },
     leftCalf: { position: [hipHalfWidth, 0.25, 0], rotation: [0, 0, 0] },
     rightCalf: { position: [-hipHalfWidth, 0.25, 0], rotation: [0, 0, 0] },
-    elbowSpreadNoteBM: isQiyam
-      ? 'Berdiri Qiyam: Bahu tenang menghadap kiblat dengan tangan diletakkan di bawah dada / atas pusat.'
-      : 'Berdiri I\'tidal: Kembali tegak sepenuhnya dengan kedua-dua tangan di sisi dan Tuma\'ninah.',
-    elbowSpreadNoteEN: isQiyam
-      ? 'Standing Qiyam: Calm upright posture facing Qibla with hands folded cleanly.'
-      : 'Standing I\'tidal: Full upright return with arms relaxed and Tuma\'ninah.',
+    elbowSpreadNoteBM: isFoldedQabd
+      ? 'Berdiri Qiyam (Qabd): Bahu tenang menghadap kiblat dengan tangan diletakkan di bawah dada / atas pusat.'
+      : isSadl
+        ? 'Berdiri Qiyam (Sadl — Mazhab Maliki): Kedua-dua tangan dilepaskan lurus dengan tenang di sisi badan.'
+        : "Berdiri I'tidal: Kembali tegak sepenuhnya dengan kedua-dua tangan di sisi dan Tuma'ninah.",
+    elbowSpreadNoteEN: isFoldedQabd
+      ? 'Standing Qiyam (Qabd): Calm upright posture facing Qibla with hands folded cleanly.'
+      : isSadl
+        ? 'Standing Qiyam (Sadl — Mazhab Maliki): Both arms rest naturally relaxed at the sides.'
+        : "Standing I'tidal: Full upright return with arms relaxed and Tuma'ninah.",
   };
 }

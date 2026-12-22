@@ -1,12 +1,13 @@
 # Khushuk — Interactive Solat Meaning & Fiqh Companion
 
 ![CI & Deploy](https://github.com/aimyyeon/khushuk/actions/workflows/ci-deploy.yml/badge.svg)
+![Live Demo](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0F766E?logo=githubpages&logoColor=white)
 ![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
-![PWA Offline-Ready](https://img.shields.io/badge/PWA-Offline--Ready-0F766E?logo=pwa&logoColor=white)
-![Mazhab Syafi'i](https://img.shields.io/badge/Mazhab-Syafi'i-059669)
+![Multi-Mazhab](https://img.shields.io/badge/Mazhab-Syafi'i%20%7C%20Hanafi%20%7C%20Maliki%20%7C%20Hanbali-059669)
 ![Zero AI Religious Content](https://img.shields.io/badge/Policy-Zero%20AI%20Religious%20Content-DC2626)
 
-> **Offline-capable pre-prayer trainer & active-recall engine** for learning word-by-word solat meanings alongside source-verified Mazhab Syafi'i fiqh rulings (*Rukun* vs. *Sunat Ab'ad* vs. *Sunat Hai'at*). Designed strictly for **pre-prayer study**, never live in-prayer viewing.
+> **Live App:** [https://aimyyeon.github.io/khushuk/](https://aimyyeon.github.io/khushuk/)  
+> **Offline-capable pre-prayer trainer & active-recall engine** for learning word-by-word solat meanings alongside source-verified fiqh rulings (*Rukun* vs. *Sunat Ab'ad* vs. *Sunat Hai'at*) across all four Sunni mazhabs. Designed strictly for **pre-prayer study**, never live in-prayer viewing.
 
 ## Quick Start
 

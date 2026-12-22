@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import type { MazhabId } from '../types/domain.js';
 
 export type AppLanguage = 'bm' | 'en';
 export type QuizModuleType = 'word_meaning' | 'fill_blank' | 'fiqh_sort' | 'mixed';
@@ -39,6 +40,7 @@ export interface QuizSessionRecord {
 
 export interface UserSettings {
   language: AppLanguage;
+  activeMazhab: MazhabId;
   showTransliteration: boolean; // MUST default to false per PRD FR-3
   activePrayerId: string | null;
   activeStepIndex: number;
@@ -46,6 +48,7 @@ export interface UserSettings {
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   language: 'bm',
+  activeMazhab: 'syafii',
   showTransliteration: false,
   activePrayerId: null,
   activeStepIndex: 0,
@@ -80,6 +83,11 @@ export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise
 
   const langRaw = map.get('language');
   const language: AppLanguage = langRaw === 'en' ? 'en' : 'bm';
+  const mazhabRaw = map.get('activeMazhab');
+  const activeMazhab: MazhabId =
+    mazhabRaw === 'hanafi' || mazhabRaw === 'maliki' || mazhabRaw === 'hanbali'
+      ? mazhabRaw
+      : 'syafii';
   const showTransliteration = map.get('showTransliteration') === 'true';
   const activePrayerId = map.get('activePrayerId') ?? null;
   const parsedIndex = Number(map.get('activeStepIndex') ?? '0');
@@ -87,6 +95,7 @@ export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise
 
   return {
     language,
+    activeMazhab,
     showTransliteration,
     activePrayerId: activePrayerId === '' ? null : activePrayerId,
     activeStepIndex,
@@ -100,6 +109,9 @@ export async function saveUserSettings(
   const entries: UserPreferenceRecord[] = [];
   if (patch.language !== undefined) {
     entries.push({ key: 'language', value: patch.language });
+  }
+  if (patch.activeMazhab !== undefined) {
+    entries.push({ key: 'activeMazhab', value: patch.activeMazhab });
   }
   if (patch.showTransliteration !== undefined) {
     entries.push({ key: 'showTransliteration', value: String(patch.showTransliteration) });

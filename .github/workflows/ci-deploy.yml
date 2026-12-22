@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Validate, Test & Build
+    name: Validate (TS + Python + Java), Test & Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,16 +30,33 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install npm dependencies
         run: npm ci
 
-      - name: Validate curated datasets
+      - name: Validate curated datasets (TypeScript/Zod)
         run: npm run validate:data
 
-      - name: Run Python dataset lexical & harakat audit
-        run: python3 tools/audit_dataset.py --data-dir src/data
+      - name: Run Python harakat audit, manifest & unit tests
+        run: |
+          python3 -m unittest discover -s tools -v
+          python3 tools/audit_dataset.py --data-dir src/data
+          python3 tools/generate_manifest.py --data-dir src/data --out exports/dataset-integrity-manifest.json
 
-      - name: Run unit tests & coverage gate
+      - name: Compile & run Java 21 Fiqh Citation Verifier
+        run: |
+          javac -d services/fiqh-verifier/build \
+            services/fiqh-verifier/src/main/java/com/khushuk/verifier/*.java \
+            services/fiqh-verifier/src/test/java/com/khushuk/verifier/*.java
+          java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukVerifierTest
+          java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukDatasetVerifier --data-dir src/data
+
+      - name: Run Vitest unit suite & coverage gate
         run: npm run test:coverage
 
       - name: Build production PWA bundle

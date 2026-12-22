@@ -13,6 +13,7 @@ import {
   type MannequinPose,
   type SujudPointSpec,
 } from '../engine/postureKinematics.js';
+import type { StandingHandPosture } from '../engine/mazhabResolver.js';
 import type { GenderNotes } from '../types/domain.js';
 import sujudGlowVert from '../shaders/sujudGlow.vert.glsl?raw';
 import sujudGlowFrag from '../shaders/sujudGlow.frag.glsl?raw';
@@ -21,6 +22,7 @@ export interface PostureViewport3DProps {
   animationKey: string | null;
   diagramRef: string;
   language: AppLanguage;
+  handPosture?: StandingHandPosture;
   genderNotes?: GenderNotes;
 }
 
@@ -183,6 +185,7 @@ export function PostureViewport3D({
   animationKey,
   diagramRef,
   language,
+  handPosture = 'qabd',
   genderNotes,
 }: PostureViewport3DProps) {
   const poseKey = resolvePosturePoseKey(animationKey, diagramRef);
@@ -190,7 +193,10 @@ export function PostureViewport3D({
   const [activeSujudPointId, setActiveSujudPointId] = useState<string>(
     SUJUD_SEVEN_POINTS[0]!.id
   );
-  const pose = useMemo(() => getMannequinPose(poseKey, gender), [poseKey, gender]);
+  const pose = useMemo(
+    () => getMannequinPose(poseKey, gender, handPosture),
+    [poseKey, gender, handPosture]
+  );
   const showSujudPoints = poseKey === 'sujud';
   const activePoint =
     SUJUD_SEVEN_POINTS.find((p) => p.id === activeSujudPointId) ?? SUJUD_SEVEN_POINTS[0]!;

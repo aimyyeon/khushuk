@@ -1,17 +1,23 @@
 import type {
   FiqhRule,
   KhushukDataset,
+  MazhabId,
   PrayerStep,
   PrayerTemplate,
   Recitation,
 } from '../types/domain.js';
 import { validateRawDataset, type ValidationResult } from '../validators/datasetValidator.js';
+import { resolveRuleForMazhab, shouldIncludeForMazhab } from './mazhabResolver.js';
 
 export interface ResolvedStepEntry {
   sequenceIndex: number;
   rakaatIndex: number;
   step: PrayerStep;
+  effectiveRule: FiqhRule;
+  /** @deprecated Alias kept for backward compatibility; equals effectiveRule */
   effectiveSyafiiRule: FiqhRule;
+  resolvedMazhab: MazhabId;
+  isFallbackToSyafii: boolean;
   recitations: Recitation[];
   conditionalInclusions: string[];
 }
@@ -25,39 +31,48 @@ export interface DatasetLoadBundle {
 
 export function resolvePrayerSequence(
   dataset: KhushukDataset,
-  prayer: PrayerTemplate
+  prayer: PrayerTemplate,
+  activeMazhab: MazhabId = 'syafii'
 ): ResolvedStepEntry[] {
   const stepById = new Map(dataset.steps.map((s) => [s.id, s]));
   const recitationById = new Map(dataset.recitations.map((r) => [r.id, r]));
 
   const entries: ResolvedStepEntry[] = [];
 
-  prayer.stepSequence.forEach((seqItem, idx) => {
+  for (const seqItem of prayer.stepSequence) {
+    if (!shouldIncludeForMazhab(seqItem.conditionalInclusions, activeMazhab)) {
+      continue;
+    }
+
     const step = stepById.get(seqItem.stepId);
     if (!step) {
-      return;
+      continue;
     }
-    const baseRule = step.rulesByMazhab.syafii;
-    if (!baseRule) {
-      return;
+    const resolved = resolveRuleForMazhab(step.rulesByMazhab, activeMazhab);
+    if (!resolved) {
+      continue;
     }
-    const effectiveSyafiiRule: FiqhRule = seqItem.overrides
-      ? { ...baseRule, ...seqItem.overrides }
-      : baseRule;
+
+    const effectiveRule: FiqhRule = seqItem.overrides
+      ? { ...resolved.rule, ...seqItem.overrides }
+      : resolved.rule;
 
     const recitations = step.recitationIds
       .map((id) => recitationById.get(id))
       .filter((r): r is Recitation => r !== undefined);
 
     entries.push({
-      sequenceIndex: idx,
+      sequenceIndex: entries.length,
       rakaatIndex: seqItem.rakaatIndex,
       step,
-      effectiveSyafiiRule,
+      effectiveRule,
+      effectiveSyafiiRule: effectiveRule,
+      resolvedMazhab: resolved.resolvedMazhab,
+      isFallbackToSyafii: resolved.isFallbackToSyafii,
       recitations,
       conditionalInclusions: seqItem.conditionalInclusions ?? [],
     });
-  });
+  }
 
   return entries;
 }
@@ -105,10 +120,10 @@ export function parseAndValidateDatasetBundle(
 }
 
 /**
- * Strictly non-religious structural preview dataset so reviewers can test
- * every Phase 2 MVP UI mechanic (Flow, Badges, Citation Drawer, Word Inspector,
- * 2D SVG Posture Hotspots, Active Recall Quiz) without violating the PRD's
- * Zero AI-Generated Religious Content Policy.
+ * Strictly non-religious structural preview dataset covering Phases 2-4
+ * (Multi-Mazhab Switcher, Qunut dynamic step rewrites, Sadl vs. Qabd posture,
+ * Sunnah prayer template, 3D kinematics, and Active Recall Quiz) without
+ * generating any religious text.
  */
 export function createStructuralPreviewDataset(): KhushukDataset {
   const recitations: Recitation[] = [
@@ -137,6 +152,15 @@ export function createStructuralPreviewDataset(): KhushukDataset {
             '[Pratonton] Contoh lencana Rukun Qauli (merah). Klik mana-mana lencana fiqh untuk membuka Citation Drawer.',
           summaryEN:
             '[Preview] Sample Rukun Qauli badge (red). Click any fiqh badge to open the Citation Drawer.',
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
+          verificationStatus: 'draft',
+        },
+        hanafi: {
+          mazhabId: 'hanafi',
+          classification: 'wajib',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Contoh klasifikasi Wajib dalam matriks Mazhab Hanafi.',
+          summaryEN: '[Preview] Sample Wajib classification in the Hanafi jurisprudential matrix.',
           sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
           verificationStatus: 'draft',
         },
@@ -190,8 +214,8 @@ export function createStructuralPreviewDataset(): KhushukDataset {
           mazhabId: 'syafii',
           classification: 'sunat_haiat',
           requiresTumaninah: false,
-          summaryBM: '[Pratonton] Contoh lencana Sunat Hai\'at (hijau).',
-          summaryEN: '[Preview] Sample Sunat Hai\'at badge (green).',
+          summaryBM: "[Pratonton] Contoh lencana Sunat Hai'at (hijau).",
+          summaryEN: "[Preview] Sample Sunat Hai'at badge (green).",
           sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
           verificationStatus: 'draft',
         },
@@ -220,7 +244,7 @@ export function createStructuralPreviewDataset(): KhushukDataset {
       isDefaultVariant: true,
       titleBM: '[Pratonton] Bacaan Postur Tunduk',
       titleEN: '[Preview] Bowing Posture Recitation',
-      khushukNoteBM: 'Pratonton kad refleksi bagi postur tunduk dengan keperluan tuma\'ninah.',
+      khushukNoteBM: "Pratonton kad refleksi bagi postur tunduk dengan keperluan tuma'ninah.",
       khushukNoteEN: 'Preview reflection card for bowing posture paired with tumaninah.',
       fullArabic: '[تسبيح تجريبي ١] [تسبيح تجريبي ٢]',
       fullTranslationBM: '[Pratonton] Terjemahan bacaan postur tunduk.',
@@ -232,8 +256,19 @@ export function createStructuralPreviewDataset(): KhushukDataset {
           mazhabId: 'syafii',
           classification: 'sunat_haiat',
           requiresTumaninah: false,
-          summaryBM: '[Pratonton] Bacaan segmen bertaraf Sunat Hai\'at walaupun postur bertaraf Rukun Fi\'li.',
-          summaryEN: '[Preview] Segment-level Sunat Hai\'at badge alongside step-level Rukun Fi\'li.',
+          summaryBM:
+            "[Pratonton] Bacaan segmen bertaraf Sunat Hai'at walaupun postur bertaraf Rukun Fi'li.",
+          summaryEN:
+            "[Preview] Segment-level Sunat Hai'at badge alongside step-level Rukun Fi'li.",
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
+          verificationStatus: 'draft',
+        },
+        hanbali: {
+          mazhabId: 'hanbali',
+          classification: 'wajib',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Contoh perbezaan klasifikasi Wajib bagi bacaan ini dalam Hanbali.',
+          summaryEN: '[Preview] Sample Wajib ruling distinction in Mazhab Hanbali.',
           sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
           verificationStatus: 'draft',
         },
@@ -272,8 +307,8 @@ export function createStructuralPreviewDataset(): KhushukDataset {
           mazhabId: 'syafii',
           classification: 'sunat_abad',
           requiresTumaninah: false,
-          summaryBM: '[Pratonton] Contoh lencana Sunat Ab\'ad (biru) bagi ujian modul kuiz.',
-          summaryEN: '[Preview] Sample Sunat Ab\'ad badge (blue) for quiz & drawer testing.',
+          summaryBM: "[Pratonton] Contoh lencana Sunat Ab'ad (biru) bagi ujian modul kuiz.",
+          summaryEN: "[Preview] Sample Sunat Ab'ad badge (blue) for quiz & drawer testing.",
           sourceCitation: '[Preview Fixture] Replace via curated src/data/recitations.json',
           verificationStatus: 'draft',
         },
@@ -307,14 +342,41 @@ export function createStructuralPreviewDataset(): KhushukDataset {
       nameEN: '[Preview] Standing Upright (Qiyam)',
       arabicName: '[قيام]',
       postureDiagram2D: 'qiyam',
-      model3DAnimationKey: null,
+      model3DAnimationKey: 'qiyam',
       rulesByMazhab: {
         syafii: {
           mazhabId: 'syafii',
           classification: 'rukun_fili',
           requiresTumaninah: false,
-          summaryBM: '[Pratonton] Contoh langkah pertama dengan diagram 2D Qiyam.',
-          summaryEN: '[Preview] Sample first step demonstrating the 2D Qiyam SVG diagram.',
+          summaryBM: '[Pratonton] Contoh Qiyam dengan posisi tangan Qabd (Mazhab Syafi\'i).',
+          summaryEN: "[Preview] Sample Qiyam with Qabd hand placement (Mazhab Syafi'i).",
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
+          verificationStatus: 'draft',
+        },
+        maliki: {
+          mazhabId: 'maliki',
+          classification: 'rukun_fili',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Contoh Qiyam dengan posisi tangan Sadl (Mazhab Maliki).',
+          summaryEN: '[Preview] Sample Qiyam demonstrating Sadl posture (Mazhab Maliki).',
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
+          verificationStatus: 'draft',
+        },
+        hanafi: {
+          mazhabId: 'hanafi',
+          classification: 'rukun_fili',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Contoh Qiyam bagi matriks perbandingan Mazhab Hanafi.',
+          summaryEN: '[Preview] Sample Qiyam for Mazhab Hanafi comparison matrix.',
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
+          verificationStatus: 'draft',
+        },
+        hanbali: {
+          mazhabId: 'hanbali',
+          classification: 'rukun_fili',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Contoh Qiyam bagi matriks perbandingan Mazhab Hanbali.',
+          summaryEN: '[Preview] Sample Qiyam for Mazhab Hanbali comparison matrix.',
           sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
           verificationStatus: 'draft',
         },
@@ -324,18 +386,20 @@ export function createStructuralPreviewDataset(): KhushukDataset {
     {
       id: 'preview_step_ruku',
       order: 2,
-      nameBM: '[Pratonton] Postur Tunduk (Ruku\')',
-      nameEN: '[Preview] Bowing Posture (Ruku\')',
+      nameBM: "[Pratonton] Postur Tunduk (Ruku')",
+      nameEN: "[Preview] Bowing Posture (Ruku')",
       arabicName: '[ركوع]',
       postureDiagram2D: 'ruku',
-      model3DAnimationKey: null,
+      model3DAnimationKey: 'ruku',
       rulesByMazhab: {
         syafii: {
           mazhabId: 'syafii',
           classification: 'rukun_fili',
           requiresTumaninah: true,
-          summaryBM: '[Pratonton] Contoh postur yang memerlukan Tuma\'ninah dan penjajaran tulang belakang.',
-          summaryEN: '[Preview] Sample posture requiring Tuma\'ninah and horizontal spinal alignment.',
+          summaryBM:
+            "[Pratonton] Contoh postur yang memerlukan Tuma'ninah dan penjajaran tulang belakang.",
+          summaryEN:
+            "[Preview] Sample posture requiring Tuma'ninah and horizontal spinal alignment.",
           sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
           verificationStatus: 'draft',
         },
@@ -343,13 +407,45 @@ export function createStructuralPreviewDataset(): KhushukDataset {
       recitationIds: ['preview_rec_ruku'],
     },
     {
-      id: 'preview_step_sujud',
+      id: 'preview_step_qunut',
       order: 3,
+      nameBM: '[Pratonton] Segmen Qunut (Bersyarat Mazhab)',
+      nameEN: '[Preview] Conditional Qunut Step (Mazhab-Dependent)',
+      arabicName: '[قنوت]',
+      postureDiagram2D: 'itidal',
+      model3DAnimationKey: 'itidal',
+      rulesByMazhab: {
+        syafii: {
+          mazhabId: 'syafii',
+          classification: 'sunat_abad',
+          requiresTumaninah: true,
+          summaryBM:
+            "[Pratonton] Disertakan secara dinamik untuk Mazhab Syafi'i (Sunat Ab'ad) dan disembunyikan dalam Hanafi/Hanbali.",
+          summaryEN:
+            "[Preview] Dynamically included for Mazhab Syafi'i (Sunat Ab'ad) and omitted in Hanafi/Hanbali.",
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
+          verificationStatus: 'draft',
+        },
+        maliki: {
+          mazhabId: 'maliki',
+          classification: 'sunat_haiat',
+          requiresTumaninah: false,
+          summaryBM: '[Pratonton] Disertakan secara dinamik untuk Mazhab Maliki.',
+          summaryEN: '[Preview] Dynamically included for Mazhab Maliki.',
+          sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
+          verificationStatus: 'draft',
+        },
+      },
+      recitationIds: [],
+    },
+    {
+      id: 'preview_step_sujud',
+      order: 4,
       nameBM: '[Pratonton] Postur Sujud (7 Titik)',
       nameEN: '[Preview] Prostration Posture (7 Points)',
       arabicName: '[سجود]',
       postureDiagram2D: 'sujud',
-      model3DAnimationKey: null,
+      model3DAnimationKey: 'sujud',
       rulesByMazhab: {
         syafii: {
           mazhabId: 'syafii',
@@ -361,8 +457,9 @@ export function createStructuralPreviewDataset(): KhushukDataset {
             femaleBM: '[Pratonton] Ruang catatan postur wanita apabila data rasmi dimasukkan.',
             femaleEN: '[Preview] Placeholder for curated female posture notes.',
           },
-          summaryBM: '[Pratonton] Menunjukkan 7 titik sentuhan anggota dalam diagram 2D Sujud.',
-          summaryEN: '[Preview] Highlights the 7 anatomical grounding points in the 2D Sujud diagram.',
+          summaryBM: '[Pratonton] Menunjukkan 7 titik sentuhan anggota dalam diagram 2D & 3D Sujud.',
+          summaryEN:
+            '[Preview] Highlights the 7 anatomical grounding points in the 2D & 3D Sujud views.',
           sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
           verificationStatus: 'draft',
         },
@@ -371,19 +468,19 @@ export function createStructuralPreviewDataset(): KhushukDataset {
     },
     {
       id: 'preview_step_tasyahhud',
-      order: 4,
+      order: 5,
       nameBM: '[Pratonton] Duduk Tasyahhud',
       nameEN: '[Preview] Sitting Tasyahhud',
       arabicName: '[تشهد]',
       postureDiagram2D: 'tasyahhud',
-      model3DAnimationKey: null,
+      model3DAnimationKey: 'tasyahhud',
       rulesByMazhab: {
         syafii: {
           mazhabId: 'syafii',
           classification: 'sunat_abad',
           requiresTumaninah: true,
-          summaryBM: '[Pratonton] Menunjukkan susunan jari Tasyahhud dan lencana Sunat Ab\'ad.',
-          summaryEN: '[Preview] Demonstrates Tasyahhud finger arrangement and Sunat Ab\'ad badge.',
+          summaryBM: "[Pratonton] Menunjukkan susunan jari Tasyahhud dan lencana Sunat Ab'ad.",
+          summaryEN: "[Preview] Demonstrates Tasyahhud finger arrangement and Sunat Ab'ad badge.",
           sourceCitation: '[Preview Fixture] Replace via curated src/data/steps.json',
           verificationStatus: 'draft',
         },
@@ -396,8 +493,29 @@ export function createStructuralPreviewDataset(): KhushukDataset {
     {
       id: 'preview_two_rakaat',
       type: 'fardhu',
-      nameBM: '[Pratonton] Aliran Solat 2 Rakaat',
-      nameEN: '[Preview] 2-Rakaat Solat Walkthrough',
+      nameBM: '[Pratonton] Aliran Fardhu 2 Rakaat',
+      nameEN: '[Preview] 2-Rakaat Fardhu Walkthrough',
+      rakaatCount: 2,
+      stepSequence: [
+        { stepId: 'preview_step_qiyam', rakaatIndex: 1 },
+        { stepId: 'preview_step_ruku', rakaatIndex: 1 },
+        { stepId: 'preview_step_sujud', rakaatIndex: 1 },
+        { stepId: 'preview_step_qiyam', rakaatIndex: 2 },
+        { stepId: 'preview_step_ruku', rakaatIndex: 2 },
+        {
+          stepId: 'preview_step_qunut',
+          rakaatIndex: 2,
+          conditionalInclusions: ['qunut_subuh'],
+        },
+        { stepId: 'preview_step_sujud', rakaatIndex: 2 },
+        { stepId: 'preview_step_tasyahhud', rakaatIndex: 2 },
+      ],
+    },
+    {
+      id: 'preview_sunnah_dhuha',
+      type: 'sunnah',
+      nameBM: '[Pratonton] Modul Solat Sunat 2 Rakaat',
+      nameEN: '[Preview] 2-Rakaat Sunnah Prayer Module',
       rakaatCount: 2,
       stepSequence: [
         { stepId: 'preview_step_qiyam', rakaatIndex: 1 },

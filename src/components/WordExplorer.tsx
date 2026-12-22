@@ -6,12 +6,14 @@ import {
   findActiveTokenPositionAtMs,
   getTokenSeekSeconds,
 } from '../engine/audioSyncEngine.js';
-import type { FiqhRule, Recitation, WordToken } from '../types/domain.js';
+import { resolveRuleForMazhab } from '../engine/mazhabResolver.js';
+import type { FiqhRule, MazhabId, Recitation, WordToken } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 
 export interface WordExplorerProps {
   variants: Recitation[];
   language: AppLanguage;
+  activeMazhab: MazhabId;
   showTransliteration: boolean;
   isBookmarked: (recitationId: string) => boolean;
   onToggleBookmark: (recitationId: string) => void;
@@ -21,6 +23,7 @@ export interface WordExplorerProps {
 export function WordExplorer({
   variants,
   language,
+  activeMazhab,
   showTransliteration,
   isBookmarked,
   onToggleBookmark,
@@ -41,7 +44,8 @@ export function WordExplorer({
     return null;
   }
 
-  const syafiiRule = activeRecitation.rulesByMazhab.syafii;
+  const resolvedRule = resolveRuleForMazhab(activeRecitation.rulesByMazhab, activeMazhab);
+  const activeRule = resolvedRule?.rule;
   const syncCoverage = computeAudioSyncCoverage(activeRecitation.tokens);
   const activeToken: WordToken | undefined = activeRecitation.tokens.find(
     (t) => t.position === selectedTokenPos
@@ -106,9 +110,9 @@ export function WordExplorer({
         </div>
 
         <div className="flex items-center gap-2">
-          {syafiiRule && (
+          {activeRule && (
             <FiqhBadge
-              rule={syafiiRule}
+              rule={activeRule}
               scope="recitation"
               language={language}
               onInspect={onInspectRule}

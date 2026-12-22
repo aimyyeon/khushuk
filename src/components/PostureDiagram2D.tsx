@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { AppLanguage } from '../db/khushukDb.js';
+import type { StandingHandPosture } from '../engine/mazhabResolver.js';
 
 export type PostureViewMode = 'side' | 'front';
 
@@ -329,7 +330,11 @@ const POSTURE_SPECS: Record<string, PostureSpec> = {
   },
 };
 
-function renderPostureFigure(key: string, view: PostureViewMode) {
+function renderPostureFigure(
+  key: string,
+  view: PostureViewMode,
+  handPosture: StandingHandPosture
+) {
   const stroke = '#0F766E';
   const fillSoft = '#CCFBF1';
   const floor = '#CBD5E1';
@@ -388,7 +393,7 @@ function renderPostureFigure(key: string, view: PostureViewMode) {
         <line x1="24" y1="196" x2="216" y2="196" stroke={floor} strokeWidth="2" />
         <circle cx="120" cy="40" r="15" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
         <path d="M94 64 C94 58 146 58 146 64 L142 126 L98 126 Z" fill={fillSoft} stroke={stroke} strokeWidth="2.5" />
-        {key === 'qiyam' ? (
+        {key === 'qiyam' && handPosture === 'qabd' ? (
           <path d="M94 70 L84 96 L120 94 L156 96 L146 70" fill="none" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
         ) : (
           <path d="M94 70 L86 122 M146 70 L154 122" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" />
@@ -461,7 +466,7 @@ function renderPostureFigure(key: string, view: PostureViewMode) {
       <line x1="24" y1="196" x2="216" y2="196" stroke={floor} strokeWidth="2" />
       <circle cx="122" cy="38" r="14" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
       <path d="M108 58 L134 58 L130 124 L110 124 Z" fill={fillSoft} stroke={stroke} strokeWidth="2.5" />
-      {key === 'qiyam' ? (
+      {key === 'qiyam' && handPosture === 'qabd' ? (
         <path d="M122 70 L114 96 L136 94" fill="none" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       ) : (
         <path d="M120 70 L118 120" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" />
@@ -474,9 +479,14 @@ function renderPostureFigure(key: string, view: PostureViewMode) {
 export interface PostureDiagram2DProps {
   diagramRef: string;
   language: AppLanguage;
+  handPosture?: StandingHandPosture;
 }
 
-export function PostureDiagram2D({ diagramRef, language }: PostureDiagram2DProps) {
+export function PostureDiagram2D({
+  diagramRef,
+  language,
+  handPosture = 'qabd',
+}: PostureDiagram2DProps) {
   const normalizedKey = normalizeDiagramKey(diagramRef);
   const spec = POSTURE_SPECS[normalizedKey] ?? POSTURE_SPECS.qiyam!;
   const [view, setView] = useState<PostureViewMode>('side');
@@ -535,7 +545,7 @@ export function PostureDiagram2D({ diagramRef, language }: PostureDiagram2DProps
           role="img"
           aria-label={language === 'bm' ? spec.labelBM : spec.labelEN}
         >
-          {renderPostureFigure(spec.key, view)}
+          {renderPostureFigure(spec.key, view, handPosture)}
           {hotspots.map((spot) => {
             const isSelected = currentHotspot?.id === spot.id;
             return (

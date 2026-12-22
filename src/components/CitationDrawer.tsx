@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BookOpen, CheckCircle2, Clock, ShieldAlert, X } from 'lucide-react';
 import type { AppLanguage } from '../db/khushukDb.js';
+import { MAZHAB_PROFILES } from '../engine/mazhabResolver.js';
 import type { FiqhClassification, FiqhRule } from '../types/domain.js';
 import { getClassificationLabel } from './FiqhBadge.js';
 
@@ -20,6 +21,11 @@ function getConsequenceText(classification: FiqhClassification, language: AppLan
     return language === 'bm'
       ? 'Wajib dilaksanakan. Meninggalkan Rukun membatalkan solat.'
       : 'Mandatory pillar. Omitting a Rukun invalidates the prayer.';
+  }
+  if (classification === 'wajib') {
+    return language === 'bm'
+      ? 'Wajib (istilah mazhab Hanafi/Hanbali). Tertinggal secara terlupa ditampung dengan Sujud Sahwi.'
+      : 'Wajib (Hanafi/Hanbali category). Inadvertent omission is compensated with Sujud Sahwi.';
   }
   if (classification === 'sunat_abad') {
     return language === 'bm'
@@ -49,6 +55,10 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
 
   const label = getClassificationLabel(rule.classification, language);
   const isVerified = rule.verificationStatus === 'verified_by_asatizah';
+  const mazhabName =
+    language === 'bm'
+      ? MAZHAB_PROFILES[rule.mazhabId].labelBM
+      : MAZHAB_PROFILES[rule.mazhabId].labelEN;
 
   return (
     <div
@@ -59,7 +69,7 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
       aria-label={language === 'bm' ? 'Rujukan Fiqh' : 'Fiqh Citation Drawer'}
     >
       <div
-        className="w-full max-w-2xl rounded-t-3xl bg-white p-6 shadow-2xl"
+        className="khushuk-drawer-enter w-full max-w-2xl rounded-t-3xl bg-white p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-200" />
@@ -69,11 +79,11 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               {scope === 'posture'
                 ? language === 'bm'
-                  ? 'Hukum Peringkat Postur • Mazhab Syafi\'i'
-                  : 'Posture-Level Ruling • Mazhab Syafi\'i'
+                  ? `Hukum Peringkat Postur • ${mazhabName}`
+                  : `Posture-Level Ruling • ${mazhabName}`
                 : language === 'bm'
-                  ? 'Hukum Peringkat Bacaan • Mazhab Syafi\'i'
-                  : 'Recitation-Level Ruling • Mazhab Syafi\'i'}
+                  ? `Hukum Peringkat Bacaan • ${mazhabName}`
+                  : `Recitation-Level Ruling • ${mazhabName}`}
             </p>
             <h2 className="mt-1 text-xl font-bold text-slate-900">{label}</h2>
           </div>

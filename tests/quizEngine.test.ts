@@ -86,7 +86,7 @@ describe('Active Recall Quiz Engine', () => {
       seed: 10,
       retentionItems: [
         {
-          itemId: 'fiqh:step:sample_step_two',
+          itemId: 'fiqh:syafii:step:sample_step_two',
           module: 'fiqh_sort',
           easeFactor: 2.5,
           intervalDays: 1,
@@ -97,7 +97,7 @@ describe('Active Recall Quiz Engine', () => {
           nextReviewAt: now - 5_000, // due (earlier)
         },
         {
-          itemId: 'fiqh:rec:sample_recitation_alt',
+          itemId: 'fiqh:syafii:rec:sample_recitation_alt',
           module: 'fiqh_sort',
           easeFactor: 2.5,
           intervalDays: 1,
@@ -108,7 +108,7 @@ describe('Active Recall Quiz Engine', () => {
           nextReviewAt: now - 1_000, // due (later)
         },
         {
-          itemId: 'fiqh:step:sample_step_one',
+          itemId: 'fiqh:syafii:step:sample_step_one',
           module: 'fiqh_sort',
           easeFactor: 2.6,
           intervalDays: 5,
@@ -121,9 +121,9 @@ describe('Active Recall Quiz Engine', () => {
       ],
     });
 
-    expect(quiz[0]!.itemId).toBe('fiqh:step:sample_step_two');
-    expect(quiz[1]!.itemId).toBe('fiqh:rec:sample_recitation_alt');
-    expect(quiz[quiz.length - 1]!.itemId).toBe('fiqh:step:sample_step_one');
+    expect(quiz[0]!.itemId).toBe('fiqh:syafii:step:sample_step_two');
+    expect(quiz[1]!.itemId).toBe('fiqh:syafii:rec:sample_recitation_alt');
+    expect(quiz[quiz.length - 1]!.itemId).toBe('fiqh:syafii:step:sample_step_one');
   });
 
   it('skips steps/recitations missing syafii rules gracefully and evaluates/summarizes answers', () => {

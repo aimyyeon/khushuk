@@ -1,5 +1,6 @@
 import type { AppLanguage, QuizModuleType, RetentionItemRecord } from '../db/khushukDb.js';
-import type { FiqhClassification, KhushukDataset } from '../types/domain.js';
+import type { FiqhClassification, KhushukDataset, MazhabId } from '../types/domain.js';
+import { MAZHAB_PROFILES, resolveRuleForMazhab } from './mazhabResolver.js';
 
 export type FiqhBucket = 'rukun' | 'sunat_abad' | 'sunat_haiat';
 
@@ -35,6 +36,7 @@ export interface QuizAnswerResult {
 export interface GenerateQuizOptions {
   module: QuizModuleType;
   language: AppLanguage;
+  activeMazhab?: MazhabId;
   maxQuestions?: number;
   retentionItems?: ReadonlyArray<RetentionItemRecord>;
   nowMs?: number;
@@ -176,16 +178,25 @@ function buildFillBlankQuestions(
   return questions;
 }
 
-function buildFiqhSortQuestions(dataset: KhushukDataset, language: AppLanguage): QuizQuestion[] {
+function buildFiqhSortQuestions(
+  dataset: KhushukDataset,
+  language: AppLanguage,
+  activeMazhab: MazhabId
+): QuizQuestion[] {
+  const mazhabLabel =
+    language === 'bm'
+      ? MAZHAB_PROFILES[activeMazhab].labelBM
+      : MAZHAB_PROFILES[activeMazhab].labelEN;
+
   const bucketChoices: QuizChoice[] =
     language === 'bm'
       ? [
-          { id: 'rukun', label: 'Rukun (Wajib — batal solat jika tinggal)' },
+          { id: 'rukun', label: 'Rukun / Wajib (Batal atau wajib ditampung)' },
           { id: 'sunat_abad', label: "Sunat Ab'ad (Tampung dengan Sujud Sahwi)" },
           { id: 'sunat_haiat', label: "Sunat Hai'at (Tidak perlu Sujud Sahwi)" },
         ]
       : [
-          { id: 'rukun', label: 'Rukun (Pillar — omission invalidates solat)' },
+          { id: 'rukun', label: 'Rukun / Wajib (Pillar — omission invalidates solat)' },
           { id: 'sunat_abad', label: "Sunat Ab'ad (Compensate with Sujud Sahwi)" },
           { id: 'sunat_haiat', label: "Sunat Hai'at (No Sujud Sahwi required)" },
         ];
@@ -193,46 +204,48 @@ function buildFiqhSortQuestions(dataset: KhushukDataset, language: AppLanguage):
   const questions: QuizQuestion[] = [];
 
   for (const step of dataset.steps) {
-    const syafii = step.rulesByMazhab.syafii;
-    if (!syafii) {
+    const resolved = resolveRuleForMazhab(step.rulesByMazhab, activeMazhab);
+    if (!resolved) {
       continue;
     }
-    const bucket = toFiqhBucket(syafii.classification);
-    const itemId = `fiqh:step:${step.id}`;
+    const rule = resolved.rule;
+    const bucket = toFiqhBucket(rule.classification);
+    const itemId = `fiqh:${activeMazhab}:step:${step.id}`;
     questions.push({
       id: `q_${itemId}`,
       itemId,
       module: 'fiqh_sort',
-      promptBM: `Apakah hukum Mazhab Syafi'i bagi langkah "${step.nameBM}"?`,
-      promptEN: `What is the Mazhab Syafi'i ruling for the step "${step.nameEN}"?`,
+      promptBM: `Apakah hukum ${mazhabLabel} bagi langkah "${step.nameBM}"?`,
+      promptEN: `What is the ${mazhabLabel} ruling for the step "${step.nameEN}"?`,
       arabicFocus: step.arabicName,
       choices: bucketChoices,
       correctChoiceId: bucket,
-      explanationBM: syafii.summaryBM,
-      explanationEN: syafii.summaryEN,
-      sourceCitation: syafii.sourceCitation,
+      explanationBM: rule.summaryBM,
+      explanationEN: rule.summaryEN,
+      sourceCitation: rule.sourceCitation,
     });
   }
 
   for (const rec of dataset.recitations) {
-    const syafii = rec.rulesByMazhab.syafii;
-    if (!syafii) {
+    const resolved = resolveRuleForMazhab(rec.rulesByMazhab, activeMazhab);
+    if (!resolved) {
       continue;
     }
-    const bucket = toFiqhBucket(syafii.classification);
-    const itemId = `fiqh:rec:${rec.id}`;
+    const rule = resolved.rule;
+    const bucket = toFiqhBucket(rule.classification);
+    const itemId = `fiqh:${activeMazhab}:rec:${rec.id}`;
     questions.push({
       id: `q_${itemId}`,
       itemId,
       module: 'fiqh_sort',
-      promptBM: `Apakah hukum Mazhab Syafi'i bagi bacaan "${rec.titleBM}"?`,
-      promptEN: `What is the Mazhab Syafi'i ruling for the recitation "${rec.titleEN}"?`,
+      promptBM: `Apakah hukum ${mazhabLabel} bagi bacaan "${rec.titleBM}"?`,
+      promptEN: `What is the ${mazhabLabel} ruling for the recitation "${rec.titleEN}"?`,
       arabicFocus: rec.fullArabic,
       choices: bucketChoices,
       correctChoiceId: bucket,
-      explanationBM: syafii.summaryBM,
-      explanationEN: syafii.summaryEN,
-      sourceCitation: syafii.sourceCitation,
+      explanationBM: rule.summaryBM,
+      explanationEN: rule.summaryEN,
+      sourceCitation: rule.sourceCitation,
     });
   }
 
@@ -280,6 +293,8 @@ export function generateActiveRecallQuiz(
   const rng = createSeededRng(options.seed ?? nowMs);
   const retentionItems = options.retentionItems ?? [];
 
+  const activeMazhab = options.activeMazhab ?? 'syafii';
+
   let pool: QuizQuestion[] = [];
   if (options.module === 'word_meaning' || options.module === 'mixed') {
     pool = pool.concat(buildWordMeaningQuestions(dataset, options.language, rng));
@@ -288,7 +303,7 @@ export function generateActiveRecallQuiz(
     pool = pool.concat(buildFillBlankQuestions(dataset, options.language, rng));
   }
   if (options.module === 'fiqh_sort' || options.module === 'mixed') {
-    pool = pool.concat(buildFiqhSortQuestions(dataset, options.language));
+    pool = pool.concat(buildFiqhSortQuestions(dataset, options.language, activeMazhab));
   }
 
   const prioritized = prioritizeBySpacedRepetition(pool, retentionItems, nowMs, rng);
