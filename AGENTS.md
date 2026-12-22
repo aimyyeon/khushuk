@@ -2,9 +2,12 @@
 
 These baseline constraints are immutable across every autonomous coding session in this repository:
 
-1. **Zero AI-Generated Religious Content Policy**
-   - NEVER generate, infer, transliterate, paraphrase, or auto-complete any Arabic religious text, diacritical marks (*harakat*), vernacular translations (BM/EN), or jurisprudential classifications.
-   - NEVER edit, populate, or mutate religious datasets under `src/data/**/*.json`. All theological entries must originate from manually curated, peer-reviewed, and version-controlled JSON datasets verified by accredited *asatizah*.
+1. **Sourced, Cited & Scholar-Reviewed Religious Content Policy**
+   - Religious content — Quranic Arabic text, *harakat*, transliteration, Bahasa Melayu/English translations, dhikr/hadith wording, and jurisprudential classifications — MUST be traced to a named, verifiable primary source and recorded in a non-empty `sourceCitation` (including the surah:ayah, kitab/bab, hadith reference, and the edition, API, or URL consulted).
+   - NEVER supply religious text or rulings from model memory alone, and NEVER invent a source or citation. If a claim cannot be sourced, omit it and flag it for human review.
+   - When populating `src/data/**/*.json`, prefer reproducible extraction/compilation from the cited sources (for example the Quran.com API v4, Sunnah.com hadith pages, and named fiqh works) and keep each record's provenance in `sourceCitation`.
+   - New or AI-assisted entries MUST remain `verificationStatus: "draft"`. NEVER fabricate `verifiedBy` or `verifiedDate`, and NEVER self-assign `peer_reviewed` or `verified_by_asatizah`; only accredited *asatizah* sign-off after human review may promote a record.
+   - `npm run validate:data:prod` is the scholar sign-off gate, not a drafting target: drafts are expected to fail it until reviewed.
 
 2. **No AI-Generated Audio (TTS) Policy**
    - NEVER integrate or invoke synthetic text-to-speech (TTS) engines for Arabic prayer recitations. Only verified human audio recordings are permitted (deferred to Phase 2+).
@@ -27,3 +30,4 @@ These baseline constraints are immutable across every autonomous coding session 
      - `npm run validate:data`
      - `npm test`
      - `npm run build`
+   - Prefer the full `./scripts/verify-all.sh` pipeline before pushing.

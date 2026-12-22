@@ -1,1 +1,907 @@
-[]
+[
+  {
+    "id": "fardhu_subuh",
+    "type": "fardhu",
+    "nameBM": "Solat Fardhu Subuh",
+    "nameEN": "Fardhu Subuh Prayer",
+    "rakaatCount": 2,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qunut_subuh_maliki",
+        "rakaatIndex": 2,
+        "conditionalInclusions": [
+          "qunut_subuh_maliki"
+        ]
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qunut_subuh_syafii",
+        "rakaatIndex": 2,
+        "conditionalInclusions": [
+          "qunut_subuh"
+        ]
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "fardhu_zohor",
+    "type": "fardhu",
+    "nameBM": "Solat Fardhu Zohor",
+    "nameEN": "Fardhu Zohor Prayer",
+    "rakaatCount": 4,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_awal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "fardhu_asar",
+    "type": "fardhu",
+    "nameBM": "Solat Fardhu Asar",
+    "nameEN": "Fardhu Asar Prayer",
+    "rakaatCount": 4,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_awal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "fardhu_maghrib",
+    "type": "fardhu",
+    "nameBM": "Solat Fardhu Maghrib",
+    "nameEN": "Fardhu Maghrib Prayer",
+    "rakaatCount": 3,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_awal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 3
+      }
+    ]
+  },
+  {
+    "id": "fardhu_isyak",
+    "type": "fardhu",
+    "nameBM": "Solat Fardhu Isyak",
+    "nameEN": "Fardhu Isyak Prayer",
+    "rakaatCount": 4,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_awal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 3
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 4
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "sunnah_dhuha",
+    "type": "sunnah",
+    "nameBM": "Solat Sunat Dhuha",
+    "nameEN": "Sunnah Dhuha Prayer",
+    "rakaatCount": 2,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "sunnah_tahajjud",
+    "type": "sunnah",
+    "nameBM": "Solat Sunat Tahajjud",
+    "nameEN": "Sunnah Tahajjud Prayer",
+    "rakaatCount": 2,
+    "stepSequence": [
+      {
+        "stepId": "niat",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "takbiratul_ihram",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "doa_iftitah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 1
+      },
+      {
+        "stepId": "qiyam",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "bacaan_fatihah",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "rukuk",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "itidal",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_antara_sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "sujud",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "duduk_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "membaca_tasyahhud_akhir",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "selawat_kepada_nabi",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "salam_pertama",
+        "rakaatIndex": 2
+      },
+      {
+        "stepId": "tertib",
+        "rakaatIndex": 2
+      }
+    ]
+  }
+]

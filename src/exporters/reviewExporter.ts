@@ -27,6 +27,8 @@ const CLASSIFICATION_LABELS: Record<FiqhClassification, string> = {
   sunat_abad: "Sunat Ab'ad",
   sunat_haiat: "Sunat Hai'at",
   wajib: 'Wajib',
+  syarat: 'Syarat Sah',
+  tidak_disunatkan: 'Tidak Disunatkan',
 };
 
 const CLASSIFICATION_COLORS: Record<FiqhClassification, string> = {
@@ -36,6 +38,8 @@ const CLASSIFICATION_COLORS: Record<FiqhClassification, string> = {
   sunat_abad: '#2563EB',
   sunat_haiat: '#059669',
   wajib: '#B45309',
+  syarat: '#7C3AED',
+  tidak_disunatkan: '#64748B',
 };
 
 export function escapeCsvCell(value: string | number | boolean | undefined | null): string {

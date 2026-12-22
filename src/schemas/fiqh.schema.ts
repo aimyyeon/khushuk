@@ -8,6 +8,8 @@ export const FIQH_CLASSIFICATIONS = [
   'sunat_abad',
   'sunat_haiat',
   'wajib',
+  'syarat',
+  'tidak_disunatkan',
 ] as const;
 export const VERIFICATION_STATUSES = [
   'draft',

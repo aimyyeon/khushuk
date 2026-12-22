@@ -1,1 +1,856 @@
-[]
+[
+  {
+    "id": "niat",
+    "order": 1,
+    "nameBM": "Niat",
+    "nameEN": "Intention (Niat)",
+    "arabicName": "النِّيَّةُ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qalbi",
+        "requiresTumaninah": false,
+        "summaryBM": "Niat qasad melakukan solat fardhu tertentu di dalam hati ketika takbiratul ihram adalah rukun qalbi; tidak disyaratkan melafazkannya.",
+        "summaryEN": "The intention (qasd) to perform the specified obligatory prayer in the heart at the opening takbir is a pillar of the heart; verbalising it is not required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "syarat",
+        "requiresTumaninah": false,
+        "summaryBM": "Niat adalah syarat sah solat, bukan rukun; memadai di dalam hati dan disunatkan melafazkannya, dengan menentukan solat yang dilakukan.",
+        "summaryEN": "Intention is a condition of validity, not a pillar; it suffices in the heart and verbalising it is recommended, while specifying the prayer being performed.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qalbi",
+        "requiresTumaninah": false,
+        "summaryBM": "Niat qasad solat tertentu adalah rukun qalbi yang wajib disertakan pada takbiratul ihram.",
+        "summaryEN": "The intention to perform the specified prayer is a pillar of the heart that must accompany the opening takbir.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "syarat",
+        "requiresTumaninah": false,
+        "summaryBM": "Niat adalah syarat sah solat, bukan rukun; dilakukan di dalam hati dan disunatkan melafazkannya.",
+        "summaryEN": "Intention is a condition of validity, not a pillar; it is made in the heart and verbalising it is recommended.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": []
+  },
+  {
+    "id": "takbiratul_ihram",
+    "order": 2,
+    "nameBM": "Takbiratul Ihram",
+    "nameEN": "Opening Takbir (Takbiratul Ihram)",
+    "arabicName": "تَكْبِيرَةُ الْإِحْرَامِ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Melafazkan 'Allahu Akbar' sebagai takbiratul ihram adalah rukun qauli; disyaratkan lafaz takbir yang sempurna.",
+        "summaryEN": "Uttering 'Allahu Akbar' as the opening takbir is a verbal pillar; a complete takbir utterance is required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "syarat",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbiratul ihram dengan lafaz 'Allahu Akbar' adalah syarat sah solat (bukan rukun) dalam mazhab Hanafi.",
+        "summaryEN": "The opening takbir with the words 'Allahu Akbar' is a condition of validity (not a pillar) in the Hanafi school.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Takbiratul ihram 'Allahu Akbar' adalah rukun qauli; disyaratkan melafazkan seluruh hurufnya dengan betul.",
+        "summaryEN": "The opening takbir 'Allahu Akbar' is a verbal pillar; all its letters must be pronounced correctly.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Melafazkan 'Allahu Akbar' sebagai takbiratul ihram adalah rukun qauli; tidak sah solat tanpanya.",
+        "summaryEN": "Uttering 'Allahu Akbar' as the opening takbir is a verbal pillar; the prayer is invalid without it.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_takbir"
+    ]
+  },
+  {
+    "id": "qiyam",
+    "order": 3,
+    "nameBM": "Berdiri Tegak (Qiyam)",
+    "nameEN": "Standing Upright (Qiyam)",
+    "arabicName": "الْقِيَامُ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdiri tegak menghadap kiblat adalah rukun fi'li bagi yang mampu; solat tidak sah tanpanya.",
+        "summaryEN": "Standing upright facing the Qibla is a physical pillar for one who is able; the prayer is invalid without it.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdiri tegak adalah rukun fi'li bagi yang mampu; solat tidak sah tanpanya.",
+        "summaryEN": "Standing upright is a physical pillar for one who is able; the prayer is invalid without it.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdiri tegak adalah rukun fi'li bagi yang mampu; solat tidak sah tanpanya.",
+        "summaryEN": "Standing upright is a physical pillar for one who is able; the prayer is invalid without it.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Berdiri tegak adalah rukun fi'li bagi yang mampu; solat tidak sah tanpanya.",
+        "summaryEN": "Standing upright is a physical pillar for one who is able; the prayer is invalid without it.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": []
+  },
+  {
+    "id": "doa_iftitah",
+    "order": 4,
+    "nameBM": "Doa Iftitah",
+    "nameEN": "Opening Supplication (Doa Iftitah)",
+    "arabicName": "دُعَاءُ الِافْتِتَاحِ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca doa iftitah selepas takbiratul ihram adalah sunat hai'at; terlupa tidak perlu Sujud Sahwi.",
+        "summaryEN": "Reciting the opening supplication after the opening takbir is a sunat hai'at; omitting it does not require Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca doa iftitah adalah sunat hai'at; ditinggalkan tidak membatalkan solat dan tidak perlu Sujud Sahwi.",
+        "summaryEN": "Reciting the opening supplication is a sunat hai'at; omitting it neither invalidates the prayer nor requires Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Maliki tidak mensunatkan lafaz doa iftitah Syafi'i/Hanafi selepas takbir; yang dituntut ialah ta'awwudz sebelum al-Fatihah.",
+        "summaryEN": "The Maliki school does not prescribe the Shafi'i/Hanafi opening supplication after the takbir; what is sought is the ta'awwudh before al-Fatihah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca doa iftitah adalah sunat hai'at; ditinggalkan tidak membatalkan solat.",
+        "summaryEN": "Reciting the opening supplication is a sunat hai'at; omitting it does not invalidate the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_iftitah"
+    ]
+  },
+  {
+    "id": "bacaan_fatihah",
+    "order": 5,
+    "nameBM": "Membaca Surah Al-Fatihah",
+    "nameEN": "Reciting Surah Al-Fatihah",
+    "arabicName": "قِرَاءَةُ الْفَاتِحَةِ",
+    "postureDiagram2D": "qiyam",
+    "model3DAnimationKey": "qiyam",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca seluruh ayat al-Fatihah dengan tertib dan betul adalah rukun qauli pada setiap rakaat.",
+        "summaryEN": "Reciting all verses of al-Fatihah in order and correctly is a verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca al-Fatihah hukumnya wajib (kewajiban membaca al-Quran pada dua rakaat pertama bersifat fardhu); kelalaian ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting al-Fatihah is wajib (the act of recitation in the first two rak'ahs is fardhu); an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca al-Fatihah adalah rukun qauli pada setiap rakaat solat fardhu.",
+        "summaryEN": "Reciting al-Fatihah is a verbal pillar in every rak'ah of the obligatory prayer.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca al-Fatihah adalah rukun qauli pada setiap rakaat; wajib dibaca lengkap dengan Basmalah dan tanpa meninggalkan ayat.",
+        "summaryEN": "Reciting al-Fatihah is a verbal pillar in every rak'ah; it must be recited completely with the Basmalah and without omitting any verse.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "fatihah_1",
+      "fatihah_2",
+      "fatihah_3",
+      "fatihah_4",
+      "fatihah_5",
+      "fatihah_6",
+      "fatihah_7"
+    ]
+  },
+  {
+    "id": "rukuk",
+    "order": 6,
+    "nameBM": "Rukuk",
+    "nameEN": "Bowing (Ruku')",
+    "arabicName": "الرُّكُوعُ",
+    "postureDiagram2D": "ruku",
+    "model3DAnimationKey": "ruku",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Rukuk sekali setiap rakaat adalah rukun fi'li; wajib berhenti seketika (tuma'ninah) dalam rukuk.",
+        "summaryEN": "Bowing once in every rak'ah is a physical pillar; a brief pause in stillness (tuma'ninah) during ruku' is required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Rukuk adalah rukun fi'li; tuma'ninah dalam rukuk hukumnya wajib dan bila ditinggalkan ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Bowing is a physical pillar; tuma'ninah during ruku' is wajib and an omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Rukuk adalah rukun fi'li; tuma'ninah dalam rukuk juga wajib dipenuhi sebagai rukun.",
+        "summaryEN": "Bowing is a physical pillar; tuma'ninah during ruku' is likewise a required pillar.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Rukuk adalah rukun fi'li; tuma'ninah dalam rukuk adalah rukun yang wajib dipenuhi.",
+        "summaryEN": "Bowing is a physical pillar; tuma'ninah during ruku' is a pillar that must be fulfilled.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_rukuk"
+    ]
+  },
+  {
+    "id": "itidal",
+    "order": 7,
+    "nameBM": "I'tidal",
+    "nameEN": "Rising from Ruku' (I'tidal)",
+    "arabicName": "الِاعْتِدَالُ",
+    "postureDiagram2D": "itidal",
+    "model3DAnimationKey": "itidal",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Bangkit dari rukuk ke posisi berdiri tegak (i'tidal) adalah rukun fi'li; wajib berhenti tenang (tuma'ninah) sebelum sujud.",
+        "summaryEN": "Rising from ruku' to an upright standing posture (i'tidal) is a physical pillar; a calm pause (tuma'ninah) before sujud is required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "I'tidal (berdiri tegak selepas ruku') adalah wajib; tuma'ninah padanya menurut mazhab Hanafi sunnah, dan kelalaian i'tidal ditampung dengan Sujud Sahwi.",
+        "summaryEN": "I'tidal (standing upright after ruku') is wajib; tuma'ninah therein is sunnah according to the Hanafi school, and omitting i'tidal is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Bangkit dari rukuk ke posisi berdiri tegak adalah rukun fi'li; tuma'ninah di dalamnya wajib dipenuhi.",
+        "summaryEN": "Rising from ruku' to an upright standing posture is a physical pillar; tuma'ninah therein is required.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Bangkit dari rukuk ke posisi berdiri tegak adalah rukun fi'li; tuma'ninah di dalamnya adalah rukun yang wajib dipenuhi.",
+        "summaryEN": "Rising from ruku' to an upright standing posture is a physical pillar; tuma'ninah therein is a pillar that must be fulfilled.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_itidal"
+    ]
+  },
+  {
+    "id": "sujud",
+    "order": 8,
+    "nameBM": "Sujud",
+    "nameEN": "Prostration (Sujud)",
+    "arabicName": "السُّجُودُ",
+    "postureDiagram2D": "sujud",
+    "model3DAnimationKey": "sujud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Sujud dua kali setiap rakaat pada tujuh anggota adalah rukun fi'li; wajib berhenti tenang (tuma'ninah) dalam sujud.",
+        "summaryEN": "Prostrating twice in every rak'ah on seven body parts is a physical pillar; a brief pause in stillness (tuma'ninah) during sujud is required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft",
+        "genderNotes": {
+          "maleBM": "Lelaki: siku diangkat dan direnggangkan daripada lambung, perut diangkat daripada peha, serta paha direnggangkan daripada betis.",
+          "maleEN": "Men: keep the elbows lifted away from the sides, the abdomen raised off the thighs, and the thighs apart from the calves.",
+          "femaleBM": "Wanita: anggota dirapatkan — siku rapat ke lambung, perut rapat ke peha, dan paha rapat ke betis untuk lebih menutup aurat.",
+          "femaleEN": "Women: keep the limbs compact — elbows close to the sides, abdomen against the thighs, and thighs close to the calves for greater modesty."
+        }
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Sujud dua kali setiap rakaat adalah rukun fi'li; tuma'ninah dalam sujud hukumnya wajib dan bila ditinggalkan ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Prostrating twice in every rak'ah is a physical pillar; tuma'ninah during sujud is wajib and an omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Sujud adalah rukun fi'li; tuma'ninah dalam sujud juga wajib dipenuhi sebagai rukun.",
+        "summaryEN": "Prostration is a physical pillar; tuma'ninah during sujud is likewise a required pillar.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Sujud adalah rukun fi'li; tuma'ninah dalam sujud adalah rukun yang wajib dipenuhi.",
+        "summaryEN": "Prostration is a physical pillar; tuma'ninah during sujud is a pillar that must be fulfilled.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_sujud"
+    ]
+  },
+  {
+    "id": "duduk_antara_sujud",
+    "order": 9,
+    "nameBM": "Duduk Antara Dua Sujud",
+    "nameEN": "Sitting Between Two Prostrations",
+    "arabicName": "الْجُلُوسُ بَيْنَ السَّجْدَتَيْنِ",
+    "postureDiagram2D": "julus",
+    "model3DAnimationKey": "julus",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Duduk antara dua sujud adalah rukun fi'li; wajib berhenti tenang (tuma'ninah) sebelum sujud kedua.",
+        "summaryEN": "Sitting between the two prostrations is a physical pillar; a brief pause in stillness (tuma'ninah) before the second prostration is required.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk antara dua sujud (jalsa) adalah wajib; tuma'ninah padanya menurut mazhab Hanafi sunnah, dan kelalaian jalsa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Sitting between the two prostrations (jalsa) is wajib; tuma'ninah therein is sunnah according to the Hanafi school, and omitting jalsa is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Duduk antara dua sujud adalah rukun fi'li; tuma'ninah di dalamnya wajib dipenuhi.",
+        "summaryEN": "Sitting between the two prostrations is a physical pillar; tuma'ninah therein is required.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": true,
+        "summaryBM": "Duduk antara dua sujud adalah rukun fi'li; tuma'ninah di dalamnya adalah rukun yang wajib dipenuhi.",
+        "summaryEN": "Sitting between the two prostrations is a physical pillar; tuma'ninah therein is a pillar that must be fulfilled.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_duduk_antara_sujud"
+    ]
+  },
+  {
+    "id": "duduk_tasyahhud_awal",
+    "order": 10,
+    "nameBM": "Duduk Tasyahhud Awal",
+    "nameEN": "First Tasyahhud Sitting",
+    "arabicName": "الْجُلُوسُ لِلتَّشَهُّدِ الْأَوَّلِ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_abad",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk tasyahhud awal pada rakaat kedua (solat tiga atau empat rakaat) adalah sunat ab'ad; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Sitting for the first tasyahhud in the second rak'ah (of a three- or four-rak'ah prayer) is a sunat ab'ad; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk tasyahhud awal (qa'dah ula) pada rakaat kedua adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Sitting for the first tasyahhud (qa'dah ula) in the second rak'ah is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Maliki tidak mempunyai duduk tasyahhud awal; hanya satu tasyahhud dibaca pada rakaat terakhir.",
+        "summaryEN": "The Maliki school has no first tasyahhud sitting; only one tasyahhud is recited in the final rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk untuk tasyahhud awal pada solat tiga atau empat rakaat adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Sitting for the first tasyahhud in a three- or four-rak'ah prayer is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_tasyahhud_awal"
+    ]
+  },
+  {
+    "id": "duduk_tasyahhud_akhir",
+    "order": 11,
+    "nameBM": "Duduk Tasyahhud Akhir",
+    "nameEN": "Final Tasyahhud Sitting",
+    "arabicName": "الْجُلُوسُ لِلتَّشَهُّدِ الْأَخِيرِ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk tasyahhud akhir pada rakaat terakhir adalah rukun fi'li; disunatkan duduk tawarruk.",
+        "summaryEN": "Sitting for the final tasyahhud in the last rak'ah is a physical pillar; the tawarruk sitting posture is recommended.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk akhir selama kadar tasyahhud adalah rukun (fardhu) dalam mazhab Hanafi.",
+        "summaryEN": "The final sitting for the duration of the tasyahhud is a pillar (fardhu) in the Hanafi school.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk tasyahhud akhir pada rakaat terakhir adalah rukun fi'li.",
+        "summaryEN": "Sitting for the final tasyahhud in the last rak'ah is a physical pillar.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Duduk tasyahhud akhir pada rakaat terakhir adalah rukun fi'li.",
+        "summaryEN": "Sitting for the final tasyahhud in the last rak'ah is a physical pillar.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": []
+  },
+  {
+    "id": "membaca_tasyahhud_akhir",
+    "order": 12,
+    "nameBM": "Membaca Tasyahhud Akhir",
+    "nameEN": "Reciting the Final Tasyahhud",
+    "arabicName": "قِرَاءَةُ التَّشَهُّدِ الْأَخِيرِ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir ('At-tahiyyat...') adalah rukun qauli pada rakaat terakhir.",
+        "summaryEN": "Reciting the final tasyahhud ('At-tahiyyat...') is a verbal pillar in the last rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir hukumnya wajib; duduk selama kadarnya adalah rukun (fardhu). Terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting the final tasyahhud is wajib; sitting for its duration is a pillar (fardhu). An inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir adalah sunat (bukan rukun) dalam mazhab Maliki; yang rukun ialah duduknya.",
+        "summaryEN": "Reciting the final tasyahhud is a sunnah (not a pillar) in the Maliki school; the sitting itself is the pillar.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir adalah rukun qauli pada rakaat terakhir.",
+        "summaryEN": "Reciting the final tasyahhud is a verbal pillar in the last rak'ah.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_tasyahhud_akhir"
+    ]
+  },
+  {
+    "id": "selawat_kepada_nabi",
+    "order": 13,
+    "nameBM": "Selawat ke atas Nabi",
+    "nameEN": "Salawat upon the Prophet",
+    "arabicName": "الصَّلَاةُ عَلَى النَّبِيِّ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Selawat ke atas Nabi dalam tasyahhud akhir sekurang-kurangnya 'Allahumma salli 'ala Muhammad' adalah rukun qauli; melengkapkan dengan selawat Ibrahimiyyah adalah sunat.",
+        "summaryEN": "Salawat upon the Prophet in the final tasyahhud, at minimum 'Allahumma salli 'ala Muhammad', is a verbal pillar; completing it with the Ibrahimiyyah salawat is sunnah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca selawat ke atas Nabi selepas tasyahhud akhir adalah sunat hai'at dalam mazhab Hanafi.",
+        "summaryEN": "Reciting salawat upon the Prophet after the final tasyahhud is a sunat hai'at in the Hanafi school.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca selawat ke atas Nabi selepas tasyahhud adalah sunat hai'at dalam mazhab Maliki.",
+        "summaryEN": "Reciting salawat upon the Prophet after the tasyahhud is a sunat hai'at in the Maliki school.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Selawat ke atas Nabi dalam tasyahhud akhir adalah rukun qauli; lafaz Ibrahimiyyah adalah yang paling sempurna.",
+        "summaryEN": "Salawat upon the Prophet in the final tasyahhud is a verbal pillar; the Ibrahimiyyah wording is the most complete.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_selawat_ibrahimiyyah"
+    ]
+  },
+  {
+    "id": "qunut_subuh_syafii",
+    "order": 14,
+    "nameBM": "Qunut Subuh (Syafi'i)",
+    "nameEN": "Subuh Qunut (Shafi'i)",
+    "arabicName": "قُنُوتُ الصُّبْحِ",
+    "postureDiagram2D": "itidal",
+    "model3DAnimationKey": "itidal",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_abad",
+        "requiresTumaninah": false,
+        "summaryBM": "Qunut Subuh dibaca selepas i'tidal pada rakaat kedua dan hukumnya sunat ab'ad; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The Subuh qunut is recited after i'tidal in the second rak'ah and is a sunat ab'ad; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Hanafi tidak mensyariatkan qunut rutin dalam solat Subuh; qunut hanya pada Witir dan solat Nazilah.",
+        "summaryEN": "The Hanafi school does not prescribe a routine qunut in the Subuh prayer; qunut is reserved for Witr and prayers offered in times of calamity.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Maliki tidak mengenal qunut Subuh selepas i'tidal; qunut ringan hanya dibaca sebelum ruku' pada rakaat kedua.",
+        "summaryEN": "The Maliki school does not have a Subuh qunut after i'tidal; a light qunut is recited only before ruku' in the second rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Hanbali tidak membaca qunut rutin dalam solat Subuh; qunut hanya pada Witir dan solat Nazilah.",
+        "summaryEN": "The Hanbali school does not recite a routine qunut in the Subuh prayer; qunut is reserved for Witr and prayers offered in times of calamity.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_qunut_syafii"
+    ]
+  },
+  {
+    "id": "qunut_subuh_maliki",
+    "order": 15,
+    "nameBM": "Qunut Subuh sebelum Rukuk (Maliki)",
+    "nameEN": "Subuh Qunut before Ruku' (Maliki)",
+    "arabicName": "قُنُوتُ الصُّبْحِ قَبْلَ الرُّكُوعِ",
+    "postureDiagram2D": "itidal",
+    "model3DAnimationKey": "itidal",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Syafi'i membaca qunut Subuh selepas i'tidal pada rakaat kedua (sunat ab'ad), bukan sebelum ruku' di tempat ini.",
+        "summaryEN": "The Shafi'i school recites the Subuh qunut after i'tidal in the second rak'ah (sunat ab'ad), not before ruku' at this point.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Hanafi tidak membaca qunut rutin dalam solat Subuh.",
+        "summaryEN": "The Hanafi school does not recite a routine qunut in the Subuh prayer.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Qunut Subuh ringan (mandub) dibaca perlahan sebelum ruku' pada rakaat kedua.",
+        "summaryEN": "The light Subuh qunut (mandub) is recited quietly before ruku' in the second rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Hanbali tidak membaca qunut rutin dalam solat Subuh.",
+        "summaryEN": "The Hanbali school does not recite a routine qunut in the Subuh prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_qunut_maliki"
+    ]
+  },
+  {
+    "id": "salam_pertama",
+    "order": 16,
+    "nameBM": "Salam Pertama",
+    "nameEN": "First Salam",
+    "arabicName": "السَّلَامُ الْأَوَّلُ",
+    "postureDiagram2D": "tasyahhud",
+    "model3DAnimationKey": "tasyahhud",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama ('Assalamu 'alaikum') adalah rukun qauli terakhir solat; menolehkan muka ke kanan adalah sunat.",
+        "summaryEN": "The first salam ('Assalamu 'alaikum') is the final verbal pillar of the prayer; turning the face to the right is sunnah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama ('Assalamu 'alaikum') adalah wajib untuk keluar daripada solat; menambah 'warahmatullah' adalah sunat.",
+        "summaryEN": "The first salam ('Assalamu 'alaikum') is wajib to exit the prayer; adding 'warahmatullah' is sunnah.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama adalah rukun qauli terakhir solat.",
+        "summaryEN": "The first salam is the final verbal pillar of the prayer.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama adalah rukun qauli terakhir solat; salam kedua adalah sunat.",
+        "summaryEN": "The first salam is the final verbal pillar of the prayer; the second salam is sunnah.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": [
+      "rec_salam"
+    ]
+  },
+  {
+    "id": "tertib",
+    "order": 17,
+    "nameBM": "Tertib",
+    "nameEN": "Tertib (Prescribed Order)",
+    "arabicName": "التَّرْتِيبُ",
+    "postureDiagram2D": "tertib",
+    "model3DAnimationKey": null,
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Tertib — melakukan setiap rukun mengikut urutan yang ditetapkan — adalah rukun; rukun yang tertukar urutannya membatalkan solat.",
+        "summaryEN": "Tertib — performing every pillar in its prescribed order — is a pillar; performing the pillars out of order invalidates the prayer.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Hanafi menempatkan tertib sebagai wajib (bukan fardhu); kelalaian tertib ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The Hanafi school classifies tertib as wajib (not fardhu); a lapse in order is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Tertib antara rukun adalah rukun fi'li yang wajib dipelihara.",
+        "summaryEN": "The prescribed order among the pillars is a physical pillar that must be maintained.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_fili",
+        "requiresTumaninah": false,
+        "summaryBM": "Tertib antara rukun adalah rukun fi'li pada pandangan yang mu'tamad.",
+        "summaryEN": "The prescribed order among the pillars is a physical pillar according to the relied view.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "recitationIds": []
+  }
+]

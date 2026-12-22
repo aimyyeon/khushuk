@@ -34,9 +34,14 @@ describe('Phase 4 Multi-Mazhab Resolver & Matrix', () => {
     expect(getStandingHandPosture('hanbali')).toBe('qabd');
 
     expect(isConditionalInclusionActive('qunut_subuh', 'syafii')).toBe(true);
-    expect(isConditionalInclusionActive('qunut_subuh', 'maliki')).toBe(true);
+    expect(isConditionalInclusionActive('qunut_subuh', 'maliki')).toBe(false);
     expect(isConditionalInclusionActive('qunut_subuh', 'hanafi')).toBe(false);
     expect(isConditionalInclusionActive('qunut_subuh', 'hanbali')).toBe(false);
+
+    expect(isConditionalInclusionActive('qunut_subuh_maliki', 'maliki')).toBe(true);
+    expect(isConditionalInclusionActive('qunut_subuh_maliki', 'syafii')).toBe(false);
+    expect(isConditionalInclusionActive('qunut_subuh_maliki', 'hanafi')).toBe(false);
+    expect(isConditionalInclusionActive('qunut_subuh_maliki', 'hanbali')).toBe(false);
 
     expect(isConditionalInclusionActive('sadl_posture', 'maliki')).toBe(true);
     expect(isConditionalInclusionActive('sadl_posture', 'syafii')).toBe(false);
@@ -48,6 +53,9 @@ describe('Phase 4 Multi-Mazhab Resolver & Matrix', () => {
     expect(shouldIncludeForMazhab([], 'hanafi')).toBe(true);
     expect(shouldIncludeForMazhab(['qunut_subuh'], 'hanafi')).toBe(false);
     expect(shouldIncludeForMazhab(['qunut_subuh'], 'syafii')).toBe(true);
+    expect(shouldIncludeForMazhab(['qunut_subuh'], 'maliki')).toBe(false);
+    expect(shouldIncludeForMazhab(['qunut_subuh_maliki'], 'maliki')).toBe(true);
+    expect(shouldIncludeForMazhab(['qunut_subuh_maliki'], 'syafii')).toBe(false);
   });
 
   it('dynamically rewrites prayer step sequence for Qunut across mazhabs and builds matrix rows', () => {

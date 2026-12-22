@@ -6,7 +6,6 @@
   ],
   "permissions": {
     "edit": {
-      "src/data/**/*.json": "deny",
       "*": "allow"
     },
     "terminal": {

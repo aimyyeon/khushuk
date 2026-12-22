@@ -6,6 +6,13 @@ import type {
 
 export type StandingHandPosture = 'qabd' | 'sadl';
 
+/**
+ * Conditional-inclusion key that activates a mazhab's Subuh qunut step.
+ * Syafi'i reads qunut after i'tidal (`qunut_subuh`); Maliki reads its own light qunut
+ * before ruku' (`qunut_subuh_maliki`); Hanafi and Hanbali have no routine Subuh qunut.
+ */
+export type QunutSubuhInclusionKey = 'qunut_subuh' | 'qunut_subuh_maliki';
+
 export interface MazhabProfile {
   id: MazhabId;
   labelBM: string;
@@ -13,6 +20,7 @@ export interface MazhabProfile {
   shortLabel: string;
   handPosture: StandingHandPosture;
   includesQunutSubuh: boolean;
+  qunutSubuhInclusionKey: QunutSubuhInclusionKey | null;
   summaryBM: string;
   summaryEN: string;
 }
@@ -32,6 +40,7 @@ export const MAZHAB_PROFILES: Record<MazhabId, MazhabProfile> = {
     shortLabel: "Syafi'i",
     handPosture: 'qabd',
     includesQunutSubuh: true,
+    qunutSubuhInclusionKey: 'qunut_subuh',
     summaryBM: "Tradisi utama Malaysia & Nusantara — Qabd ketika Qiyam, Qunut Subuh sebagai Sunat Ab'ad.",
     summaryEN: "Primary Malaysian tradition — Qabd during Qiyam, Qunut in Subuh as Sunat Ab'ad.",
   },
@@ -42,6 +51,7 @@ export const MAZHAB_PROFILES: Record<MazhabId, MazhabProfile> = {
     shortLabel: 'Hanafi',
     handPosture: 'qabd',
     includesQunutSubuh: false,
+    qunutSubuhInclusionKey: null,
     summaryBM: 'Membezakan Fardhu dan Wajib; Qabd di bawah pusat (lelaki) dan tiada Qunut Subuh rutin.',
     summaryEN: 'Distinguishes Fardhu and Wajib; Qabd placement and no routine Subuh Qunut.',
   },
@@ -52,8 +62,9 @@ export const MAZHAB_PROFILES: Record<MazhabId, MazhabProfile> = {
     shortLabel: 'Maliki',
     handPosture: 'sadl',
     includesQunutSubuh: true,
-    summaryBM: 'Masyhur dengan posisi Sadl (tangan dilepaskan di sisi) ketika Qiyam serta Qunut Subuh.',
-    summaryEN: 'Known for Sadl (arms relaxed at sides) during Qiyam and Subuh Qunut.',
+    qunutSubuhInclusionKey: 'qunut_subuh_maliki',
+    summaryBM: "Masyhur dengan posisi Sadl (tangan dilepaskan di sisi) ketika Qiyam serta Qunut Subuh ringan (mandub) sebelum ruku' pada rakaat kedua.",
+    summaryEN: "Known for Sadl (arms relaxed at sides) during Qiyam and a light Subuh Qunut (mandub) before ruku' in the second rak'ah.",
   },
   hanbali: {
     id: 'hanbali',
@@ -62,6 +73,7 @@ export const MAZHAB_PROFILES: Record<MazhabId, MazhabProfile> = {
     shortLabel: 'Hanbali',
     handPosture: 'qabd',
     includesQunutSubuh: false,
+    qunutSubuhInclusionKey: null,
     summaryBM: 'Menekankan Qabd ketika Qiyam; Qunut khusus pada Witir dan Nazilah.',
     summaryEN: 'Practices Qabd during Qiyam; Qunut reserved for Witr and Nazilah.',
   },
@@ -107,8 +119,8 @@ export function isConditionalInclusionActive(
   activeMazhab: MazhabId
 ): boolean {
   const normalized = inclusionKey.toLowerCase();
-  if (normalized === 'qunut_subuh') {
-    return MAZHAB_PROFILES[activeMazhab].includesQunutSubuh;
+  if (normalized === 'qunut_subuh' || normalized === 'qunut_subuh_maliki') {
+    return MAZHAB_PROFILES[activeMazhab].qunutSubuhInclusionKey === normalized;
   }
   if (normalized === 'sadl_posture') {
     return MAZHAB_PROFILES[activeMazhab].handPosture === 'sadl';

@@ -43,6 +43,16 @@ const CLASSIFICATION_STYLES: Record<
     labelBM: 'Wajib',
     labelEN: 'Wajib',
   },
+  syarat: {
+    bg: 'bg-[#7C3AED] hover:bg-violet-700 text-white',
+    labelBM: 'Syarat Sah',
+    labelEN: 'Condition of Validity (Shart)',
+  },
+  tidak_disunatkan: {
+    bg: 'bg-slate-500 hover:bg-slate-600 text-white',
+    labelBM: 'Tidak Disunatkan',
+    labelEN: 'Not Prescribed',
+  },
 };
 
 export function getClassificationLabel(

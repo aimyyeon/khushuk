@@ -24,8 +24,18 @@ function getConsequenceText(classification: FiqhClassification, language: AppLan
   }
   if (classification === 'wajib') {
     return language === 'bm'
-      ? 'Wajib (istilah mazhab Hanafi/Hanbali). Tertinggal secara terlupa ditampung dengan Sujud Sahwi.'
-      : 'Wajib (Hanafi/Hanbali category). Inadvertent omission is compensated with Sujud Sahwi.';
+      ? 'Wajib (istilah mazhab Hanafi/Hanbali). Jika tertinggal, solat tidak sempurna dan perlu ditampung mengikut ketetapan mazhab (lazimnya Sujud Sahwi).'
+      : 'Wajib (Hanafi/Hanbali category). If omitted, the prayer is deficient and must be compensated as the school requires (usually Sujud Sahwi).';
+  }
+  if (classification === 'syarat') {
+    return language === 'bm'
+      ? 'Syarat sah solat. Tanpa syarat ini solat tidak sah, walaupun ia bukan dikira sebagai rukun.'
+      : 'Condition of validity. Without this condition the prayer is invalid, even though it is not counted among the pillars.';
+  }
+  if (classification === 'tidak_disunatkan') {
+    return language === 'bm'
+      ? 'Tidak disunatkan (neutral) dalam mazhab ini. Meninggalkannya tidak membatalkan solat dan tidak memerlukan Sujud Sahwi.'
+      : 'Not prescribed (neutral) in this school. Omitting it neither invalidates the prayer nor requires Sujud Sahwi.';
   }
   if (classification === 'sunat_abad') {
     return language === 'bm'

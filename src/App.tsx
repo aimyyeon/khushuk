@@ -391,16 +391,16 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                   <p className="font-bold">
                     {bundle.isPreviewMode
                       ? lang === 'bm'
-                        ? 'Mod Pratonton Struktur Aktif (Tiada Kandungan Agama Dijana AI)'
-                        : 'Structural Preview Mode Active (Zero AI-Generated Religious Content)'
+                        ? 'Mod Pratonton Struktur Aktif (Set Data Draf Bercitasi)'
+                        : 'Structural Preview Mode Active (Cited Draft Dataset)'
                       : lang === 'bm'
                         ? 'Menunggu Set Data Terkawal dalam src/data/'
-                        : 'Awaiting Manually Curated Datasets in src/data/'}
+                        : 'Awaiting Cited Datasets in src/data/'}
                   </p>
                   <p className="mt-0.5 text-amber-900">
                     {lang === 'bm'
-                      ? 'Selaras dengan Dasar Integriti Teologi Khushuk, fail JSON dalam src/data/ mesti dikurasi secara manual dan disahkan asatizah. Anda boleh memuatkan pratonton struktur bukan-agama atau mengimport fail JSON tempatan untuk semakan.'
-                      : 'Per the Khushuk Zero AI-Generated Religious Content Policy, src/data/*.json must be manually curated and scholar-verified. You may load the non-religious structural preview or import a local JSON bundle for inspection.'}
+                      ? 'Setiap kandungan agama dalam src/data/ mesti diambil daripada sumber yang dirujuk, direkodkan dalam sourceCitation, dan disemak oleh asatizah sebelum berstatus disahkan. Anda boleh memuatkan pratonton struktur bukan-agama atau mengimport fail JSON tempatan untuk semakan.'
+                      : 'Every religious record in src/data/ must come from a cited source, carry a non-empty sourceCitation, and remain a draft until asatizah sign-off. You may load the non-religious structural preview or import a local JSON bundle for inspection.'}
                   </p>
                   {importError && (
                     <p className="mt-1 font-semibold text-red-700">

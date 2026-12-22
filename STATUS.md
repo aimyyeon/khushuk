@@ -4,7 +4,7 @@ _Last updated: 2026-12-22_
 
 All four application architecture phases (**Phases 1, 2, 3, and 4**) are implemented, verified with 100% core engine/schema test coverage, and configured for automated GitHub Pages deployment at <https://aimyyeon.github.io/khushuk/>.
 
-> **Note on `src/data/*.json`:** In strict compliance with the PRD's **Zero AI-Generated Religious Content Policy**, `src/data/steps.json`, `src/data/recitations.json`, and `src/data/prayers.json` are intentionally initialized as empty curated stores (`[]`) awaiting manually curated, scholar-verified (*asatizah*) datasets. A non-religious **Structural Preview Mode** and a local **JSON Bundle Importer** are built into the UI so every feature can be tested immediately.
+> **Note on `src/data/*.json`:** `src/data/steps.json` (17 steps), `src/data/recitations.json` (19 recitations, 200 tokens) and `src/data/prayers.json` (7 prayer templates) are now populated with **sourced, cited drafts** (`verificationStatus: "draft"`) awaiting *asatizah* sign-off. Quran text/translations come from the Quran.com API v4 (Saheeh International EN + Abdullah Muhammad Basmeih BM), hadith/dhikr wording is referenced to Sunnah.com collections, and fiqh rulings are cited to named works across all four mazhabs (see `src/data/README.md`). `npm run validate:data` passes; `npm run validate:data:prod` is expected to fail until scholarly review is recorded. A non-religious **Structural Preview Mode** and a local **JSON Bundle Importer** remain available in the UI.
 
 ## Run it
 

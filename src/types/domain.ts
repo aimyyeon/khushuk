@@ -8,7 +8,9 @@ export type FiqhClassification =
   | 'rukun_fili'
   | 'sunat_abad'
   | 'sunat_haiat'
-  | 'wajib';
+  | 'wajib'
+  | 'syarat' // Condition of validity in a mazhab (e.g., Hanafi/Hanbali niyyah & takbir)
+  | 'tidak_disunatkan'; // Neutral / not prescribed in a mazhab (no sujud sahwi implication)
 
 export type VerificationStatus = 'draft' | 'peer_reviewed' | 'verified_by_asatizah';
 

@@ -1,1 +1,2974 @@
-[]
+[
+  {
+    "id": "fatihah_1",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 1 (Basmalah)",
+    "titleEN": "Surah Al-Fatihah — Verse 1 (Basmalah)",
+    "khushukNoteBM": "Al-Fatihah dibuka dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani — setiap bacaan bermula dengan izin dan keberkatan nama-Nya.",
+    "khushukNoteEN": "Al-Fatihah opens with the name of Allah, the Most Gracious, the Most Merciful — every recitation begins under His name and blessing.",
+    "fullArabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "transliteration": "bis'mi l-lahi l-raḥmāni l-raḥīmi",
+    "fullTranslationBM": "Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani.",
+    "fullTranslationEN": "In the name of Allāh, the Entirely Merciful, the Especially Merciful.",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:1 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Basmalah adalah ayat pertama Surah al-Fatihah dan wajib dibaca sebagai rukun qauli pada setiap rakaat.",
+        "summaryEN": "The Basmalah is the first verse of Surah al-Fatihah and must be recited as a verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Basmalah bukan ayat al-Fatihah; menurut Imam Abu Hanifah membacanya perlahan pada awal qira'ah hukumnya wajib (sunnah menurut dua sahabat).",
+        "summaryEN": "The Basmalah is not a verse of al-Fatihah; according to Imam Abu Hanifah reciting it quietly at the start of recitation is wajib (sunnah according to the two students).",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Maliki tidak membaca Basmalah dalam solat fardhu; ia bukan ayat al-Fatihah (dibaca dalam solat sunat).",
+        "summaryEN": "The Maliki school does not recite the Basmalah in obligatory prayers; it is not a verse of al-Fatihah (it is recited in voluntary prayers).",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Basmalah adalah ayat pertama al-Fatihah dan wajib dibaca sebagai rukun qauli pada setiap rakaat.",
+        "summaryEN": "The Basmalah is the first verse of al-Fatihah and must be recited as a verbal pillar in every rak'ah.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "بِسْمِ",
+        "transliteration": "bis'mi",
+        "rootArabic": "س م و",
+        "literalBM": "Dengan nama",
+        "literalEN": "In (the) name",
+        "contextualBM": "Dengan menyebut nama Allah sebagai pembuka bacaan.",
+        "contextualEN": "In the name of Allah as the opening of the recitation."
+      },
+      {
+        "position": 2,
+        "arabic": "ٱللَّهِ",
+        "transliteration": "l-lahi",
+        "rootArabic": "أ ل ه",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Nama zat yang berhak disembah dan dimuliakan.",
+        "contextualEN": "The proper name of the One worthy of worship."
+      },
+      {
+        "position": 3,
+        "arabic": "ٱلرَّحْمَـٰنِ",
+        "transliteration": "l-raḥmāni",
+        "rootArabic": "ر ح م",
+        "literalBM": "Yang Maha Pemurah",
+        "literalEN": "the Most Gracious",
+        "contextualBM": "Sifat Allah yang rahmat-Nya meliputi seluruh makhluk.",
+        "contextualEN": "Allah's mercy that encompasses all creation."
+      },
+      {
+        "position": 4,
+        "arabic": "ٱلرَّحِيمِ",
+        "transliteration": "l-raḥīmi",
+        "rootArabic": "ر ح م",
+        "literalBM": "Yang Maha Mengasihani",
+        "literalEN": "the Most Merciful",
+        "contextualBM": "Rahmat khusus yang berterusan bagi hamba beriman.",
+        "contextualEN": "Special, lasting mercy for the believers."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_2",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 2",
+    "titleEN": "Surah Al-Fatihah — Verse 2",
+    "khushukNoteBM": "Pujian dan syukur dipersembahkan kepada Allah, Tuhan yang mencipta dan memelihara seluruh alam.",
+    "khushukNoteEN": "All praise and gratitude are offered to Allah, the Lord who creates and sustains all the worlds.",
+    "fullArabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+    "transliteration": "al-ḥamdu lillahi rabbi l-ʿālamīna",
+    "fullTranslationBM": "Segala puji tertentu bagi Allah, Tuhan yang memelihara dan mentadbirkan sekalian alam.",
+    "fullTranslationEN": "[All] praise is [due] to Allāh, Lord of the worlds -",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:2 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 2 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 2 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 2 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 2 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 2 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 2 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "ٱلْحَمْدُ",
+        "transliteration": "al-ḥamdu",
+        "rootArabic": "ح م د",
+        "literalBM": "Segala puji",
+        "literalEN": "All praises and thanks",
+        "contextualBM": "Pujian dan syukur hanya layak bagi Allah.",
+        "contextualEN": "All praise and gratitude belong to Allah alone."
+      },
+      {
+        "position": 2,
+        "arabic": "لِلَّهِ",
+        "transliteration": "lillahi",
+        "rootArabic": "أ ل ه",
+        "literalBM": "bagi Allah",
+        "literalEN": "(be) to Allah",
+        "contextualBM": "Khusus milik Allah tanpa sekutu.",
+        "contextualEN": "Belonging exclusively to Allah without partner."
+      },
+      {
+        "position": 3,
+        "arabic": "رَبِّ",
+        "transliteration": "rabbi",
+        "rootArabic": "ر ب ب",
+        "literalBM": "Tuhan",
+        "literalEN": "the Lord",
+        "contextualBM": "Yang mencipta, memiliki dan mentadbir.",
+        "contextualEN": "The Creator, Owner and Sustainer."
+      },
+      {
+        "position": 4,
+        "arabic": "ٱلْعَـٰلَمِينَ",
+        "transliteration": "l-ʿālamīna",
+        "rootArabic": "ع ل م",
+        "literalBM": "sekalian alam",
+        "literalEN": "of the universe",
+        "contextualBM": "Seluruh makhluk di langit dan bumi.",
+        "contextualEN": "All created beings and worlds."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_3",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 3",
+    "titleEN": "Surah Al-Fatihah — Verse 3",
+    "khushukNoteBM": "Dua sifat rahmat Allah disebut berulang: rahmat yang meliputi segala makhluk dan rahmat yang khusus bagi hamba yang beriman.",
+    "khushukNoteEN": "Two attributes of Allah's mercy are repeated: mercy that encompasses all creation and mercy specially for the believing servants.",
+    "fullArabic": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "transliteration": "al-raḥmāni l-raḥīmi",
+    "fullTranslationBM": "Yang Maha Pemurah, lagi Maha Mengasihani.",
+    "fullTranslationEN": "The Entirely Merciful, the Especially Merciful,",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:3 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 3 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 3 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 3 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 3 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 3 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 3 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "ٱلرَّحْمَـٰنِ",
+        "transliteration": "al-raḥmāni",
+        "rootArabic": "ر ح م",
+        "literalBM": "Yang Maha Pemurah",
+        "literalEN": "the Most Gracious",
+        "contextualBM": "Rahmat umum bagi setiap makhluk.",
+        "contextualEN": "Universal mercy encompassing all creation."
+      },
+      {
+        "position": 2,
+        "arabic": "ٱلرَّحِيمِ",
+        "transliteration": "l-raḥīmi",
+        "rootArabic": "ر ح م",
+        "literalBM": "Yang Maha Mengasihani",
+        "literalEN": "the Most Merciful",
+        "contextualBM": "Rahmat yang berterusan bagi hamba-Nya.",
+        "contextualEN": "Sustained mercy toward His servants."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_4",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 4",
+    "titleEN": "Surah Al-Fatihah — Verse 4",
+    "khushukNoteBM": "Hati diingatkan bahawa Allah menguasai sepenuhnya hari pembalasan, tempat setiap amal diperhitungkan dengan adil.",
+    "khushukNoteEN": "The heart is reminded that Allah alone owns the Day of Recompense, when every deed is accounted for with perfect justice.",
+    "fullArabic": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+    "transliteration": "māliki yawmi l-dīni",
+    "fullTranslationBM": "Yang Menguasai pemerintahan hari Pembalasan (hari Akhirat).",
+    "fullTranslationEN": "Sovereign of the Day of Recompense.",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/4.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:4 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 4 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 4 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 4 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 4 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 4 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 4 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "مَـٰلِكِ",
+        "transliteration": "māliki",
+        "rootArabic": "م ل ك",
+        "literalBM": "Yang Menguasai",
+        "literalEN": "(The) Master",
+        "contextualBM": "Pemilik penuh yang berkuasa pada hari pembalasan.",
+        "contextualEN": "The sovereign owner on the Day of Recompense."
+      },
+      {
+        "position": 2,
+        "arabic": "يَوْمِ",
+        "transliteration": "yawmi",
+        "rootArabic": "ي و م",
+        "literalBM": "hari",
+        "literalEN": "(of the) Day",
+        "contextualBM": "Hari kiamat dan perhitungan amal.",
+        "contextualEN": "The Day of Judgment and accounting."
+      },
+      {
+        "position": 3,
+        "arabic": "ٱلدِّينِ",
+        "transliteration": "l-dīni",
+        "rootArabic": "د ي ن",
+        "literalBM": "pembalasan",
+        "literalEN": "(of) Judgment",
+        "contextualBM": "Hari balasan atas setiap amal.",
+        "contextualEN": "The day recompense is rendered."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_5",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 5",
+    "titleEN": "Surah Al-Fatihah — Verse 5",
+    "khushukNoteBM": "Hamba berhadapan dengan Tuhannya: hanya kepada Allah seluruh ibadah dan hanya kepada-Nya segala pertolongan dimohon.",
+    "khushukNoteEN": "The servant speaks directly to his Lord: worship is for Allah alone, and help is sought from Him alone.",
+    "fullArabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+    "transliteration": "iyyāka naʿbudu wa-iyyāka nastaʿīnu",
+    "fullTranslationBM": "Engkaulah sahaja (Ya Allah) Yang Kami sembah, dan kepada Engkaulah sahaja kami memohon pertolongan.",
+    "fullTranslationEN": "It is You we worship and You we ask for help.",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/5.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:5 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 5 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 5 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 5 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 5 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 5 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 5 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "إِيَّاكَ",
+        "transliteration": "iyyāka",
+        "literalBM": "Engkau sahaja",
+        "literalEN": "You Alone",
+        "contextualBM": "Hanya kepada Allah kami menghadapkan ibadah.",
+        "contextualEN": "To You alone we direct all worship."
+      },
+      {
+        "position": 2,
+        "arabic": "نَعْبُدُ",
+        "transliteration": "naʿbudu",
+        "rootArabic": "ع ب د",
+        "literalBM": "kami menyembah",
+        "literalEN": "we worship",
+        "contextualBM": "Kami beribadah dengan penuh ketaatan.",
+        "contextualEN": "We worship with full devotion."
+      },
+      {
+        "position": 3,
+        "arabic": "وَإِيَّاكَ",
+        "transliteration": "wa-iyyāka",
+        "literalBM": "dan Engkau sahaja",
+        "literalEN": "and You Alone",
+        "contextualBM": "Hanya kepada-Mu kami memohon pertolongan.",
+        "contextualEN": "And from You alone we seek help."
+      },
+      {
+        "position": 4,
+        "arabic": "نَسْتَعِينُ",
+        "transliteration": "nastaʿīnu",
+        "rootArabic": "ع و ن",
+        "literalBM": "kami memohon pertolongan",
+        "literalEN": "we ask for help",
+        "contextualBM": "Segala daya dan kekuatan datang daripada Allah.",
+        "contextualEN": "All ability and strength come from Allah."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_6",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 6",
+    "titleEN": "Surah Al-Fatihah — Verse 6",
+    "khushukNoteBM": "Permohonan hidayah — bukan sekadar mengetahui jalan yang benar, tetapi tetap istiqamah di atasnya.",
+    "khushukNoteEN": "A plea for guidance — not merely knowing the right path, but remaining steadfast upon it.",
+    "fullArabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+    "transliteration": "ih'dinā l-ṣirāṭa l-mus'taqīma",
+    "fullTranslationBM": "Tunjukilah kami jalan yang lurus.",
+    "fullTranslationEN": "Guide us to the straight path -",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/6.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:6 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 6 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 6 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 6 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 6 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 6 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 6 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "ٱهْدِنَا",
+        "transliteration": "ih'dinā",
+        "rootArabic": "ه د ي",
+        "literalBM": "Tunjukilah kami",
+        "literalEN": "Guide us",
+        "contextualBM": "Bimbinglah kami kepada jalan yang benar.",
+        "contextualEN": "Guide us to the right way."
+      },
+      {
+        "position": 2,
+        "arabic": "ٱلصِّرَٰطَ",
+        "transliteration": "l-ṣirāṭa",
+        "rootArabic": "ص ر ط",
+        "literalBM": "jalan",
+        "literalEN": "(to) the path",
+        "contextualBM": "Jalan yang jelas dan lurus.",
+        "contextualEN": "The clear and upright path."
+      },
+      {
+        "position": 3,
+        "arabic": "ٱلْمُسْتَقِيمَ",
+        "transliteration": "l-mus'taqīma",
+        "rootArabic": "ق و م",
+        "literalBM": "yang lurus",
+        "literalEN": "the straight",
+        "contextualBM": "Jalan yang tegak, iaitu Islam.",
+        "contextualEN": "The straight path, namely Islam."
+      }
+    ]
+  },
+  {
+    "id": "fatihah_7",
+    "isDefaultVariant": true,
+    "titleBM": "Surah Al-Fatihah — Ayat 7",
+    "titleEN": "Surah Al-Fatihah — Verse 7",
+    "khushukNoteBM": "Ditutup dengan gambaran jalan orang-orang yang diberi nikmat, bukan jalan yang dimurkai atau tersesat.",
+    "khushukNoteEN": "The surah closes by describing the path of those blessed with guidance, not the path of those who earned anger or went astray.",
+    "fullArabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+    "transliteration": "ṣirāṭa alladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim walā l-ḍālīna",
+    "fullTranslationBM": "Iaitu jalan orang-orang yang Engkau telah kurniakan nikmat kepada mereka, bukan (jalan) orang-orang yang Engkau telah murkai, dan bukan pula (jalan) orang-orang yang sesat.",
+    "fullTranslationEN": "The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray.",
+    "audioUrl": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/7.mp3",
+    "sourceCitation": "Surah al-Fatihah 1:7 — teks Uthmani, transliterasi & terjemahan: Quran.com API v4 (Saheeh International, ID 20; Abdullah Muhammad Basmeih, ID 39); audio: Mishary Rashid Alafasy, cdn.islamic.network (128 kbps)",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 7 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 7 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat ini adalah sebahagian al-Fatihah yang hukumnya wajib dibaca; kelalaiannya ditampung dengan Sujud Sahwi.",
+        "summaryEN": "This verse is part of al-Fatihah whose recitation is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 7 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli pada setiap rakaat.",
+        "summaryEN": "Verse 7 of al-Fatihah must be recited as part of the verbal pillar in every rak'ah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Ayat 7 al-Fatihah wajib dibaca sebagai sebahagian rukun qauli; meninggalkan mana-mana ayat membatalkan solat.",
+        "summaryEN": "Verse 7 of al-Fatihah must be recited as part of the verbal pillar; omitting any verse invalidates the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "صِرَٰطَ",
+        "transliteration": "ṣirāṭa",
+        "rootArabic": "ص ر ط",
+        "literalBM": "jalan",
+        "literalEN": "(The) path",
+        "contextualBM": "Jalan orang-orang yang Engkau redai.",
+        "contextualEN": "The path of those You have favored."
+      },
+      {
+        "position": 2,
+        "arabic": "ٱلَّذِينَ",
+        "transliteration": "alladhīna",
+        "literalBM": "orang-orang yang",
+        "literalEN": "(of) those",
+        "contextualBM": "Mereka yang memperoleh nikmat hidayah.",
+        "contextualEN": "Those who received the favor of guidance."
+      },
+      {
+        "position": 3,
+        "arabic": "أَنْعَمْتَ",
+        "transliteration": "anʿamta",
+        "rootArabic": "ن ع م",
+        "literalBM": "Engkau telah kurniakan nikmat",
+        "literalEN": "You have bestowed (Your) Favors",
+        "contextualBM": "Nikmat iman, amal soleh dan hidayah.",
+        "contextualEN": "The favor of faith, righteous deeds and guidance."
+      },
+      {
+        "position": 4,
+        "arabic": "عَلَيْهِمْ",
+        "transliteration": "ʿalayhim",
+        "literalBM": "ke atas mereka",
+        "literalEN": "on them",
+        "contextualBM": "Mereka yang dikurniakan nikmat.",
+        "contextualEN": "Those upon whom the favor was bestowed."
+      },
+      {
+        "position": 5,
+        "arabic": "غَيْرِ",
+        "transliteration": "ghayri",
+        "rootArabic": "غ ي ر",
+        "literalBM": "bukan",
+        "literalEN": "not (of)",
+        "contextualBM": "Bukan jalan mereka yang dimurkai.",
+        "contextualEN": "Not the path of those who earned wrath."
+      },
+      {
+        "position": 6,
+        "arabic": "ٱلْمَغْضُوبِ",
+        "transliteration": "l-maghḍūbi",
+        "rootArabic": "غ ض ب",
+        "literalBM": "orang-orang yang dimurkai",
+        "literalEN": "those who earned (Your) wrath",
+        "contextualBM": "Mereka yang mengetahui kebenaran lalu meninggalkannya.",
+        "contextualEN": "Those who knew the truth but abandoned it."
+      },
+      {
+        "position": 7,
+        "arabic": "عَلَيْهِمْ",
+        "transliteration": "ʿalayhim",
+        "literalBM": "ke atas mereka",
+        "literalEN": "on themselves",
+        "contextualBM": "Kemurkaan menimpa mereka.",
+        "contextualEN": "Wrath descended upon them."
+      },
+      {
+        "position": 8,
+        "arabic": "وَلَا",
+        "transliteration": "walā",
+        "literalBM": "dan bukan",
+        "literalEN": "and not",
+        "contextualBM": "Dan bukan pula jalan orang sesat.",
+        "contextualEN": "And not the path of those gone astray."
+      },
+      {
+        "position": 9,
+        "arabic": "ٱلضَّآلِّينَ",
+        "transliteration": "l-ḍālīna",
+        "rootArabic": "ض ل ل",
+        "literalBM": "orang-orang yang sesat",
+        "literalEN": "(of) those who go astray",
+        "contextualBM": "Mereka yang tersesat daripada jalan kebenaran.",
+        "contextualEN": "Those who wandered away from the truth."
+      }
+    ]
+  },
+  {
+    "id": "rec_takbir",
+    "isDefaultVariant": true,
+    "titleBM": "Takbiratul Ihram — Allahu Akbar",
+    "titleEN": "Opening Takbir — Allahu Akbar",
+    "khushukNoteBM": "Takbir mengingatkan kebesaran Allah mengatasi segala urusan dunia yang sedang ditinggalkan ketika solat bermula.",
+    "khushukNoteEN": "The opening takbir reminds the heart that Allah is greater than everything left behind as prayer begins.",
+    "fullArabic": "اللَّهُ أَكْبَرُ",
+    "transliteration": "Allāhu Akbar",
+    "fullTranslationBM": "Allah Maha Besar.",
+    "fullTranslationEN": "Allah is the Greatest.",
+    "sourceCitation": "Sahih al-Bukhari 757; Sahih Muslim 397 — lafaz takbiratul ihram 'Allahu Akbar'.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz takbiratul ihram 'Allahu Akbar' adalah rukun qauli; disyaratkan menyempurnakan semua hurufnya.",
+        "summaryEN": "The opening takbir 'Allahu Akbar' is a verbal pillar; all its letters must be pronounced completely.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "syarat",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz 'Allahu Akbar' sebagai takbiratul ihram adalah syarat sah solat dalam mazhab Hanafi.",
+        "summaryEN": "The utterance 'Allahu Akbar' as the opening takbir is a condition of validity in the Hanafi school.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz takbiratul ihram adalah rukun qauli; disyaratkan melafazkan seluruh hurufnya dengan betul.",
+        "summaryEN": "The opening takbir is a verbal pillar; all its letters must be pronounced correctly.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz takbiratul ihram adalah rukun qauli; tidak sah solat tanpa lafaz ini.",
+        "summaryEN": "The opening takbir is a verbal pillar; the prayer is invalid without it.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "اللَّهُ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Nama Allah yang disembah dan dimuliakan.",
+        "contextualEN": "The name of Allah, the One worshipped.",
+        "transliteration": "Allāhu",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 2,
+        "arabic": "أَكْبَرُ",
+        "literalBM": "Maha Besar",
+        "literalEN": "Greatest",
+        "contextualBM": "Allah lebih besar daripada segala-galanya.",
+        "contextualEN": "Allah is greater than all else.",
+        "transliteration": "akbaru",
+        "rootArabic": "ك ب ر"
+      }
+    ]
+  },
+  {
+    "id": "rec_iftitah",
+    "isDefaultVariant": true,
+    "titleBM": "Doa Iftitah — Subhanakallahumma",
+    "titleEN": "Opening Supplication — Subhanakallahumma",
+    "khushukNoteBM": "Doa iftitah membuka ruang hati sebelum berhadapan dengan bacaan al-Fatihah.",
+    "khushukNoteEN": "The opening supplication settles the heart before standing before Allah in al-Fatihah.",
+    "fullArabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
+    "transliteration": "Subḥānakallāhumma wa biḥamdika wa tabārakasmuka wa taʿālā jadduka wa lā ilāha ghayruk",
+    "fullTranslationBM": "Maha Suci Engkau ya Allah, dan segala puji bagi-Mu. Maha Berkat nama-Mu, Maha Tinggi keagungan-Mu, dan tiada tuhan selain Engkau.",
+    "fullTranslationEN": "Glory be to You, O Allah, and all praise is Yours. Blessed is Your Name, exalted is Your Majesty, and there is no deity besides You.",
+    "sourceCitation": "Sunan Abi Dawud 775; Jami' at-Tirmidhi 242 — doa iftitah riwayat Abu Sa'id al-Khudri r.a.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa iftitah 'Subhanakallahumma...' adalah sunat hai'at; ditinggalkan tidak perlu Sujud Sahwi.",
+        "summaryEN": "The opening supplication 'Subhanakallahumma...' is a sunat hai'at; omitting it does not require Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa iftitah 'Subhanakallahumma...' adalah sunat hai'at; ditinggalkan tidak perlu Sujud Sahwi.",
+        "summaryEN": "The opening supplication 'Subhanakallahumma...' is a sunat hai'at; omitting it does not require Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz doa iftitah ini tidak disunatkan dalam mazhab Maliki; yang dituntut ialah ta'awwudz sebelum al-Fatihah.",
+        "summaryEN": "This opening supplication is not prescribed in the Maliki school; what is sought is the ta'awwudh before al-Fatihah.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa iftitah adalah sunat hai'at; ditinggalkan tidak membatalkan solat.",
+        "summaryEN": "The opening supplication is a sunat hai'at; omitting it does not invalidate the prayer.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "سُبْحَانَكَ",
+        "literalBM": "Maha Suci Engkau",
+        "literalEN": "Glory be to You",
+        "contextualBM": "Menyucikan Allah daripada segala kekurangan.",
+        "contextualEN": "Declaring Allah free from every imperfection.",
+        "transliteration": "subḥānaka",
+        "rootArabic": "س ب ح"
+      },
+      {
+        "position": 2,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Panggilan kepada Allah dengan penuh pengharapan.",
+        "contextualEN": "An invocation calling upon Allah.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 3,
+        "arabic": "وَبِحَمْدِكَ",
+        "literalBM": "dan dengan memuji-Mu",
+        "literalEN": "and with praise of You",
+        "contextualBM": "Menggabungkan tasbih dengan pujian kepada-Nya.",
+        "contextualEN": "Joining glorification with praise of Him.",
+        "transliteration": "wa biḥamdika",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 4,
+        "arabic": "وَتَبَارَكَ",
+        "literalBM": "dan Maha Berkat",
+        "literalEN": "and blessed",
+        "contextualBM": "Keberkatan dan kebaikan-Nya melimpah.",
+        "contextualEN": "His blessings and goodness overflow.",
+        "transliteration": "wa tabāraka",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 5,
+        "arabic": "اسْمُكَ",
+        "literalBM": "nama-Mu",
+        "literalEN": "Your Name",
+        "contextualBM": "Nama yang disebut dalam setiap kebaikan.",
+        "contextualEN": "The Name invoked in every good.",
+        "transliteration": "ismuka",
+        "rootArabic": "س م و"
+      },
+      {
+        "position": 6,
+        "arabic": "وَتَعَالَى",
+        "literalBM": "dan Maha Tinggi",
+        "literalEN": "and exalted",
+        "contextualBM": "Kedudukan-Nya tertinggi daripada segala makhluk.",
+        "contextualEN": "His station is exalted above all creation.",
+        "transliteration": "wa taʿālā",
+        "rootArabic": "ع ل و"
+      },
+      {
+        "position": 7,
+        "arabic": "جَدُّكَ",
+        "literalBM": "keagungan-Mu",
+        "literalEN": "Your Majesty",
+        "contextualBM": "Kebesaran dan kehormatan-Nya.",
+        "contextualEN": "His greatness and honour.",
+        "transliteration": "jadduka",
+        "rootArabic": "ج د د"
+      },
+      {
+        "position": 8,
+        "arabic": "وَلَا",
+        "literalBM": "dan tiada",
+        "literalEN": "and no",
+        "contextualBM": "Menafikan sebarang tuhan lain.",
+        "contextualEN": "Negating any other deity.",
+        "transliteration": "wa lā"
+      },
+      {
+        "position": 9,
+        "arabic": "إِلَهَ",
+        "literalBM": "tuhan",
+        "literalEN": "deity",
+        "contextualBM": "Tiada tuhan yang berhak disembah.",
+        "contextualEN": "There is no deity worthy of worship.",
+        "transliteration": "ilāha",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 10,
+        "arabic": "غَيْرُكَ",
+        "literalBM": "selain Engkau",
+        "literalEN": "besides You",
+        "contextualBM": "Hanya Allah yang berhak disembah.",
+        "contextualEN": "Only Allah deserves worship.",
+        "transliteration": "ghayruka",
+        "rootArabic": "غ ي ر"
+      }
+    ]
+  },
+  {
+    "id": "rec_rukuk",
+    "isDefaultVariant": true,
+    "titleBM": "Tasbih Ruku' — Subhana Rabbiyal 'Azim",
+    "titleEN": "Ruku' Glorification — Subhana Rabbiyal 'Azim",
+    "khushukNoteBM": "Rendahkan diri dalam ruku'; tasbih ini mengingatkan keagungan Tuhan yang disembah.",
+    "khushukNoteEN": "Bow with humility; this glorification recalls the greatness of the Lord being worshipped.",
+    "fullArabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+    "transliteration": "Subḥāna Rabbiyal-ʿAẓīm",
+    "fullTranslationBM": "Maha Suci Tuhanku Yang Maha Agung.",
+    "fullTranslationEN": "Glory be to my Lord, the Most Great.",
+    "sourceCitation": "Jami' at-Tirmidhi 262 (hasan sahih) — tasbih ruku' Hudhaifah r.a.; lafaz tambahan 'wa biḥamdihi' dalam Sunan Abi Dawud 870.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih ruku' 'Subhana Rabbiyal 'Azim' adalah sunat hai'at; postur ruku' dan tuma'ninah tetap rukun.",
+        "summaryEN": "The ruku' tasbih 'Subhana Rabbiyal 'Azim' is a sunat hai'at; the bowing posture and tuma'ninah remain pillars.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih ruku' adalah sunat hai'at dan dibaca sekurang-kurangnya tiga kali.",
+        "summaryEN": "The ruku' tasbih is a sunat hai'at and is recited at least three times.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih ruku' adalah sunat hai'at dalam mazhab Maliki.",
+        "summaryEN": "The ruku' tasbih is a sunat hai'at in the Maliki school.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih ruku' 'Subhana Rabbiyal 'Azim' wajib sekurang-kurangnya sekali; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The ruku' tasbih 'Subhana Rabbiyal 'Azim' is wajib at least once; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "سُبْحَانَ",
+        "literalBM": "Maha Suci",
+        "literalEN": "Glory",
+        "contextualBM": "Menyucikan Allah ketika ruku'.",
+        "contextualEN": "Glorifying Allah in bowing.",
+        "transliteration": "subḥāna",
+        "rootArabic": "س ب ح"
+      },
+      {
+        "position": 2,
+        "arabic": "رَبِّيَ",
+        "literalBM": "Tuhanku",
+        "literalEN": "my Lord",
+        "contextualBM": "Pengakuan bahawa Allah adalah Tuhan yang memelihara.",
+        "contextualEN": "Acknowledging Allah as my Lord.",
+        "transliteration": "rabbiya",
+        "rootArabic": "ر ب ب"
+      },
+      {
+        "position": 3,
+        "arabic": "الْعَظِيمِ",
+        "literalBM": "Yang Maha Agung",
+        "literalEN": "the Most Great",
+        "contextualBM": "Keagungan Allah melebihi segala-galanya.",
+        "contextualEN": "Allah's greatness is above all.",
+        "transliteration": "l-ʿaẓīmi",
+        "rootArabic": "ع ظ م"
+      }
+    ]
+  },
+  {
+    "id": "rec_itidal",
+    "isDefaultVariant": true,
+    "titleBM": "Bacaan I'tidal — Sami'allahu Liman Hamidah",
+    "titleEN": "I'tidal Recitation — Sami'allahu Liman Hamidah",
+    "khushukNoteBM": "Setelah ruku', bangkit dengan tenang sambil memuji Allah yang mendengar setiap pujian.",
+    "khushukNoteEN": "Rise calmly from ruku', praising Allah who hears every word of praise.",
+    "fullArabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ",
+    "transliteration": "Samiʿallāhu liman ḥamidah, Rabbanā wa lakal-ḥamd",
+    "fullTranslationBM": "Allah mendengar pujian orang yang memuji-Nya. Wahai Tuhan kami, bagi-Mu segala puji.",
+    "fullTranslationEN": "Allah hears the one who praises Him. Our Lord, to You belongs all praise.",
+    "sourceCitation": "Sahih al-Bukhari 796; Sahih Muslim 411 — bacaan i'tidal.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Bacaan i'tidal 'Sami'allahu liman hamidah, Rabbana wa lakal-hamd' adalah sunat hai'at; i'tidal dan tuma'ninah tetap rukun.",
+        "summaryEN": "The i'tidal recitation 'Sami'allahu liman hamidah, Rabbana wa lakal-hamd' is a sunat hai'at; the upright posture and tuma'ninah remain pillars.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Bacaan tasmi' dan tahmid ketika i'tidal adalah sunat hai'at.",
+        "summaryEN": "The tasmi' and tahmid recited during i'tidal are a sunat hai'at.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Bacaan i'tidal adalah sunat hai'at dalam mazhab Maliki.",
+        "summaryEN": "The i'tidal recitation is a sunat hai'at in the Maliki school.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Bacaan 'Sami'allahu liman hamidah' dan 'Rabbana wa lakal-hamd' adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The recitation 'Sami'allahu liman hamidah' and 'Rabbana wa lakal-hamd' is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "سَمِعَ",
+        "literalBM": "Mendengar",
+        "literalEN": "Heard",
+        "contextualBM": "Allah mendengar pujian hamba-Nya.",
+        "contextualEN": "Allah hears the praise of His servant.",
+        "transliteration": "samiʿa",
+        "rootArabic": "س م ع"
+      },
+      {
+        "position": 2,
+        "arabic": "اللَّهُ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Yang Maha Mendengar.",
+        "contextualEN": "The All-Hearing.",
+        "transliteration": "Allāhu",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 3,
+        "arabic": "لِمَنْ",
+        "literalBM": "bagi orang yang",
+        "literalEN": "the one who",
+        "contextualBM": "Sesiapa yang memuji Allah.",
+        "contextualEN": "Whoever praises Allah.",
+        "transliteration": "liman"
+      },
+      {
+        "position": 4,
+        "arabic": "حَمِدَهُ",
+        "literalBM": "memuji-Nya",
+        "literalEN": "praised Him",
+        "contextualBM": "Pujian yang ikhlas kepada Allah.",
+        "contextualEN": "Sincere praise directed to Allah.",
+        "transliteration": "ḥamidahu",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 5,
+        "arabic": "رَبَّنَا",
+        "literalBM": "Tuhan kami",
+        "literalEN": "Our Lord",
+        "contextualBM": "Pengakuan terhadap rububiyyah Allah.",
+        "contextualEN": "Acknowledging Allah's lordship.",
+        "transliteration": "Rabbanā",
+        "rootArabic": "ر ب ب"
+      },
+      {
+        "position": 6,
+        "arabic": "وَلَكَ",
+        "literalBM": "dan bagi-Mu",
+        "literalEN": "and to You",
+        "contextualBM": "Segala puji dikembalikan kepada Allah.",
+        "contextualEN": "All praise is returned to You.",
+        "transliteration": "wa laka"
+      },
+      {
+        "position": 7,
+        "arabic": "الْحَمْدُ",
+        "literalBM": "segala puji",
+        "literalEN": "all praise",
+        "contextualBM": "Pujian yang sempurna hanya bagi Allah.",
+        "contextualEN": "All perfect praise belongs to Allah.",
+        "transliteration": "l-ḥamdu",
+        "rootArabic": "ح م د"
+      }
+    ]
+  },
+  {
+    "id": "rec_sujud",
+    "isDefaultVariant": true,
+    "titleBM": "Tasbih Sujud — Subhana Rabbiyal A'la",
+    "titleEN": "Sujud Glorification — Subhana Rabbiyal A'la",
+    "khushukNoteBM": "Sujud adalah saat paling dekat dengan Allah; ucapkan tasbih dengan penuh kekhusyukan.",
+    "khushukNoteEN": "Prostration is the closest station to Allah; recite the glorification with full presence of heart.",
+    "fullArabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+    "transliteration": "Subḥāna Rabbiyal-Aʿlā",
+    "fullTranslationBM": "Maha Suci Tuhanku Yang Maha Tinggi.",
+    "fullTranslationEN": "Glory be to my Lord, the Most High.",
+    "sourceCitation": "Jami' at-Tirmidhi 262 (hasan sahih) — tasbih sujud Hudhaifah r.a.; lafaz tambahan 'wa biḥamdihi' dalam Sunan Abi Dawud 870.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih sujud 'Subhana Rabbiyal A'la' adalah sunat hai'at; postur sujud dan tuma'ninah tetap rukun.",
+        "summaryEN": "The sujud tasbih 'Subhana Rabbiyal A'la' is a sunat hai'at; the prostration posture and tuma'ninah remain pillars.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih sujud adalah sunat hai'at dan dibaca sekurang-kurangnya tiga kali.",
+        "summaryEN": "The sujud tasbih is a sunat hai'at and is recited at least three times.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih sujud adalah sunat hai'at dalam mazhab Maliki.",
+        "summaryEN": "The sujud tasbih is a sunat hai'at in the Maliki school.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Tasbih sujud 'Subhana Rabbiyal A'la' wajib sekurang-kurangnya sekali; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The sujud tasbih 'Subhana Rabbiyal A'la' is wajib at least once; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "سُبْحَانَ",
+        "literalBM": "Maha Suci",
+        "literalEN": "Glory",
+        "contextualBM": "Menyucikan Allah ketika sujud.",
+        "contextualEN": "Glorifying Allah in prostration.",
+        "transliteration": "subḥāna",
+        "rootArabic": "س ب ح"
+      },
+      {
+        "position": 2,
+        "arabic": "رَبِّيَ",
+        "literalBM": "Tuhanku",
+        "literalEN": "my Lord",
+        "contextualBM": "Pengakuan terhadap Tuhan yang memelihara.",
+        "contextualEN": "Acknowledging my Lord and Sustainer.",
+        "transliteration": "rabbiya",
+        "rootArabic": "ر ب ب"
+      },
+      {
+        "position": 3,
+        "arabic": "الْأَعْلَى",
+        "literalBM": "Yang Maha Tinggi",
+        "literalEN": "the Most High",
+        "contextualBM": "Allah berada di kedudukan tertinggi.",
+        "contextualEN": "Allah is exalted above all.",
+        "transliteration": "l-aʿlā",
+        "rootArabic": "ع ل و"
+      }
+    ]
+  },
+  {
+    "id": "rec_duduk_antara_sujud",
+    "isDefaultVariant": true,
+    "titleBM": "Doa Duduk Antara Dua Sujud",
+    "titleEN": "Du'a Between the Two Sujuds",
+    "khushukNoteBM": "Saat singkat antara dua sujud adalah ruang memohon keampunan, rahmat dan petunjuk.",
+    "khushukNoteEN": "The brief pause between the two prostrations is a space to ask for forgiveness, mercy and guidance.",
+    "fullArabic": "رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَارْفَعْنِي وَارْزُقْنِي وَاهْدِنِي وَعَافِنِي وَاعْفُ عَنِّي",
+    "transliteration": "Rabbi-ghfir lī warḥamnī wajburnī warfaʿnī warzuqnī wahdinī waʿāfinī waʿfu ʿannī",
+    "fullTranslationBM": "Wahai Tuhanku, ampunilah aku, rahmatilah aku, cukupkanlah kekuranganku, angkatlah darjatku, rezekikanlah aku, berilah aku petunjuk, peliharalah kesihatanku, dan maafkanlah aku.",
+    "fullTranslationEN": "O my Lord, forgive me, have mercy on me, mend my deficiency, raise me, provide for me, guide me, grant me well-being, and pardon me.",
+    "sourceCitation": "Jami' at-Tirmidhi 284; Sunan Abi Dawud 850; Sunan Ibn Majah 898 — hadith Ibnu Abbas r.a.; lafaz lengkap lapan ungkapan dalam al-Manhaj al-Qawim (Syafi'i), bab sifat solat.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa antara dua sujud adalah sunat hai'at; postur duduk dan tuma'ninah tetap rukun.",
+        "summaryEN": "The supplication between the two prostrations is a sunat hai'at; the sitting posture and tuma'ninah remain pillars.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa antara dua sujud 'Rabbighfir li...' adalah sunat hai'at.",
+        "summaryEN": "The supplication between the two prostrations 'Rabbighfir li...' is a sunat hai'at.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa antara dua sujud adalah sunat hai'at dalam mazhab Maliki.",
+        "summaryEN": "The supplication between the two prostrations is a sunat hai'at in the Maliki school.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Doa 'Rabbighfir li...' antara dua sujud adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The supplication 'Rabbighfir li...' between the two prostrations is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "رَبِّ",
+        "literalBM": "Tuhanku",
+        "literalEN": "My Lord",
+        "contextualBM": "Menyeru Tuhan dengan rendah diri.",
+        "contextualEN": "Calling upon my Lord humbly.",
+        "transliteration": "rabbi",
+        "rootArabic": "ر ب ب"
+      },
+      {
+        "position": 2,
+        "arabic": "اغْفِرْ",
+        "literalBM": "ampunilah",
+        "literalEN": "forgive",
+        "contextualBM": "Memohon keampunan dosa.",
+        "contextualEN": "Seeking forgiveness of sins.",
+        "transliteration": "ighfir",
+        "rootArabic": "غ ف ر"
+      },
+      {
+        "position": 3,
+        "arabic": "لِي",
+        "literalBM": "bagiku",
+        "literalEN": "me",
+        "contextualBM": "Keampunan untuk diri sendiri.",
+        "contextualEN": "Forgiveness for oneself.",
+        "transliteration": "lī"
+      },
+      {
+        "position": 4,
+        "arabic": "وَارْحَمْنِي",
+        "literalBM": "dan rahmatilah aku",
+        "literalEN": "and have mercy on me",
+        "contextualBM": "Memohon rahmat Allah.",
+        "contextualEN": "Asking for Allah's mercy.",
+        "transliteration": "warḥamnī",
+        "rootArabic": "ر ح م"
+      },
+      {
+        "position": 5,
+        "arabic": "وَاجْبُرْنِي",
+        "literalBM": "dan cukupkanlah kekuranganku",
+        "literalEN": "and mend my deficiency",
+        "contextualBM": "Memohon Allah menampung kelemahan diri.",
+        "contextualEN": "Asking Allah to mend one's shortcomings.",
+        "transliteration": "wajburnī",
+        "rootArabic": "ج ب ر"
+      },
+      {
+        "position": 6,
+        "arabic": "وَارْفَعْنِي",
+        "literalBM": "dan angkatlah darjatku",
+        "literalEN": "and raise me",
+        "contextualBM": "Memohon darjat yang tinggi di sisi Allah.",
+        "contextualEN": "Asking for elevated rank with Allah.",
+        "transliteration": "warfaʿnī",
+        "rootArabic": "ر ف ع"
+      },
+      {
+        "position": 7,
+        "arabic": "وَارْزُقْنِي",
+        "literalBM": "dan rezekikanlah aku",
+        "literalEN": "and provide for me",
+        "contextualBM": "Memohon rezeki yang halal dan berkat.",
+        "contextualEN": "Asking for lawful and blessed provision.",
+        "transliteration": "warzuqnī",
+        "rootArabic": "ر ز ق"
+      },
+      {
+        "position": 8,
+        "arabic": "وَاهْدِنِي",
+        "literalBM": "dan berilah aku petunjuk",
+        "literalEN": "and guide me",
+        "contextualBM": "Memohon hidayah yang berterusan.",
+        "contextualEN": "Asking for continuous guidance.",
+        "transliteration": "wahdinī",
+        "rootArabic": "ه د ي"
+      },
+      {
+        "position": 9,
+        "arabic": "وَعَافِنِي",
+        "literalBM": "dan peliharalah kesihatanku",
+        "literalEN": "and grant me well-being",
+        "contextualBM": "Memohon afiat jasmani dan rohani.",
+        "contextualEN": "Asking for bodily and spiritual well-being.",
+        "transliteration": "waʿāfinī",
+        "rootArabic": "ع ف و"
+      },
+      {
+        "position": 10,
+        "arabic": "وَاعْفُ",
+        "literalBM": "dan maafkanlah",
+        "literalEN": "and pardon",
+        "contextualBM": "Memohon pengampunan dan penghapusan dosa.",
+        "contextualEN": "Asking for pardon and erasure of sins.",
+        "transliteration": "waʿfu",
+        "rootArabic": "ع ف و"
+      },
+      {
+        "position": 11,
+        "arabic": "عَنِّي",
+        "literalBM": "daripadaku",
+        "literalEN": "me",
+        "contextualBM": "Pengampunan untuk diri sendiri.",
+        "contextualEN": "Pardon for oneself.",
+        "transliteration": "ʿannī"
+      }
+    ]
+  },
+  {
+    "id": "rec_tasyahhud_awal",
+    "isDefaultVariant": true,
+    "titleBM": "Tasyahhud Awal — At-Tahiyyatul Mubarakatus",
+    "titleEN": "First Tasyahhud — At-Tahiyyatul Mubarakatus",
+    "khushukNoteBM": "Tasyahhud awal mengingatkan penghormatan kepada Allah dan salam kepada Nabi serta hamba-hamba yang soleh.",
+    "khushukNoteEN": "The first tasyahhud recalls honour to Allah and peace upon the Prophet and the righteous servants.",
+    "fullArabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ",
+    "transliteration": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh",
+    "fullTranslationBM": "Segala penghormatan yang berkat, segala solat dan kebaikan adalah bagi Allah.",
+    "fullTranslationEN": "Blessed salutations, prayers and good things belong to Allah.",
+    "sourceCitation": "Sahih Muslim 403 — lafaz tasyahhud Ibnu Abbas r.a.; lihat juga Sahih al-Bukhari 6265.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_abad",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud awal pada duduk tasyahhud awal adalah sunat ab'ad; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting the first tasyahhud in the first tasyahhud sitting is a sunat ab'ad; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud awal (qa'dah ula) adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting the first tasyahhud (qa'dah ula) is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Mazhab Maliki tidak mempunyai tasyahhud awal; hanya satu tasyahhud dibaca pada duduk terakhir.",
+        "summaryEN": "The Maliki school has no first tasyahhud; only one tasyahhud is recited in the final sitting.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud awal adalah wajib; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "Reciting the first tasyahhud is wajib; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "التَّحِيَّاتُ",
+        "literalBM": "Segala penghormatan",
+        "literalEN": "All salutations",
+        "contextualBM": "Ucapan hormat yang penuh keberkatan kepada Allah.",
+        "contextualEN": "Blessed salutations offered to Allah.",
+        "transliteration": "at-taḥiyyātu",
+        "rootArabic": "ح ي ي"
+      },
+      {
+        "position": 2,
+        "arabic": "الْمُبَارَكَاتُ",
+        "literalBM": "yang berkat",
+        "literalEN": "the blessed",
+        "contextualBM": "Penghormatan yang diberkati.",
+        "contextualEN": "Salutations filled with blessing.",
+        "transliteration": "l-mubārakātu",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 3,
+        "arabic": "الصَّلَوَاتُ",
+        "literalBM": "solat-solat",
+        "literalEN": "the prayers",
+        "contextualBM": "Ibadah dan doa yang ditujukan kepada Allah.",
+        "contextualEN": "Prayers and worship directed to Allah.",
+        "transliteration": "ṣ-ṣalawātu",
+        "rootArabic": "ص ل و"
+      },
+      {
+        "position": 4,
+        "arabic": "الطَّيِّبَاتُ",
+        "literalBM": "yang baik-baik",
+        "literalEN": "the good things",
+        "contextualBM": "Segala pujian dan amal yang suci.",
+        "contextualEN": "All pure and good praise.",
+        "transliteration": "ṭ-ṭayyibātu",
+        "rootArabic": "ط ي ب"
+      },
+      {
+        "position": 5,
+        "arabic": "لِلَّهِ",
+        "literalBM": "bagi Allah",
+        "literalEN": "for Allah",
+        "contextualBM": "Semuanya milik dan untuk Allah.",
+        "contextualEN": "All of it belongs to Allah.",
+        "transliteration": "lillāhi",
+        "rootArabic": "أ ل ه"
+      }
+    ]
+  },
+  {
+    "id": "rec_tasyahhud_akhir",
+    "isDefaultVariant": true,
+    "titleBM": "Tasyahhud Akhir — Tahiyyat Lengkap",
+    "titleEN": "Final Tasyahhud — Full Tahiyyat",
+    "khushukNoteBM": "Bacalah tasyahhud akhir dengan tenang sambil menghayati persaksian tauhid dan risalah Nabi.",
+    "khushukNoteEN": "Recite the final tasyahhud calmly, contemplating the testimony of tawhid and prophethood.",
+    "fullArabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+    "transliteration": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh. As-salāmu ʿalayka ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh. As-salāmu ʿalaynā wa ʿalā ʿibādillāhiṣ-ṣāliḥīn. Ashhadu allā ilāha illallāh wa ashhadu anna Muḥammadan rasūlullāh.",
+    "fullTranslationBM": "Segala penghormatan yang berkat, segala solat dan kebaikan adalah bagi Allah. Kesejahteraan ke atas engkau wahai Nabi dan rahmat Allah serta keberkatan-Nya. Kesejahteraan ke atas kami dan ke atas hamba-hamba Allah yang soleh. Aku bersaksi bahawa tiada tuhan selain Allah dan aku bersaksi bahawa Muhammad adalah Rasul Allah.",
+    "fullTranslationEN": "Blessed salutations, prayers and good things belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is the Messenger of Allah.",
+    "sourceCitation": "Sahih Muslim 403; Sahih al-Bukhari 6265 — lafaz tasyahhud Ibnu Abbas r.a.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca seluruh tasyahhud akhir adalah rukun qauli pada rakaat terakhir.",
+        "summaryEN": "Reciting the complete final tasyahhud is a verbal pillar in the final rak'ah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir adalah wajib; duduk selama kadarnya adalah rukun (fardhu).",
+        "summaryEN": "Reciting the final tasyahhud is wajib; sitting for its duration is a pillar (fardhu).",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir adalah sunat (bukan rukun) dalam mazhab Maliki; duduknya adalah rukun.",
+        "summaryEN": "Reciting the final tasyahhud is a sunnah (not a pillar) in the Maliki school; the sitting itself is a pillar.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca tasyahhud akhir adalah rukun qauli; tidak sah solat tanpanya.",
+        "summaryEN": "Reciting the final tasyahhud is a verbal pillar; the prayer is invalid without it.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "التَّحِيَّاتُ",
+        "literalBM": "Segala penghormatan",
+        "literalEN": "All salutations",
+        "contextualBM": "Ucapan hormat yang penuh keberkatan kepada Allah.",
+        "contextualEN": "Blessed salutations offered to Allah.",
+        "transliteration": "at-taḥiyyātu",
+        "rootArabic": "ح ي ي"
+      },
+      {
+        "position": 2,
+        "arabic": "الْمُبَارَكَاتُ",
+        "literalBM": "yang berkat",
+        "literalEN": "the blessed",
+        "contextualBM": "Penghormatan yang diberkati.",
+        "contextualEN": "Salutations filled with blessing.",
+        "transliteration": "l-mubārakātu",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 3,
+        "arabic": "الصَّلَوَاتُ",
+        "literalBM": "solat-solat",
+        "literalEN": "the prayers",
+        "contextualBM": "Ibadah dan doa yang ditujukan kepada Allah.",
+        "contextualEN": "Prayers and worship directed to Allah.",
+        "transliteration": "ṣ-ṣalawātu",
+        "rootArabic": "ص ل و"
+      },
+      {
+        "position": 4,
+        "arabic": "الطَّيِّبَاتُ",
+        "literalBM": "yang baik-baik",
+        "literalEN": "the good things",
+        "contextualBM": "Segala pujian dan amal yang suci.",
+        "contextualEN": "All pure and good praise.",
+        "transliteration": "ṭ-ṭayyibātu",
+        "rootArabic": "ط ي ب"
+      },
+      {
+        "position": 5,
+        "arabic": "لِلَّهِ",
+        "literalBM": "bagi Allah",
+        "literalEN": "for Allah",
+        "contextualBM": "Semuanya milik dan untuk Allah.",
+        "contextualEN": "All of it belongs to Allah.",
+        "transliteration": "lillāhi",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 6,
+        "arabic": "السَّلَامُ",
+        "literalBM": "Kesejahteraan",
+        "literalEN": "Peace",
+        "contextualBM": "Salam penghormatan kepada Nabi.",
+        "contextualEN": "A salutation of peace to the Prophet.",
+        "transliteration": "s-salāmu",
+        "rootArabic": "س ل م"
+      },
+      {
+        "position": 7,
+        "arabic": "عَلَيْكَ",
+        "literalBM": "ke atas kamu",
+        "literalEN": "upon you",
+        "contextualBM": "Ditujukan kepada Nabi Muhammad SAW.",
+        "contextualEN": "Addressed to Prophet Muhammad.",
+        "transliteration": "ʿalayka"
+      },
+      {
+        "position": 8,
+        "arabic": "أَيُّهَا",
+        "literalBM": "wahai",
+        "literalEN": "O",
+        "contextualBM": "Seruan penghormatan.",
+        "contextualEN": "A vocative of honour.",
+        "transliteration": "ayyuhā"
+      },
+      {
+        "position": 9,
+        "arabic": "النَّبِيُّ",
+        "literalBM": "Nabi",
+        "literalEN": "Prophet",
+        "contextualBM": "Nabi Muhammad SAW.",
+        "contextualEN": "Prophet Muhammad.",
+        "transliteration": "n-nabiyyu",
+        "rootArabic": "ن ب أ"
+      },
+      {
+        "position": 10,
+        "arabic": "وَرَحْمَةُ",
+        "literalBM": "dan rahmat",
+        "literalEN": "and mercy",
+        "contextualBM": "Rahmat Allah ke atas Nabi.",
+        "contextualEN": "Allah's mercy upon the Prophet.",
+        "transliteration": "wa raḥmatu",
+        "rootArabic": "ر ح م"
+      },
+      {
+        "position": 11,
+        "arabic": "اللَّهِ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Rahmat daripada Allah.",
+        "contextualEN": "Mercy from Allah.",
+        "transliteration": "llāhi",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 12,
+        "arabic": "وَبَرَكَاتُهُ",
+        "literalBM": "dan keberkatan-Nya",
+        "literalEN": "and His blessings",
+        "contextualBM": "Keberkatan Allah ke atas Nabi.",
+        "contextualEN": "Allah's blessings upon the Prophet.",
+        "transliteration": "wa barakātuhu",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 13,
+        "arabic": "السَّلَامُ",
+        "literalBM": "Kesejahteraan",
+        "literalEN": "Peace",
+        "contextualBM": "Salam untuk diri dan hamba yang soleh.",
+        "contextualEN": "Peace for oneself and righteous servants.",
+        "transliteration": "s-salāmu",
+        "rootArabic": "س ل م"
+      },
+      {
+        "position": 14,
+        "arabic": "عَلَيْنَا",
+        "literalBM": "ke atas kami",
+        "literalEN": "upon us",
+        "contextualBM": "Kesejahteraan untuk diri sendiri.",
+        "contextualEN": "Peace upon ourselves.",
+        "transliteration": "ʿalaynā"
+      },
+      {
+        "position": 15,
+        "arabic": "وَعَلَى",
+        "literalBM": "dan ke atas",
+        "literalEN": "and upon",
+        "contextualBM": "Kesejahteraan untuk hamba yang soleh.",
+        "contextualEN": "Peace upon the righteous.",
+        "transliteration": "wa ʿalā"
+      },
+      {
+        "position": 16,
+        "arabic": "عِبَادِ",
+        "literalBM": "hamba-hamba",
+        "literalEN": "the slaves",
+        "contextualBM": "Hamba-hamba Allah yang soleh.",
+        "contextualEN": "The righteous servants of Allah.",
+        "transliteration": "ʿibādi",
+        "rootArabic": "ع ب د"
+      },
+      {
+        "position": 17,
+        "arabic": "اللَّهِ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Hamba milik Allah.",
+        "contextualEN": "Servants belonging to Allah.",
+        "transliteration": "llāhi",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 18,
+        "arabic": "الصَّالِحِينَ",
+        "literalBM": "yang soleh",
+        "literalEN": "the righteous",
+        "contextualBM": "Mereka yang beramal soleh.",
+        "contextualEN": "Those who do righteous deeds.",
+        "transliteration": "ṣ-ṣāliḥīna",
+        "rootArabic": "ص ل ح"
+      },
+      {
+        "position": 19,
+        "arabic": "أَشْهَدُ",
+        "literalBM": "Aku bersaksi",
+        "literalEN": "I bear witness",
+        "contextualBM": "Persaksian dengan hati dan lisan.",
+        "contextualEN": "A testimony of heart and tongue.",
+        "transliteration": "ashhadu",
+        "rootArabic": "ش ه د"
+      },
+      {
+        "position": 20,
+        "arabic": "أَنْ",
+        "literalBM": "bahawa",
+        "literalEN": "that",
+        "contextualBM": "Penghubung persaksian.",
+        "contextualEN": "Introduces the testimony.",
+        "transliteration": "an"
+      },
+      {
+        "position": 21,
+        "arabic": "لَا",
+        "literalBM": "tiada",
+        "literalEN": "no",
+        "contextualBM": "Menafikan tuhan selain Allah.",
+        "contextualEN": "Negating any deity besides Allah.",
+        "transliteration": "lā"
+      },
+      {
+        "position": 22,
+        "arabic": "إِلَهَ",
+        "literalBM": "tuhan",
+        "literalEN": "deity",
+        "contextualBM": "Tiada tuhan yang berhak disembah.",
+        "contextualEN": "No deity worthy of worship.",
+        "transliteration": "ilāha",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 23,
+        "arabic": "إِلَّا",
+        "literalBM": "melainkan",
+        "literalEN": "except",
+        "contextualBM": "Pengecualian bagi Allah.",
+        "contextualEN": "Except Allah.",
+        "transliteration": "illā"
+      },
+      {
+        "position": 24,
+        "arabic": "اللَّهُ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Yang berhak disembah.",
+        "contextualEN": "The One worthy of worship.",
+        "transliteration": "llāhu",
+        "rootArabic": "أ ل ه"
+      },
+      {
+        "position": 25,
+        "arabic": "وَأَشْهَدُ",
+        "literalBM": "dan aku bersaksi",
+        "literalEN": "and I bear witness",
+        "contextualBM": "Persaksian kedua.",
+        "contextualEN": "The second testimony.",
+        "transliteration": "wa ashhadu",
+        "rootArabic": "ش ه د"
+      },
+      {
+        "position": 26,
+        "arabic": "أَنَّ",
+        "literalBM": "bahawa",
+        "literalEN": "that",
+        "contextualBM": "Penegasan kenabian.",
+        "contextualEN": "Affirms the prophethood.",
+        "transliteration": "anna"
+      },
+      {
+        "position": 27,
+        "arabic": "مُحَمَّدًا",
+        "literalBM": "Muhammad",
+        "literalEN": "Muhammad",
+        "contextualBM": "Nabi akhir zaman.",
+        "contextualEN": "The final Prophet.",
+        "transliteration": "Muḥammadan",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 28,
+        "arabic": "رَسُولُ",
+        "literalBM": "Rasul",
+        "literalEN": "Messenger",
+        "contextualBM": "Utusan Allah.",
+        "contextualEN": "The Messenger of Allah.",
+        "transliteration": "rasūlu",
+        "rootArabic": "ر س ل"
+      },
+      {
+        "position": 29,
+        "arabic": "اللَّهِ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Rasul daripada Allah.",
+        "contextualEN": "The Messenger from Allah.",
+        "transliteration": "llāhi",
+        "rootArabic": "أ ل ه"
+      }
+    ]
+  },
+  {
+    "id": "rec_selawat_ibrahimiyyah",
+    "isDefaultVariant": true,
+    "titleBM": "Selawat Ibrahimiyyah",
+    "titleEN": "Ibrahimiyyah Salawat",
+    "khushukNoteBM": "Selawat Ibrahimiyyah menyatukan pujian kepada Nabi dengan doa untuk keluarganya, mengikut jejak doa Nabi Ibrahim a.s.",
+    "khushukNoteEN": "The Ibrahimiyyah salawat joins praise of the Prophet with supplication for his family, following the pattern of Prophet Ibrahim's supplication.",
+    "fullArabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    "transliteration": "Allāhumma ṣalli ʿalā Muḥammadin wa ʿalā āli Muḥammad, kamā ṣallayta ʿalā āli Ibrāhīma innaka ḥamīdun majīd. Allāhumma bārik ʿalā Muḥammadin wa ʿalā āli Muḥammad, kamā bārakta ʿalā āli Ibrāhīma innaka ḥamīdun majīd.",
+    "fullTranslationBM": "Ya Allah, limpahkanlah selawat ke atas Muhammad dan ke atas keluarga Muhammad, sebagaimana Engkau telah melimpahkan selawat ke atas keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. Ya Allah, berkatilah Muhammad dan keluarga Muhammad, sebagaimana Engkau telah memberkati keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+    "fullTranslationEN": "O Allah, send Your blessings upon Muhammad and the family of Muhammad, as You sent Your blessings upon the family of Ibrahim. Indeed, You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.",
+    "sourceCitation": "Sahih Muslim 406; Sahih al-Bukhari 3370 — selawat Ibrahimiyyah riwayat Ka'b bin 'Ujrah r.a.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Selawat ke atas Nabi adalah rukun qauli; minimumnya 'Allahumma salli 'ala Muhammad', manakala lafaz Ibrahimiyyah yang penuh adalah sunat.",
+        "summaryEN": "Salawat upon the Prophet is a verbal pillar; its minimum is 'Allahumma salli 'ala Muhammad', while the full Ibrahimiyyah wording is sunnah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca selawat Ibrahimiyyah selepas tasyahhud akhir adalah sunat hai'at.",
+        "summaryEN": "Reciting the Ibrahimiyyah salawat after the final tasyahhud is a sunat hai'at.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Membaca selawat ke atas Nabi selepas tasyahhud adalah sunat hai'at.",
+        "summaryEN": "Reciting salawat upon the Prophet after the tasyahhud is a sunat hai'at.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Selawat ke atas Nabi dalam tasyahhud akhir adalah rukun qauli; selawat Ibrahimiyyah adalah lafaz yang paling sempurna.",
+        "summaryEN": "Salawat upon the Prophet in the final tasyahhud is a verbal pillar; the Ibrahimiyyah wording is the most complete form.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Permulaan doa selawat.",
+        "contextualEN": "Opening of the salawat supplication.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 2,
+        "arabic": "صَلِّ",
+        "literalBM": "limpahkanlah selawat",
+        "literalEN": "send blessings",
+        "contextualBM": "Memohon rahmat Allah ke atas Nabi.",
+        "contextualEN": "Asking Allah to bless the Prophet.",
+        "transliteration": "ṣalli",
+        "rootArabic": "ص ل و"
+      },
+      {
+        "position": 3,
+        "arabic": "عَلَى",
+        "literalBM": "ke atas",
+        "literalEN": "upon",
+        "contextualBM": "Sasaran selawat.",
+        "contextualEN": "The recipient of blessings.",
+        "transliteration": "ʿalā"
+      },
+      {
+        "position": 4,
+        "arabic": "مُحَمَّدٍ",
+        "literalBM": "Muhammad",
+        "literalEN": "Muhammad",
+        "contextualBM": "Nabi Muhammad SAW.",
+        "contextualEN": "Prophet Muhammad.",
+        "transliteration": "Muḥammadin",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 5,
+        "arabic": "وَعَلَى",
+        "literalBM": "dan ke atas",
+        "literalEN": "and upon",
+        "contextualBM": "Keluarga Nabi.",
+        "contextualEN": "The family of the Prophet.",
+        "transliteration": "wa ʿalā"
+      },
+      {
+        "position": 6,
+        "arabic": "آلِ",
+        "literalBM": "keluarga",
+        "literalEN": "the family",
+        "contextualBM": "Ahlul bait Nabi.",
+        "contextualEN": "The family of the Prophet.",
+        "transliteration": "āli",
+        "rootArabic": "أ و ل"
+      },
+      {
+        "position": 7,
+        "arabic": "مُحَمَّدٍ",
+        "literalBM": "Muhammad",
+        "literalEN": "Muhammad",
+        "contextualBM": "Keluarga Nabi Muhammad.",
+        "contextualEN": "The family of Prophet Muhammad.",
+        "transliteration": "Muḥammadin",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 8,
+        "arabic": "كَمَا",
+        "literalBM": "sebagaimana",
+        "literalEN": "as",
+        "contextualBM": "Perbandingan dengan selawat ke atas Ibrahim.",
+        "contextualEN": "Comparison with the blessing on Ibrahim.",
+        "transliteration": "kamā"
+      },
+      {
+        "position": 9,
+        "arabic": "صَلَّيْتَ",
+        "literalBM": "Engkau telah melimpahkan selawat",
+        "literalEN": "You sent blessings",
+        "contextualBM": "Selawat Allah ke atas Nabi Ibrahim.",
+        "contextualEN": "Allah's blessings upon Prophet Ibrahim.",
+        "transliteration": "ṣallayta",
+        "rootArabic": "ص ل و"
+      },
+      {
+        "position": 10,
+        "arabic": "عَلَى",
+        "literalBM": "ke atas",
+        "literalEN": "upon",
+        "contextualBM": "Sasaran selawat.",
+        "contextualEN": "The recipient of blessings.",
+        "transliteration": "ʿalā"
+      },
+      {
+        "position": 11,
+        "arabic": "آلِ",
+        "literalBM": "keluarga",
+        "literalEN": "the family",
+        "contextualBM": "Keluarga Nabi Ibrahim.",
+        "contextualEN": "The family of Prophet Ibrahim.",
+        "transliteration": "āli",
+        "rootArabic": "أ و ل"
+      },
+      {
+        "position": 12,
+        "arabic": "إِبْرَاهِيمَ",
+        "literalBM": "Ibrahim",
+        "literalEN": "Ibrahim",
+        "contextualBM": "Nabi Ibrahim a.s.",
+        "contextualEN": "Prophet Ibrahim.",
+        "transliteration": "Ibrāhīma"
+      },
+      {
+        "position": 13,
+        "arabic": "إِنَّكَ",
+        "literalBM": "sesungguhnya Engkau",
+        "literalEN": "indeed You",
+        "contextualBM": "Penegasan sifat Allah.",
+        "contextualEN": "Affirming Allah's attributes.",
+        "transliteration": "innaka"
+      },
+      {
+        "position": 14,
+        "arabic": "حَمِيدٌ",
+        "literalBM": "Maha Terpuji",
+        "literalEN": "Praised",
+        "contextualBM": "Allah sentiasa terpuji.",
+        "contextualEN": "Allah is ever praiseworthy.",
+        "transliteration": "ḥamīdun",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 15,
+        "arabic": "مَجِيدٌ",
+        "literalBM": "Maha Mulia",
+        "literalEN": "Glorious",
+        "contextualBM": "Allah Maha Mulia.",
+        "contextualEN": "Allah is full of glory.",
+        "transliteration": "majīdun",
+        "rootArabic": "م ج د"
+      },
+      {
+        "position": 16,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Permulaan bahagian kedua.",
+        "contextualEN": "Opening of the second part.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 17,
+        "arabic": "بَارِكْ",
+        "literalBM": "berkatilah",
+        "literalEN": "bless",
+        "contextualBM": "Memohon keberkatan.",
+        "contextualEN": "Asking for blessing.",
+        "transliteration": "bārik",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 18,
+        "arabic": "عَلَى",
+        "literalBM": "ke atas",
+        "literalEN": "upon",
+        "contextualBM": "Sasaran keberkatan.",
+        "contextualEN": "Recipient of blessing.",
+        "transliteration": "ʿalā"
+      },
+      {
+        "position": 19,
+        "arabic": "مُحَمَّدٍ",
+        "literalBM": "Muhammad",
+        "literalEN": "Muhammad",
+        "contextualBM": "Nabi Muhammad SAW.",
+        "contextualEN": "Prophet Muhammad.",
+        "transliteration": "Muḥammadin",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 20,
+        "arabic": "وَعَلَى",
+        "literalBM": "dan ke atas",
+        "literalEN": "and upon",
+        "contextualBM": "Keluarga Nabi.",
+        "contextualEN": "The Prophet's family.",
+        "transliteration": "wa ʿalā"
+      },
+      {
+        "position": 21,
+        "arabic": "آلِ",
+        "literalBM": "keluarga",
+        "literalEN": "the family",
+        "contextualBM": "Keluarga Nabi Muhammad.",
+        "contextualEN": "The family of Prophet Muhammad.",
+        "transliteration": "āli",
+        "rootArabic": "أ و ل"
+      },
+      {
+        "position": 22,
+        "arabic": "مُحَمَّدٍ",
+        "literalBM": "Muhammad",
+        "literalEN": "Muhammad",
+        "contextualBM": "Keluarga Nabi Muhammad.",
+        "contextualEN": "The family of Prophet Muhammad.",
+        "transliteration": "Muḥammadin",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 23,
+        "arabic": "كَمَا",
+        "literalBM": "sebagaimana",
+        "literalEN": "as",
+        "contextualBM": "Perbandingan dengan keberkatan Ibrahim.",
+        "contextualEN": "Comparison with the blessing on Ibrahim.",
+        "transliteration": "kamā"
+      },
+      {
+        "position": 24,
+        "arabic": "بَارَكْتَ",
+        "literalBM": "Engkau telah memberkati",
+        "literalEN": "You blessed",
+        "contextualBM": "Keberkatan Allah ke atas Ibrahim.",
+        "contextualEN": "Allah's blessing upon Ibrahim.",
+        "transliteration": "bārakta",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 25,
+        "arabic": "عَلَى",
+        "literalBM": "ke atas",
+        "literalEN": "upon",
+        "contextualBM": "Sasaran keberkatan.",
+        "contextualEN": "Recipient of blessing.",
+        "transliteration": "ʿalā"
+      },
+      {
+        "position": 26,
+        "arabic": "آلِ",
+        "literalBM": "keluarga",
+        "literalEN": "the family",
+        "contextualBM": "Keluarga Nabi Ibrahim.",
+        "contextualEN": "The family of Prophet Ibrahim.",
+        "transliteration": "āli",
+        "rootArabic": "أ و ل"
+      },
+      {
+        "position": 27,
+        "arabic": "إِبْرَاهِيمَ",
+        "literalBM": "Ibrahim",
+        "literalEN": "Ibrahim",
+        "contextualBM": "Nabi Ibrahim a.s.",
+        "contextualEN": "Prophet Ibrahim.",
+        "transliteration": "Ibrāhīma"
+      },
+      {
+        "position": 28,
+        "arabic": "إِنَّكَ",
+        "literalBM": "sesungguhnya Engkau",
+        "literalEN": "indeed You",
+        "contextualBM": "Penegasan sifat Allah.",
+        "contextualEN": "Affirming Allah's attributes.",
+        "transliteration": "innaka"
+      },
+      {
+        "position": 29,
+        "arabic": "حَمِيدٌ",
+        "literalBM": "Maha Terpuji",
+        "literalEN": "Praised",
+        "contextualBM": "Allah sentiasa terpuji.",
+        "contextualEN": "Allah is ever praiseworthy.",
+        "transliteration": "ḥamīdun",
+        "rootArabic": "ح م د"
+      },
+      {
+        "position": 30,
+        "arabic": "مَجِيدٌ",
+        "literalBM": "Maha Mulia",
+        "literalEN": "Glorious",
+        "contextualBM": "Allah Maha Mulia.",
+        "contextualEN": "Allah is full of glory.",
+        "transliteration": "majīdun",
+        "rootArabic": "م ج د"
+      }
+    ]
+  },
+  {
+    "id": "rec_qunut_syafii",
+    "isDefaultVariant": true,
+    "titleBM": "Qunut Subuh — Lafaz Mazhab Syafi'i",
+    "titleEN": "Subuh Qunut — Shafi'i Formulation",
+    "khushukNoteBM": "Qunut Subuh adalah doa tunduk memohon hidayah, perlindungan dan keberkatan daripada Allah.",
+    "khushukNoteEN": "The Subuh qunut is a humble supplication for guidance, protection and blessing from Allah.",
+    "fullArabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+    "transliteration": "Allāhumma-hdinī fīman hadayt, wa ʿāfinī fīman ʿāfayt, wa tawallanī fīman tawallayt, wa bārik lī fīmā aʿṭayt, wa qinī sharra mā qaḍayt. Innaka taqḍī wa lā yuqḍā ʿalayk, wa innahu lā yadhillu man wālayt, wa lā yaʿizzu man ʿādayt. Tabārakta Rabbanā wa taʿālayt.",
+    "fullTranslationBM": "Ya Allah, berilah aku petunjuk bersama orang-orang yang Engkau beri petunjuk; peliharalah aku bersama orang-orang yang Engkau pelihara; pimpinlah aku bersama orang-orang yang Engkau pimpin; berkatilah aku pada apa yang Engkau berikan; dan lindungilah aku daripada kejahatan yang Engkau tetapkan. Sesungguhnya Engkau menetapkan dan tidak ada yang menetapkan atas-Mu; sesungguhnya tidak akan hina orang yang Engkau jadikan sekutu, dan tidak akan mulia orang yang Engkau musuhi. Maha Berkat Engkau wahai Tuhan kami dan Maha Tinggi.",
+    "fullTranslationEN": "O Allah, guide me among those You have guided; grant me well-being among those You have granted well-being; take me as Your ally among those You have taken as allies; bless me in what You have given; and protect me from the evil of what You have decreed. Indeed, You decree and none decrees over You; indeed, none is humbled whom You take as an ally, and none is honoured whom You oppose. Blessed are You, our Lord, and exalted.",
+    "sourceCitation": "Sunan Abi Dawud 1425; Sunan an-Nasa'i 1746 — qunut riwayat al-Hasan bin Ali r.a.; amalan qunut Subuh mazhab Syafi'i (al-Fiqh al-Manhaji).",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "sunat_abad",
+        "requiresTumaninah": false,
+        "summaryBM": "Qunut Subuh dengan lafaz 'Allahumma-hdinii...' adalah sunat ab'ad pada rakaat kedua selepas i'tidal; terlupa ditampung dengan Sujud Sahwi.",
+        "summaryEN": "The Subuh qunut with the wording 'Allahumma-hdinii...' is a sunat ab'ad in the second rak'ah after i'tidal; an inadvertent omission is compensated with Sujud Sahwi.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut ini tidak dibaca dalam solat Subuh menurut mazhab Hanafi; qunut hanya disyariatkan pada Witir dan solat Nazilah.",
+        "summaryEN": "This qunut wording is not recited in the Subuh prayer in the Hanafi school; qunut is prescribed only in Witr and prayers offered in times of calamity.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut Syafi'i ini tidak digunakan dalam mazhab Maliki; mazhab Maliki mempunyai lafaz qunut ringan tersendiri sebelum ruku'.",
+        "summaryEN": "This Shafi'i qunut wording is not used in the Maliki school; the Maliki school has its own light qunut wording before ruku'.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut ini tidak dibaca dalam solat Subuh menurut mazhab Hanbali; qunut hanya pada Witir dan solat Nazilah.",
+        "summaryEN": "This qunut wording is not recited in the Subuh prayer in the Hanbali school; qunut is reserved for Witr and prayers offered in times of calamity.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Pembuka doa qunut.",
+        "contextualEN": "Opening of the qunut supplication.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 2,
+        "arabic": "اهْدِنِي",
+        "literalBM": "berilah aku petunjuk",
+        "literalEN": "guide me",
+        "contextualBM": "Memohon hidayah.",
+        "contextualEN": "Asking for guidance.",
+        "transliteration": "ihdinī",
+        "rootArabic": "ه د ي"
+      },
+      {
+        "position": 3,
+        "arabic": "فِيمَنْ",
+        "literalBM": "di kalangan orang yang",
+        "literalEN": "among those who",
+        "contextualBM": "Bersama golongan yang diberi petunjuk.",
+        "contextualEN": "Among those who are guided.",
+        "transliteration": "fīman"
+      },
+      {
+        "position": 4,
+        "arabic": "هَدَيْتَ",
+        "literalBM": "Engkau telah memberi petunjuk",
+        "literalEN": "You guided",
+        "contextualBM": "Hidayah daripada Allah.",
+        "contextualEN": "Guidance granted by Allah.",
+        "transliteration": "hadayta",
+        "rootArabic": "ه د ي"
+      },
+      {
+        "position": 5,
+        "arabic": "وَعَافِنِي",
+        "literalBM": "dan peliharalah aku",
+        "literalEN": "and grant me well-being",
+        "contextualBM": "Memohon keselamatan.",
+        "contextualEN": "Asking for well-being.",
+        "transliteration": "wa ʿāfinī",
+        "rootArabic": "ع ف و"
+      },
+      {
+        "position": 6,
+        "arabic": "فِيمَنْ",
+        "literalBM": "di kalangan orang yang",
+        "literalEN": "among those who",
+        "contextualBM": "Bersama golongan yang dipelihara.",
+        "contextualEN": "Among those granted well-being.",
+        "transliteration": "fīman"
+      },
+      {
+        "position": 7,
+        "arabic": "عَافَيْتَ",
+        "literalBM": "Engkau telah memelihara",
+        "literalEN": "You granted well-being",
+        "contextualBM": "Perlindungan daripada Allah.",
+        "contextualEN": "Protection granted by Allah.",
+        "transliteration": "ʿāfayta",
+        "rootArabic": "ع ف و"
+      },
+      {
+        "position": 8,
+        "arabic": "وَتَوَلَّنِي",
+        "literalBM": "dan pimpinlah aku",
+        "literalEN": "and take me as Your ally",
+        "contextualBM": "Memohon pimpinan Allah.",
+        "contextualEN": "Asking for Allah's care.",
+        "transliteration": "wa tawallanī",
+        "rootArabic": "و ل ي"
+      },
+      {
+        "position": 9,
+        "arabic": "فِيمَنْ",
+        "literalBM": "di kalangan orang yang",
+        "literalEN": "among those who",
+        "contextualBM": "Bersama golongan yang dipimpin.",
+        "contextualEN": "Among those cared for.",
+        "transliteration": "fīman"
+      },
+      {
+        "position": 10,
+        "arabic": "تَوَلَّيْتَ",
+        "literalBM": "Engkau telah memimpin",
+        "literalEN": "You took as ally",
+        "contextualBM": "Pimpinan daripada Allah.",
+        "contextualEN": "Care granted by Allah.",
+        "transliteration": "tawallayta",
+        "rootArabic": "و ل ي"
+      },
+      {
+        "position": 11,
+        "arabic": "وَبَارِكْ",
+        "literalBM": "dan berkatilah",
+        "literalEN": "and bless",
+        "contextualBM": "Memohon keberkatan.",
+        "contextualEN": "Asking for blessing.",
+        "transliteration": "wa bārik",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 12,
+        "arabic": "لِي",
+        "literalBM": "bagiku",
+        "literalEN": "for me",
+        "contextualBM": "Keberkatan untuk diri sendiri.",
+        "contextualEN": "Blessing for oneself.",
+        "transliteration": "lī"
+      },
+      {
+        "position": 13,
+        "arabic": "فِيمَا",
+        "literalBM": "pada apa yang",
+        "literalEN": "in what",
+        "contextualBM": "Apa yang dikurniakan Allah.",
+        "contextualEN": "Whatever Allah has given.",
+        "transliteration": "fīmā"
+      },
+      {
+        "position": 14,
+        "arabic": "أَعْطَيْتَ",
+        "literalBM": "Engkau telah berikan",
+        "literalEN": "You have given",
+        "contextualBM": "Pemberian daripada Allah.",
+        "contextualEN": "The gift granted by Allah.",
+        "transliteration": "aʿṭayta",
+        "rootArabic": "ع ط و"
+      },
+      {
+        "position": 15,
+        "arabic": "وَقِنِي",
+        "literalBM": "dan lindungilah aku",
+        "literalEN": "and protect me",
+        "contextualBM": "Memohon perlindungan.",
+        "contextualEN": "Asking for protection.",
+        "transliteration": "wa qinī",
+        "rootArabic": "و ق ي"
+      },
+      {
+        "position": 16,
+        "arabic": "شَرَّ",
+        "literalBM": "kejahatan",
+        "literalEN": "the evil",
+        "contextualBM": "Segala keburukan.",
+        "contextualEN": "All evil.",
+        "transliteration": "sharra",
+        "rootArabic": "ش ر ر"
+      },
+      {
+        "position": 17,
+        "arabic": "مَا",
+        "literalBM": "apa yang",
+        "literalEN": "what",
+        "contextualBM": "Perkara yang ditetapkan.",
+        "contextualEN": "Whatever is decreed.",
+        "transliteration": "mā"
+      },
+      {
+        "position": 18,
+        "arabic": "قَضَيْتَ",
+        "literalBM": "Engkau telah tetapkan",
+        "literalEN": "You have decreed",
+        "contextualBM": "Ketetapan Allah.",
+        "contextualEN": "The decree of Allah.",
+        "transliteration": "qaḍayta",
+        "rootArabic": "ق ض ي"
+      },
+      {
+        "position": 19,
+        "arabic": "إِنَّكَ",
+        "literalBM": "sesungguhnya Engkau",
+        "literalEN": "indeed You",
+        "contextualBM": "Penegasan kekuasaan Allah.",
+        "contextualEN": "Affirming Allah's power.",
+        "transliteration": "innaka"
+      },
+      {
+        "position": 20,
+        "arabic": "تَقْضِي",
+        "literalBM": "Engkau menetapkan",
+        "literalEN": "You decree",
+        "contextualBM": "Allah yang menetapkan segala perkara.",
+        "contextualEN": "Allah decrees all matters.",
+        "transliteration": "taqḍī",
+        "rootArabic": "ق ض ي"
+      },
+      {
+        "position": 21,
+        "arabic": "وَلَا",
+        "literalBM": "dan tidak",
+        "literalEN": "and not",
+        "contextualBM": "Sifat ketetapan Allah.",
+        "contextualEN": "Description of Allah's decree.",
+        "transliteration": "wa lā"
+      },
+      {
+        "position": 22,
+        "arabic": "يُقْضَى",
+        "literalBM": "ditentukan",
+        "literalEN": "is decreed",
+        "contextualBM": "Tiada siapa menetapkan atas Allah.",
+        "contextualEN": "None decrees over Allah.",
+        "transliteration": "yuqḍā",
+        "rootArabic": "ق ض ي"
+      },
+      {
+        "position": 23,
+        "arabic": "عَلَيْكَ",
+        "literalBM": "ke atas Engkau",
+        "literalEN": "against You",
+        "contextualBM": "Ketetapan-Nya tidak diganggu gugat.",
+        "contextualEN": "His decree is never overruled.",
+        "transliteration": "ʿalayka"
+      },
+      {
+        "position": 24,
+        "arabic": "وَإِنَّهُ",
+        "literalBM": "dan sesungguhnya Dia",
+        "literalEN": "and indeed he",
+        "contextualBM": "Penegasan keadilan Allah.",
+        "contextualEN": "Affirming Allah's justice.",
+        "transliteration": "wa innahu"
+      },
+      {
+        "position": 25,
+        "arabic": "لَا",
+        "literalBM": "tidak",
+        "literalEN": "not",
+        "contextualBM": "Penafian kehinaan.",
+        "contextualEN": "Negation of disgrace.",
+        "transliteration": "lā"
+      },
+      {
+        "position": 26,
+        "arabic": "يَذِلُّ",
+        "literalBM": "akan hina",
+        "literalEN": "will be humbled",
+        "contextualBM": "Orang yang dibela Allah tidak hina.",
+        "contextualEN": "Whoever Allah supports is not humbled.",
+        "transliteration": "yadhillu",
+        "rootArabic": "ذ ل ل"
+      },
+      {
+        "position": 27,
+        "arabic": "مَنْ",
+        "literalBM": "orang yang",
+        "literalEN": "whoever",
+        "contextualBM": "Sesiapa yang Engkau jadikan sekutu.",
+        "contextualEN": "Whoever You take as ally.",
+        "transliteration": "man"
+      },
+      {
+        "position": 28,
+        "arabic": "وَالَيْتَ",
+        "literalBM": "Engkau telah jadikan sekutu",
+        "literalEN": "You took as ally",
+        "contextualBM": "Pimpinan Allah.",
+        "contextualEN": "Allah's patronage.",
+        "transliteration": "wālayta",
+        "rootArabic": "و ل ي"
+      },
+      {
+        "position": 29,
+        "arabic": "وَلَا",
+        "literalBM": "dan tidak",
+        "literalEN": "and not",
+        "contextualBM": "Sifat keagungan Allah.",
+        "contextualEN": "Description of Allah's majesty.",
+        "transliteration": "wa lā"
+      },
+      {
+        "position": 30,
+        "arabic": "يَعِزُّ",
+        "literalBM": "akan mulia",
+        "literalEN": "will be honoured",
+        "contextualBM": "Musuh yang dimurkai Allah tidak mulia.",
+        "contextualEN": "Whoever Allah opposes is not honoured.",
+        "transliteration": "yaʿizzu",
+        "rootArabic": "ع ز ز"
+      },
+      {
+        "position": 31,
+        "arabic": "مَنْ",
+        "literalBM": "orang yang",
+        "literalEN": "whoever",
+        "contextualBM": "Sesiapa yang Engkau musuhi.",
+        "contextualEN": "Whoever You oppose.",
+        "transliteration": "man"
+      },
+      {
+        "position": 32,
+        "arabic": "عَادَيْتَ",
+        "literalBM": "Engkau telah memusuhi",
+        "literalEN": "You opposed",
+        "contextualBM": "Permusuhan daripada Allah.",
+        "contextualEN": "Opposition from Allah.",
+        "transliteration": "ʿādayta",
+        "rootArabic": "ع د و"
+      },
+      {
+        "position": 33,
+        "arabic": "تَبَارَكْتَ",
+        "literalBM": "Maha Berkat Engkau",
+        "literalEN": "Blessed are You",
+        "contextualBM": "Pujian kepada Allah.",
+        "contextualEN": "Praise of Allah's blessedness.",
+        "transliteration": "tabārakta",
+        "rootArabic": "ب ر ك"
+      },
+      {
+        "position": 34,
+        "arabic": "رَبَّنَا",
+        "literalBM": "Tuhan kami",
+        "literalEN": "Our Lord",
+        "contextualBM": "Pengakuan rububiyyah.",
+        "contextualEN": "Acknowledging Allah as Lord.",
+        "transliteration": "Rabbanā",
+        "rootArabic": "ر ب ب"
+      },
+      {
+        "position": 35,
+        "arabic": "وَتَعَالَيْتَ",
+        "literalBM": "dan Maha Tinggi Engkau",
+        "literalEN": "and exalted are You",
+        "contextualBM": "Allah Maha Tinggi.",
+        "contextualEN": "Allah is exalted.",
+        "transliteration": "wa taʿālayta",
+        "rootArabic": "ع ل و"
+      }
+    ]
+  },
+  {
+    "id": "rec_qunut_maliki",
+    "isDefaultVariant": true,
+    "titleBM": "Qunut Subuh — Lafaz Pilihan Mazhab Maliki",
+    "titleEN": "Subuh Qunut — Maliki Preferred Formulation",
+    "khushukNoteBM": "Dalam mazhab Maliki, qunut Subuh dibaca perlahan sebelum ruku' pada rakaat kedua sebagai sunat ringan.",
+    "khushukNoteEN": "In the Maliki school, the Subuh qunut is recited quietly before ruku' in the second rak'ah as a light recommendation.",
+    "fullArabic": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنَخْشَعُ لَكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَكْفُرُكَ اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَى وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخَافُ عَذَابَكَ الْجِدَّ إِنَّ عَذَابَكَ بِالْكَافِرِينَ مُلْحِقٌ",
+    "transliteration": "Allāhumma innā nastaʿīnuka wa nastaghfiruka wa nuʾminu bika wa natawakkalu ʿalayka wa nakhshaʿu laka wa nakhlaʿu wa natruku man yakfuruk. Allāhumma iyyāka naʿbudu wa laka nuṣallī wa nasjudu wa ilayka nasʿā wa naḥfidu narjū raḥmataka wa nakhāfu ʿadhābaka-l-jidd. Inna ʿadhābaka bil-kāfirīna mulḥiq.",
+    "fullTranslationBM": "Ya Allah, kami memohon pertolongan-Mu, memohon keampunan-Mu, beriman kepada-Mu, bertawakal kepada-Mu, tunduk kepada-Mu, melepaskan diri dan meninggalkan sesiapa yang mengingkari-Mu. Ya Allah, Engkau sahaja kami sembah, kepada-Mu kami solat dan sujud, kepada-Mu kami berusaha dan melayan; kami mengharapkan rahmat-Mu dan takut akan azab-Mu yang pedih. Sesungguhnya azab-Mu pasti menimpa orang-orang kafir.",
+    "fullTranslationEN": "O Allah, we seek Your help, seek Your forgiveness, believe in You, rely upon You, humble ourselves before You, and disavow and leave whoever rejects You. O Allah, You alone we worship, to You we pray and prostrate, to You we strive and hasten. We hope for Your mercy and fear Your severe punishment. Indeed, Your punishment will surely overtake the disbelievers.",
+    "sourceCitation": "Maliki Fiqh Q&A (malikifiqhqa.com), 'What is qunut & how do I do it?' — qunut Subuh mandub sebelum ruku', rakaat kedua, dibaca perlahan; al-Dardir, al-Sharh al-Kabir (bab al-Qunut).",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut Maliki ini tidak digunakan dalam mazhab Syafi'i; mazhab Syafi'i mempunyai lafaz qunut Subuh tersendiri selepas i'tidal.",
+        "summaryEN": "This Maliki qunut wording is not used in the Shafi'i school; the Shafi'i school has its own Subuh qunut wording after i'tidal.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut ini tidak dibaca dalam solat Subuh menurut mazhab Hanafi.",
+        "summaryEN": "This qunut wording is not recited in the Subuh prayer in the Hanafi school.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "sunat_haiat",
+        "requiresTumaninah": false,
+        "summaryBM": "Qunut ringan 'Allahumma inna nasta'inuka...' dibaca perlahan sebelum ruku' pada rakaat kedua Subuh; hukumnya mandub (sunat ringan).",
+        "summaryEN": "The light qunut 'Allahumma inna nasta'inuka...' is recited quietly before ruku' in the second rak'ah of Subuh; it is mandub (a light recommendation).",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "tidak_disunatkan",
+        "requiresTumaninah": false,
+        "summaryBM": "Lafaz qunut ini tidak dibaca dalam solat Subuh menurut mazhab Hanbali.",
+        "summaryEN": "This qunut wording is not recited in the Subuh prayer in the Hanbali school.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Pembuka doa qunut Maliki.",
+        "contextualEN": "Opening of the Maliki qunut.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 2,
+        "arabic": "إِنَّا",
+        "literalBM": "sesungguhnya kami",
+        "literalEN": "indeed we",
+        "contextualBM": "Pengakuan hamba.",
+        "contextualEN": "The servants' affirmation.",
+        "transliteration": "innā"
+      },
+      {
+        "position": 3,
+        "arabic": "نَسْتَعِينُكَ",
+        "literalBM": "kami memohon pertolongan-Mu",
+        "literalEN": "we seek Your help",
+        "contextualBM": "Memohon bantuan Allah.",
+        "contextualEN": "Seeking Allah's help.",
+        "transliteration": "nastaʿīnuka",
+        "rootArabic": "ع و ن"
+      },
+      {
+        "position": 4,
+        "arabic": "وَنَسْتَغْفِرُكَ",
+        "literalBM": "dan kami memohon keampunan-Mu",
+        "literalEN": "and we seek Your forgiveness",
+        "contextualBM": "Memohon ampun.",
+        "contextualEN": "Seeking forgiveness.",
+        "transliteration": "wa nastaghfiruka",
+        "rootArabic": "غ ف ر"
+      },
+      {
+        "position": 5,
+        "arabic": "وَنُؤْمِنُ",
+        "literalBM": "dan kami beriman",
+        "literalEN": "and we believe",
+        "contextualBM": "Beriman dengan Allah.",
+        "contextualEN": "Believing in Allah.",
+        "transliteration": "wa nuʾminu",
+        "rootArabic": "أ م ن"
+      },
+      {
+        "position": 6,
+        "arabic": "بِكَ",
+        "literalBM": "kepada-Mu",
+        "literalEN": "in You",
+        "contextualBM": "Iman kepada Allah.",
+        "contextualEN": "Faith in Allah.",
+        "transliteration": "bika"
+      },
+      {
+        "position": 7,
+        "arabic": "وَنَتَوَكَّلُ",
+        "literalBM": "dan kami bertawakal",
+        "literalEN": "and we rely",
+        "contextualBM": "Menyerahkan urusan kepada Allah.",
+        "contextualEN": "Entrusting matters to Allah.",
+        "transliteration": "wa natawakkalu",
+        "rootArabic": "و ك ل"
+      },
+      {
+        "position": 8,
+        "arabic": "عَلَيْكَ",
+        "literalBM": "kepada-Mu",
+        "literalEN": "upon You",
+        "contextualBM": "Tawakal kepada Allah.",
+        "contextualEN": "Reliance upon Allah.",
+        "transliteration": "ʿalayka"
+      },
+      {
+        "position": 9,
+        "arabic": "وَنَخْشَعُ",
+        "literalBM": "dan kami tunduk",
+        "literalEN": "and we humble ourselves",
+        "contextualBM": "Kekhusyukan kepada Allah.",
+        "contextualEN": "Humility before Allah.",
+        "transliteration": "wa nakhshaʿu",
+        "rootArabic": "خ ش ع"
+      },
+      {
+        "position": 10,
+        "arabic": "لَكَ",
+        "literalBM": "kepada-Mu",
+        "literalEN": "to You",
+        "contextualBM": "Tunduk hanya kepada Allah.",
+        "contextualEN": "Humility directed to Allah.",
+        "transliteration": "laka"
+      },
+      {
+        "position": 11,
+        "arabic": "وَنَخْلَعُ",
+        "literalBM": "dan kami melepaskan diri",
+        "literalEN": "and we cast off",
+        "contextualBM": "Melepaskan diri daripada kekufuran.",
+        "contextualEN": "Disavowing disbelief.",
+        "transliteration": "wa nakhlaʿu",
+        "rootArabic": "خ ل ع"
+      },
+      {
+        "position": 12,
+        "arabic": "وَنَتْرُكُ",
+        "literalBM": "dan kami meninggalkan",
+        "literalEN": "and we leave",
+        "contextualBM": "Meninggalkan pelaku kekufuran.",
+        "contextualEN": "Leaving those who reject faith.",
+        "transliteration": "wa natruku",
+        "rootArabic": "ت ر ك"
+      },
+      {
+        "position": 13,
+        "arabic": "مَنْ",
+        "literalBM": "sesiapa yang",
+        "literalEN": "whoever",
+        "contextualBM": "Orang yang mengingkari Allah.",
+        "contextualEN": "Whoever rejects Allah.",
+        "transliteration": "man"
+      },
+      {
+        "position": 14,
+        "arabic": "يَكْفُرُكَ",
+        "literalBM": "mengingkari-Mu",
+        "literalEN": "rejects You",
+        "contextualBM": "Meninggalkan kekufuran.",
+        "contextualEN": "Abandoning rejection of faith.",
+        "transliteration": "yakfuruka",
+        "rootArabic": "ك ف ر"
+      },
+      {
+        "position": 15,
+        "arabic": "اللَّهُمَّ",
+        "literalBM": "Ya Allah",
+        "literalEN": "O Allah",
+        "contextualBM": "Seruan kedua.",
+        "contextualEN": "Second invocation.",
+        "transliteration": "Allāhumma"
+      },
+      {
+        "position": 16,
+        "arabic": "إِيَّاكَ",
+        "literalBM": "Engkau sahaja",
+        "literalEN": "You alone",
+        "contextualBM": "Khusus kepada Allah.",
+        "contextualEN": "To You alone.",
+        "transliteration": "iyyāka"
+      },
+      {
+        "position": 17,
+        "arabic": "نَعْبُدُ",
+        "literalBM": "kami menyembah",
+        "literalEN": "we worship",
+        "contextualBM": "Ibadah kepada Allah.",
+        "contextualEN": "Worship of Allah.",
+        "transliteration": "naʿbudu",
+        "rootArabic": "ع ب د"
+      },
+      {
+        "position": 18,
+        "arabic": "وَلَكَ",
+        "literalBM": "dan bagi-Mu",
+        "literalEN": "and for You",
+        "contextualBM": "Ibadah ditujukan kepada Allah.",
+        "contextualEN": "Worship directed to Allah.",
+        "transliteration": "wa laka"
+      },
+      {
+        "position": 19,
+        "arabic": "نُصَلِّي",
+        "literalBM": "kami solat",
+        "literalEN": "we pray",
+        "contextualBM": "Solat sebagai ibadah.",
+        "contextualEN": "Prayer as worship.",
+        "transliteration": "nuṣallī",
+        "rootArabic": "ص ل و"
+      },
+      {
+        "position": 20,
+        "arabic": "وَنَسْجُدُ",
+        "literalBM": "dan kami sujud",
+        "literalEN": "and we prostrate",
+        "contextualBM": "Sujud kepada Allah.",
+        "contextualEN": "Prostration to Allah.",
+        "transliteration": "wa nasjudu",
+        "rootArabic": "س ج د"
+      },
+      {
+        "position": 21,
+        "arabic": "وَإِلَيْكَ",
+        "literalBM": "dan kepada-Mu",
+        "literalEN": "and to You",
+        "contextualBM": "Segala usaha ditujukan kepada Allah.",
+        "contextualEN": "All effort directed to Allah.",
+        "transliteration": "wa ilayka"
+      },
+      {
+        "position": 22,
+        "arabic": "نَسْعَى",
+        "literalBM": "kami berusaha",
+        "literalEN": "we strive",
+        "contextualBM": "Berusaha dalam ketaatan.",
+        "contextualEN": "Striving in obedience.",
+        "transliteration": "nasʿā",
+        "rootArabic": "س ع ي"
+      },
+      {
+        "position": 23,
+        "arabic": "وَنَحْفِدُ",
+        "literalBM": "dan kami melayan",
+        "literalEN": "and we hasten to serve",
+        "contextualBM": "Bersegera melaksanakan ibadah.",
+        "contextualEN": "Hastening in worship.",
+        "transliteration": "wa naḥfidu",
+        "rootArabic": "ح ف د"
+      },
+      {
+        "position": 24,
+        "arabic": "نَرْجُو",
+        "literalBM": "kami mengharapkan",
+        "literalEN": "we hope for",
+        "contextualBM": "Pengharapan rahmat Allah.",
+        "contextualEN": "Hoping for Allah's mercy.",
+        "transliteration": "narjū",
+        "rootArabic": "ر ج و"
+      },
+      {
+        "position": 25,
+        "arabic": "رَحْمَتَكَ",
+        "literalBM": "rahmat-Mu",
+        "literalEN": "Your mercy",
+        "contextualBM": "Rahmat Allah.",
+        "contextualEN": "Allah's mercy.",
+        "transliteration": "raḥmataka",
+        "rootArabic": "ر ح م"
+      },
+      {
+        "position": 26,
+        "arabic": "وَنَخَافُ",
+        "literalBM": "dan kami takut",
+        "literalEN": "and we fear",
+        "contextualBM": "Rasa takut kepada Allah.",
+        "contextualEN": "Fear of Allah.",
+        "transliteration": "wa nakhāfu",
+        "rootArabic": "خ و ف"
+      },
+      {
+        "position": 27,
+        "arabic": "عَذَابَكَ",
+        "literalBM": "azab-Mu",
+        "literalEN": "Your punishment",
+        "contextualBM": "Azab Allah.",
+        "contextualEN": "Allah's punishment.",
+        "transliteration": "ʿadhābaka",
+        "rootArabic": "ع ذ ب"
+      },
+      {
+        "position": 28,
+        "arabic": "الْجِدَّ",
+        "literalBM": "yang pedih",
+        "literalEN": "the severe",
+        "contextualBM": "Azab yang berat.",
+        "contextualEN": "The severe punishment.",
+        "transliteration": "l-jidda",
+        "rootArabic": "ج د د"
+      },
+      {
+        "position": 29,
+        "arabic": "إِنَّ",
+        "literalBM": "sesungguhnya",
+        "literalEN": "indeed",
+        "contextualBM": "Penegasan.",
+        "contextualEN": "Emphasis.",
+        "transliteration": "inna"
+      },
+      {
+        "position": 30,
+        "arabic": "عَذَابَكَ",
+        "literalBM": "azab-Mu",
+        "literalEN": "Your punishment",
+        "contextualBM": "Azab Allah.",
+        "contextualEN": "Allah's punishment.",
+        "transliteration": "ʿadhābaka",
+        "rootArabic": "ع ذ ب"
+      },
+      {
+        "position": 31,
+        "arabic": "بِالْكَافِرِينَ",
+        "literalBM": "atas orang-orang kafir",
+        "literalEN": "upon the disbelievers",
+        "contextualBM": "Azab menimpa orang kafir.",
+        "contextualEN": "Punishment upon the disbelievers.",
+        "transliteration": "bil-kāfirīna",
+        "rootArabic": "ك ف ر"
+      },
+      {
+        "position": 32,
+        "arabic": "مُلْحِقٌ",
+        "literalBM": "pasti menimpa",
+        "literalEN": "will surely follow",
+        "contextualBM": "Kepastian azab Allah.",
+        "contextualEN": "The certainty of Allah's punishment.",
+        "transliteration": "mulḥiqun",
+        "rootArabic": "ل ح ق"
+      }
+    ]
+  },
+  {
+    "id": "rec_salam",
+    "isDefaultVariant": true,
+    "titleBM": "Salam Penutup Solat",
+    "titleEN": "Closing Salam of Prayer",
+    "khushukNoteBM": "Salam menutup solat sambil mendoakan kesejahteraan untuk mereka di kiri dan kanan.",
+    "khushukNoteEN": "The closing salam ends the prayer while extending peace to those on one's right and left.",
+    "fullArabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+    "transliteration": "As-salāmu ʿalaykum wa raḥmatullāh",
+    "fullTranslationBM": "Kesejahteraan dan rahmat Allah ke atas kamu.",
+    "fullTranslationEN": "May peace and the mercy of Allah be upon you.",
+    "sourceCitation": "Sunan an-Nasa'i 1325 — lafaz salam ke kanan dan kiri riwayat Ibnu Mas'ud r.a.; Sahih Muslim 582.",
+    "verificationStatus": "draft",
+    "rulesByMazhab": {
+      "syafii": {
+        "mazhabId": "syafii",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama 'Assalamu 'alaikum warahmatullah' adalah rukun qauli terakhir; memadai dengan 'Assalamu 'alaikum' dan menyempurnakannya adalah sunat.",
+        "summaryEN": "The first salam 'Assalamu 'alaikum warahmatullah' is the final verbal pillar; 'Assalamu 'alaikum' suffices and the fuller form is sunnah.",
+        "sourceCitation": "Matan Abi Syuja' (al-Ghayah wa al-Taqrib); al-Fiqh al-Manhaji (Mazhab Syafi'i) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanafi": {
+        "mazhabId": "hanafi",
+        "classification": "wajib",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam 'Assalamu 'alaikum' adalah wajib untuk keluar dari solat; menambah 'warahmatullah' adalah sunat menurut pandangan yang mu'tamad.",
+        "summaryEN": "The salam 'Assalamu 'alaikum' is wajib to exit the prayer; adding 'warahmatullah' is sunnah according to the relied view.",
+        "sourceCitation": "Nur al-Idah / Maraqi al-Falah; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanafi) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "maliki": {
+        "mazhabId": "maliki",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama adalah rukun qauli terakhir solat.",
+        "summaryEN": "The first salam is the final verbal pillar of the prayer.",
+        "sourceCitation": "Mukhtasar Khalil / al-Sharh al-Kabir; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Maliki) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      },
+      "hanbali": {
+        "mazhabId": "hanbali",
+        "classification": "rukun_qauli",
+        "requiresTumaninah": false,
+        "summaryBM": "Salam pertama adalah rukun qauli terakhir; salam kedua adalah sunat.",
+        "summaryEN": "The first salam is the final verbal pillar; the second salam is sunnah.",
+        "sourceCitation": "Zad al-Mustaqni' / al-Rawd al-Murbi'; al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah (Hanbali) — bab Sifat al-Salat",
+        "verificationStatus": "draft"
+      }
+    },
+    "tokens": [
+      {
+        "position": 1,
+        "arabic": "السَّلَامُ",
+        "literalBM": "Kesejahteraan",
+        "literalEN": "Peace",
+        "contextualBM": "Salam penutup solat.",
+        "contextualEN": "The closing salutation of prayer.",
+        "transliteration": "s-salāmu",
+        "rootArabic": "س ل م"
+      },
+      {
+        "position": 2,
+        "arabic": "عَلَيْكُمْ",
+        "literalBM": "ke atas kamu",
+        "literalEN": "upon you",
+        "contextualBM": "Kesejahteraan untuk semua.",
+        "contextualEN": "Peace upon all.",
+        "transliteration": "ʿalaykum"
+      },
+      {
+        "position": 3,
+        "arabic": "وَرَحْمَةُ",
+        "literalBM": "dan rahmat",
+        "literalEN": "and mercy",
+        "contextualBM": "Rahmat Allah.",
+        "contextualEN": "Mercy of Allah.",
+        "transliteration": "wa raḥmatu",
+        "rootArabic": "ر ح م"
+      },
+      {
+        "position": 4,
+        "arabic": "اللَّهِ",
+        "literalBM": "Allah",
+        "literalEN": "Allah",
+        "contextualBM": "Rahmat daripada Allah.",
+        "contextualEN": "Mercy from Allah.",
+        "transliteration": "llāhi",
+        "rootArabic": "أ ل ه"
+      }
+    ]
+  }
+]

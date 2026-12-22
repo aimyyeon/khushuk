@@ -43,7 +43,13 @@ export interface GenerateQuizOptions {
   seed?: number;
 }
 
-export function toFiqhBucket(classification: FiqhClassification): FiqhBucket {
+/**
+ * Maps a ruling to one of the three quiz sorting buckets.
+ * Returns null for classifications that do not fit the Rukun / Sunat Ab'ad / Sunat Hai'at
+ * scheme (a mazhab condition of validity or a neutral "not prescribed" ruling); such
+ * records are omitted from fiqh sorting questions.
+ */
+export function toFiqhBucket(classification: FiqhClassification): FiqhBucket | null {
   if (
     classification === 'rukun_qalbi' ||
     classification === 'rukun_qauli' ||
@@ -55,7 +61,10 @@ export function toFiqhBucket(classification: FiqhClassification): FiqhBucket {
   if (classification === 'sunat_abad') {
     return 'sunat_abad';
   }
-  return 'sunat_haiat';
+  if (classification === 'sunat_haiat') {
+    return 'sunat_haiat';
+  }
+  return null;
 }
 
 function createSeededRng(seed: number): () => number {
@@ -210,6 +219,9 @@ function buildFiqhSortQuestions(
     }
     const rule = resolved.rule;
     const bucket = toFiqhBucket(rule.classification);
+    if (bucket === null) {
+      continue;
+    }
     const itemId = `fiqh:${activeMazhab}:step:${step.id}`;
     questions.push({
       id: `q_${itemId}`,
@@ -233,6 +245,9 @@ function buildFiqhSortQuestions(
     }
     const rule = resolved.rule;
     const bucket = toFiqhBucket(rule.classification);
+    if (bucket === null) {
+      continue;
+    }
     const itemId = `fiqh:${activeMazhab}:rec:${rec.id}`;
     questions.push({
       id: `q_${itemId}`,

@@ -4,7 +4,7 @@
 ![Live Demo](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0F766E?logo=githubpages&logoColor=white)
 ![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
 ![Multi-Mazhab](https://img.shields.io/badge/Mazhab-Syafi'i%20%7C%20Hanafi%20%7C%20Maliki%20%7C%20Hanbali-059669)
-![Zero AI Religious Content](https://img.shields.io/badge/Policy-Zero%20AI%20Religious%20Content-DC2626)
+![Sourced & Cited Religious Content](https://img.shields.io/badge/Policy-Sourced%20%7C%20Cited%20%7C%20Scholar--Reviewed-0F766E)
 
 > **Live App:** [https://aimyyeon.github.io/khushuk/](https://aimyyeon.github.io/khushuk/)  
 > **Offline-capable pre-prayer trainer & active-recall engine** for learning word-by-word solat meanings alongside source-verified fiqh rulings (*Rukun* vs. *Sunat Ab'ad* vs. *Sunat Hai'at*) across all four Sunni mazhabs. Designed strictly for **pre-prayer study**, never live in-prayer viewing.
@@ -57,21 +57,21 @@ A worshipper cannot and must not interact with or view a screen while performing
 
 # **2\. Theological Integrity & Source Governance**
 
-## **Zero AI-Generated Religious Content Policy**
+## **Sourced, Cited & Scholar-Reviewed Religious Content Policy**
 
-Autonomous coding agents (including OpenCode agents) are **strictly forbidden** from generating, inferring, transliterating, paraphrasing, or auto-completing any Arabic religious text, diacritical marks (*harakat*), vernacular translations, or jurisprudential classifications. All religious content must originate from manually curated, peer-reviewed, and version-controlled JSON datasets.
+Religious content — Quranic Arabic text, diacritical marks (*harakat*), transliteration, vernacular translations (BM/EN), dhikr/hadith wording, and jurisprudential classifications — **must be traced to named, verifiable primary sources** and recorded in a non-empty `sourceCitation` on every record. Agents must never supply religious content from model memory alone or invent citations; where a claim cannot be sourced, it is omitted and flagged for review. Extraction should be reproducible (API queries, hadith pages, named kitab/bab references). New or AI-assisted entries remain `verificationStatus: "draft"` until accredited *asatizah* sign off; `verifiedBy`/`verifiedDate` are never fabricated or self-assigned.
 
 ## **No AI-Generated Audio (TTS) Policy**
 
 AI text-to-speech (TTS) engines are **strictly prohibited** for Arabic prayer recitations. Synthetic voices consistently distort *makhraj* (precise articulation points) and violate essential *tajwid* rules. Only verified human audio recordings (or licensed/verified canonical reciters for Surah Al-Fatihah and auxiliary surahs) are permitted in the application runtime.
 
-## **Primary Trusted Sources (Phase 1 — Mazhab Syafi'i)**
+## **Primary Trusted Sources (Populated Across All Four Mazhabs)**
 
-* *Al-Fiqh al-Manhaji 'ala Mazhab al-Imam al-Syafi'i* (Dr. Mustafa al-Khin, Dr. Mustafa al-Bugha, Ali al-Syarbaji).  
-* *Safinatun Najah* (Salim bin Sumair al-Hadhrami) and *Matan Abi Syuja'* (Al-Qadi Abu Syuja').  
-* Malaysian National Guidelines: [JAKIM E-Solat](https://www.e-solat.gov.my/index.php?siteId=25&pageId=22) Portal and official JAKIM *Panduan Solat Fardu dan Sunat* publications.  
-* Pejabat Mufti Wilayah Persekutuan: *Irsyad al-Fatwa* and *Al-Kafi li al-Fatawi* canonical records for contemporary local applications.  
-* Quranic Word-by-Word Corpus: Pre-indexed lexical data from verified repositories (e.g., Quran.com verified datasets) for Surah Al-Fatihah and auxiliary surahs.
+* **Quran:** *Surah al-Fatihah* 1:1–7 via [Quran.com API v4](https://api.quran.com/api/v4) — Uthmani text, transliteration, Saheeh International (EN, translation ID 20) and Abdullah Muhammad Basmeih (BM, translation ID 39); audio by Mishary Rashid Alafasy via `cdn.islamic.network` (128 kbps).  
+* **Hadith & dhikr wording:** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, and Sunan Ibn Majah — specific hadith numbers recorded per entry and checked against [Sunnah.com](https://sunnah.com/).  
+* **Fiqh (Syafi'i):** *Al-Fiqh al-Manhaji 'ala Mazhab al-Imam al-Syafi'i* (Dr. Mustafa al-Khin, Dr. Mustafa al-Bugha, Ali al-Syarbaji), *Matan Abi Syuja'* / *al-Ghayah wa al-Taqrib*, and *Safinatun Najah* (Salim bin Sumair al-Hadhrami).  
+* **Fiqh (Hanafi, Maliki, Hanbali):** *Nur al-Idah* / *Maraqi al-Falah* (Hanafi); *Mukhtasar Khalil* / *al-Sharh al-Kabir* and [malikifiqhqa.com](https://malikifiqhqa.com/) for the Maliki Subuh qunut wording/position; *Zad al-Mustaqni'* / *al-Rawd al-Murbi'* (Hanbali); cross-mazhab comparison from *al-Jaziri, al-Fiqh 'ala al-Madhahib al-Arba'ah*.  
+* **Malaysian context:** JAKIM E-Solat guidance and Pejabat Mufti Wilayah Persekutuan (*Irsyad al-Fatwa*, *Al-Kafi li al-Fatawi*) remain the reference frame for local Syafi'i practice.
 
 ## **Verification Lifecycle**
 
@@ -257,13 +257,13 @@ To guarantee theological integrity and deterministic software delivery, developm
 Located at the root of the workspace and automatically loaded into every OpenCode session, setting immutable baseline constraints:
 
 * Enforce TypeScript strictness without exception (`noImplicitAny`, `strictNullChecks`).  
-* Never generate, infer, or edit files in `src/data/` via AI logic. All theological entries must be statically curated and imported manually.  
+* Never supply religious content in `src/data/` from model memory alone; every entry must trace to a cited primary source and stay `draft` until *asatizah* sign-off.  
 * Force RTL isolation: Any element rendering Arabic text must feature `dir="rtl"` and use localized font variables to prevent harakat misalignment.  
 * Keep external runtime dependencies minimal; avoid unnecessary state libraries when React Context or IndexedDB suffices.
 
 ## **Hard Permission Enforcement: `opencode.jsonc`**
 
-OpenCode provides native workspace permissions to strictly enforce safety boundaries. We enforce `"deny"` on `src/data/**/*.json` to physically prevent autonomous agent hallucination or unauthorized mutations of religious datasets, while loading specialized instructions from `docs/rules/`:
+OpenCode provides native workspace permissions while loading specialized instructions from `docs/rules/`. Data integrity is enforced through the citation/schema validators, the `draft -> peer_reviewed -> verified_by_asatizah` lifecycle, and the production sign-off gate rather than by blocking edits to `src/data/**/*.json`:
 
 ```json
 {
@@ -274,7 +274,6 @@ OpenCode provides native workspace permissions to strictly enforce safety bounda
   ],
   "permissions": {
     "edit": {
-      "src/data/**/*.json": "deny",
       "*": "allow"
     },
     "terminal": {
@@ -320,7 +319,7 @@ npm run build
 
 | Identified Risk | Severity | Mitigation Strategy |
 | :---- | :---- | :---- |
-| **Theological Inaccuracy / Hallucination** | Critical | Strict No-AI-Content generation policy. Hard runtime validation schemas requiring `sourceCitation`. Final gate requires manual sign-off from accredited *asatizah* before merging. |
+| **Theological Inaccuracy / Hallucination** | Critical | Sourced, cited & scholar-reviewed content policy: every record carries a non-empty `sourceCitation`, untraceable claims are omitted, and final promotion to `verified_by_asatizah` requires manual sign-off from accredited *asatizah* before merging. |
 | **Premature 3D Scope Creep** | High | Structural Phase Gate. Three.js / WebGL build chains are strictly excluded from Phase 1 and 2 codebases. Mannequin assets restricted to Phase 3\. |
 | **Passive Memorization Failure** | Medium | Elevate the 2-Minute Active Recall Quiz directly on the primary landing viewport. Implement spaced-repetition logic rather than static reading lists. |
 | **Broken Diacritic / Harakat Typography** | Medium | Package pre-tested WOFF2 Arabic fonts directly in-tree; establish visual regression test baselines checking harakat rendering across Android and iOS viewports. **Audio Recording & Slicing Bottleneck** High Adopt phrase/sentence-level verified human audio for MVP; utilize Quran.com verified recitations for Al-Fatihah; strictly forbid AI TTS; defer word-level millisecond timestamp slicing to Phase 2.5/3. **Asatizah Review Friction** High Automate printable tabular exports via `npm run export:review` (generating Markdown, CSV, and Google Docs formats) rather than expecting scholars to audit JSON files or Git diffs. **Rumi Transliteration Mispronunciation** Medium Keep Latin transliteration opt-in (disabled by default) with an explicit notice that Latin letters fail to convey Arabic *makhraj* and *tajwid*; encourage reliance on Arabic script paired with authentic human audio.  |

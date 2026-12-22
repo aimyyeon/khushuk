@@ -15,6 +15,23 @@ describe('Active Recall Quiz Engine', () => {
     expect(toFiqhBucket('wajib')).toBe('rukun');
     expect(toFiqhBucket('sunat_abad')).toBe('sunat_abad');
     expect(toFiqhBucket('sunat_haiat')).toBe('sunat_haiat');
+    expect(toFiqhBucket('syarat')).toBeNull();
+    expect(toFiqhBucket('tidak_disunatkan')).toBeNull();
+  });
+
+  it('omits steps and recitations whose ruling has no rukun/sunat bucket', () => {
+    const dataset = createSyntheticDataset();
+    dataset.steps[0]!.rulesByMazhab.syafii!.classification = 'syarat';
+    dataset.recitations[0]!.rulesByMazhab.syafii!.classification = 'tidak_disunatkan';
+
+    const questions = generateActiveRecallQuiz(dataset, {
+      module: 'fiqh_sort',
+      language: 'en',
+      seed: 1,
+    });
+    expect(questions).toHaveLength(2);
+    expect(questions.some((q) => q.itemId.includes('sample_step_two'))).toBe(false);
+    expect(questions.some((q) => q.itemId.includes('sample_recitation_primary'))).toBe(false);
   });
 
   it('generates Module A (word_meaning), Module B (fill_blank), Module C (fiqh_sort), and mixed quizzes in BM & EN', () => {

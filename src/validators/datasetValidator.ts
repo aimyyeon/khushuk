@@ -266,7 +266,7 @@ export function validateRawDataset(
       scope: 'verification_gate',
       path: '(dataset)',
       message:
-        'Dataset stores are currently empty. Populate manually curated, source-verified records in src/data/ per Zero AI-Generated Religious Content Policy.',
+        'Dataset stores are currently empty. Populate sourced, cited draft records in src/data/ and keep them as drafts until asatizah sign-off.',
     });
   }
 
