@@ -2,22 +2,26 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const basePath = process.env.VITE_BASE_PATH ?? '/';
+
 export default defineConfig({
+  base: basePath,
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/khushuk-icon.svg'],
+      includeAssets: ['favicon.svg', 'offline.html', 'icons/khushuk-icon.svg'],
       manifest: {
         name: 'Khushuk — Interactive Solat Meaning & Fiqh Companion',
         short_name: 'Khushuk',
         description:
-          'Offline-capable pre-prayer trainer and active-recall companion for Mazhab Syafi\'i solat comprehension.',
+          "Offline-capable pre-prayer trainer and active-recall companion for Mazhab Syafi'i solat comprehension.",
         theme_color: '#0F766E',
         background_color: '#F8FAFC',
         display: 'standalone',
         orientation: 'portrait-primary',
-        start_url: '/',
+        start_url: basePath,
+        scope: basePath,
         icons: [
           {
             src: 'icons/khushuk-icon.svg',
@@ -45,6 +49,21 @@ export default defineConfig({
               },
             },
           },
+          {
+            // Lazy-cache Phase 3 optional GLB mannequin assets on demand
+            urlPattern: /\.glb$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'khushuk-3d-assets-v1',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
         ],
       },
     }),
@@ -52,5 +71,21 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three') || id.includes('@react-three')) {
+            return 'vendor-3d';
+          }
+          if (id.includes('node_modules/react')) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/dexie') || id.includes('node_modules/zod')) {
+            return 'vendor-data';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

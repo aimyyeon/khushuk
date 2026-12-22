@@ -1,3 +1,40 @@
+# Khushuk — Interactive Solat Meaning & Fiqh Companion
+
+![CI & Deploy](https://github.com/aimyyeon/khushuk/actions/workflows/ci-deploy.yml/badge.svg)
+![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
+![PWA Offline-Ready](https://img.shields.io/badge/PWA-Offline--Ready-0F766E?logo=pwa&logoColor=white)
+![Mazhab Syafi'i](https://img.shields.io/badge/Mazhab-Syafi'i-059669)
+![Zero AI Religious Content](https://img.shields.io/badge/Policy-Zero%20AI%20Religious%20Content-DC2626)
+
+> **Offline-capable pre-prayer trainer & active-recall engine** for learning word-by-word solat meanings alongside source-verified Mazhab Syafi'i fiqh rulings (*Rukun* vs. *Sunat Ab'ad* vs. *Sunat Hai'at*). Designed strictly for **pre-prayer study**, never live in-prayer viewing.
+
+## Quick Start
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+## Key Scripts & Verification Pipeline
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start local Vite development server |
+| `npm run validate:data` | Validate `src/data/*.json` against Phase 1 Zod schemas & cross-references |
+| `npm run validate:data:prod` | Strict production gate (`verified_by_asatizah` required on all records) |
+| `npm run export:review` | Export printable Markdown, UTF-8 BOM CSV & Google Docs HTML for *asatizah* review |
+| `python3 tools/audit_dataset.py` | Python lexical, Unicode NFC & *harakat* density audit utility |
+| `npm run test:coverage` | Run Vitest + React Testing Library suite with >=95% coverage thresholds |
+| `npm run build` | Strict TypeScript typecheck + Vite PWA production bundle |
+| `./scripts/verify-all.sh` | Run the complete local & CI verification pipeline end-to-end |
+
+## Deployment (GitHub Pages)
+
+Automated CI verification and GitHub Pages deployment are configured in [`.github/workflows/ci-deploy.yml`](.github/workflows/ci-deploy.yml). Every push to `main` validates schemas, runs the Python *harakat* audit, passes coverage gates, builds the PWA with `VITE_BASE_PATH=/khushuk/`, and publishes `./dist` to GitHub Pages.
+
+---
+
 # **Product Requirements Document (PRD): Khushuk — Interactive Solat Meaning & Fiqh Companion**
 
 System-Level Architectural & Product Specification \| Target Engine: OpenCode
