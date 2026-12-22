@@ -1,0 +1,32 @@
+{
+  "name": "khushuk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Khushuk — Interactive Solat Meaning & Fiqh Companion (Phase 1: Data Architecture & Verification)",
+  "type": "module",
+  "scripts": {
+    "validate:data": "tsx scripts/validate-data.ts",
+    "validate:data:prod": "tsx scripts/validate-data.ts --production",
+    "export:review": "tsx scripts/export-review.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "verify": "npm run validate:data && npm test && npm run build"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

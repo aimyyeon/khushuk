@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "docs/rules/ui-arabic.md",
+    "docs/rules/data-integrity.md"
+  ],
+  "permissions": {
+    "edit": {
+      "src/data/**/*.json": "deny",
+      "*": "allow"
+    },
+    "terminal": {
+      "*": "allow"
+    }
+  }
+}
