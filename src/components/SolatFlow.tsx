@@ -520,11 +520,58 @@ export function SolatFlow({
             </div>
           )}
 
-          {/* Zone 3: Focused Study Area (Recitation first on mobile, side-by-side on desktop) */}
+          {/* Zone 3: Focused Study Area (Line-by-Line Reading primary, Companion Posture beside/below) */}
           <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-start">
             <div
-              className={`space-y-2.5 lg:sticky lg:top-24 lg:order-1 lg:col-span-5 ${
-                groupedRecitations.length > 0 ? 'order-2' : 'order-1'
+              className={`space-y-4 ${
+                groupedRecitations.length > 0
+                  ? 'order-1 lg:order-1 lg:col-span-7'
+                  : 'order-2 lg:order-2 lg:col-span-5'
+              }`}
+            >
+              {groupedRecitations.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 sm:p-6">
+                  {language === 'bm'
+                    ? 'Langkah ini tidak mempunyai bacaan lisan khusus.'
+                    : 'This step has no specific verbal recitation attached.'}
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      {language === 'bm'
+                        ? 'Bacaan & Maksud Baris demi Baris'
+                        : 'Line-by-Line Recitation & Meaning'}
+                    </span>
+                    {groupedRecitations.length > 1 && (
+                      <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[0.6875rem] font-bold text-teal-800 ring-1 ring-teal-200">
+                        {groupedRecitations.length}{' '}
+                        {language === 'bm' ? 'bahagian' : 'parts'}
+                      </span>
+                    )}
+                  </div>
+                  {groupedRecitations.map(({ groupKey, variants }) => (
+                    <WordExplorer
+                      key={`${currentEntry.step.id}-${groupKey}`}
+                      variants={variants}
+                      language={language}
+                      activeMazhab={activeMazhab}
+                      activePrayerId={selectedPrayer.id}
+                      showTransliteration={showTransliteration}
+                      isBookmarked={(recId) => isBookmarked('recitation', recId)}
+                      onToggleBookmark={(recId) => onToggleBookmark('recitation', recId)}
+                      onInspectRule={onInspectRule}
+                    />
+                  ))}
+                </>
+              )}
+            </div>
+
+            <div
+              className={`space-y-2.5 lg:sticky lg:top-24 ${
+                groupedRecitations.length > 0
+                  ? 'order-2 lg:order-2 lg:col-span-5'
+                  : 'order-1 lg:order-1 lg:col-span-7'
               }`}
             >
               {currentEntry.step.postureDiagram2D === 'tertib' ? (
@@ -618,34 +665,6 @@ export function SolatFlow({
                     </Suspense>
                   )}
                 </div>
-              )}
-            </div>
-
-            <div
-              className={`space-y-4 lg:order-2 lg:col-span-7 ${
-                groupedRecitations.length > 0 ? 'order-1' : 'order-2'
-              }`}
-            >
-              {groupedRecitations.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 sm:p-6">
-                  {language === 'bm'
-                    ? 'Langkah ini tidak mempunyai bacaan lisan khusus.'
-                    : 'This step has no specific verbal recitation attached.'}
-                </div>
-              ) : (
-                groupedRecitations.map(({ groupKey, variants }) => (
-                  <WordExplorer
-                    key={`${currentEntry.step.id}-${groupKey}`}
-                    variants={variants}
-                    language={language}
-                    activeMazhab={activeMazhab}
-                    activePrayerId={selectedPrayer.id}
-                    showTransliteration={showTransliteration}
-                    isBookmarked={(recId) => isBookmarked('recitation', recId)}
-                    onToggleBookmark={(recId) => onToggleBookmark('recitation', recId)}
-                    onInspectRule={onInspectRule}
-                  />
-                ))
               )}
             </div>
           </div>

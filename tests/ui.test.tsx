@@ -62,9 +62,17 @@ describe('Phase 2 MVP Web App UI', () => {
 
     render(<App db={db} initialBundle={previewBundle} />);
 
-    // Switch to English & open Solat Walkthrough
+    // App opens directly on Solat Walkthrough; switch to English
     await user.click(screen.getByRole('button', { name: /Toggle language/i }));
-    await user.click(await screen.findByRole('button', { name: /Solat Walkthrough/i }));
+    const flowTab = await screen.findByRole('button', { name: /Solat Walkthrough/i });
+    expect(flowTab).toHaveAttribute('aria-current', 'page');
+
+    // Line-by-Line reading mode is active by default and can switch to Word-by-Word
+    expect(screen.getByTestId('line-by-line-reader')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Word by Word/i }));
+    expect(screen.getByTestId('word-by-word-grid')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Line by Line/i }));
+    expect(screen.getByTestId('line-by-line-reader')).toBeInTheDocument();
 
     // Verify RTL Arabic container exists
     const arabicStep = screen.getByText('[قيام]');
@@ -112,7 +120,11 @@ describe('Phase 2 MVP Web App UI', () => {
 
     render(<App db={db} initialBundle={previewBundle} />);
 
-    // Launch Module C (Fiqh Sorting) from the primary landing viewport
+    // Navigate to More -> Active Recall Quiz (moved to secondary tools)
+    await user.click(screen.getByRole('button', { name: /^Lagi$/i }));
+    expect(screen.getByTestId('more-tools-panel')).toBeInTheDocument();
+
+    // Launch Module C (Fiqh Sorting)
     await user.click(screen.getByRole('button', { name: /Modul C: Pengelasan Fiqh/i }));
     expect(screen.getByText(/Soalan 1 \//i)).toBeInTheDocument();
 
@@ -132,8 +144,7 @@ describe('Phase 2 MVP Web App UI', () => {
 
     render(<App db={db} initialBundle={previewBundle} />);
 
-    // Open Solat Walkthrough and jump to Sujud (step index 2)
-    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
+    // App starts directly on Solat Walkthrough; advance to Sujud (step index 2)
     await user.click(screen.getByRole('button', { name: /Seterusnya/i }));
     await user.click(screen.getByRole('button', { name: /Seterusnya/i }));
 
@@ -161,8 +172,7 @@ describe('Phase 2 MVP Web App UI', () => {
 
     render(<App db={db} initialBundle={previewBundle} />);
 
-    // Open Solat Flow: under Syafi'i, preview Fardhu has 8 steps (includes conditional Qunut)
-    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
+    // App starts directly on Solat Flow: under Syafi'i, preview Fardhu has 8 steps (includes conditional Qunut)
     expect(screen.getByText(/Langkah 1 \/ 8/i)).toBeInTheDocument();
 
     // Switch Global Mazhab to Hanafi -> dynamic rewrite omits Qunut (now 7 steps)
@@ -173,8 +183,9 @@ describe('Phase 2 MVP Web App UI', () => {
     await user.click(screen.getByRole('button', { name: /Solat Sunat/i }));
     expect(screen.getByText(/Modul Solat Sunat 2 Rakaat/i)).toBeInTheDocument();
 
-    // Open Mazhab Matrix tab and verify all 4 mazhab columns
-    await user.click(screen.getByRole('button', { name: /Matriks Mazhab/i }));
+    // Open More -> Mazhab Matrix tab and verify all 4 mazhab columns
+    await user.click(screen.getByRole('button', { name: /^Lagi$/i }));
+    await user.click(screen.getByRole('tab', { name: /Matriks Mazhab/i }));
     expect(screen.getByText(/Matriks Perbandingan Empat Mazhab/i)).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: /Maliki/i })).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: /Hanbali/i })).toBeInTheDocument();
@@ -257,11 +268,8 @@ describe('Phase 2 MVP Web App UI', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('region', { name: /Kawalan saiz teks/i })).not.toBeInTheDocument();
 
-    // Navigate across every other page and verify the button remains present & active
-    await user.click(screen.getByRole('button', { name: /^Aliran Solat$/i }));
-    expect(getSizeButton()).toHaveTextContent('115%');
-
-    await user.click(screen.getByRole('button', { name: /Matriks Mazhab/i }));
+    // Navigate across every other page (Bookmarks and More) and verify the button remains present & active
+    await user.click(screen.getByRole('button', { name: /^Lagi$/i }));
     expect(getSizeButton()).toHaveTextContent('115%');
 
     await user.click(screen.getByRole('button', { name: /Tanda Buku/i }));
@@ -300,8 +308,8 @@ describe('Phase 2 MVP Web App UI', () => {
       await user.click(langButton);
       expect(langButton).toHaveTextContent('BM');
 
-      // Open Solat Walkthrough
-      await user.click(await screen.findByRole('button', { name: /Solat Walkthrough/i }));
+      // Already on Solat Walkthrough as default home page
+      await screen.findByRole('button', { name: /Solat Walkthrough/i });
       scrollToSpy.mockClear();
 
       // Press Next Step -> advances step and scrolls back to top

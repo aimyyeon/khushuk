@@ -7,6 +7,7 @@ import {
   Compass,
   Eye,
   Languages,
+  LayoutGrid,
   Scale,
   ShieldCheck,
   Upload,
@@ -47,7 +48,8 @@ import { MazhabMatrix } from './components/MazhabMatrix.js';
 import { SolatFlow } from './components/SolatFlow.js';
 import { TextSizeButton, TextSizePanel } from './components/TextSizeControl.js';
 
-type ActiveTab = 'recall' | 'flow' | 'matrix' | 'bookmarks';
+type ActiveTab = 'flow' | 'bookmarks' | 'more';
+type MoreToolTab = 'recall' | 'matrix';
 
 export interface AppProps {
   db?: KhushukDatabase;
@@ -68,7 +70,8 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
 
   const [bundle, setBundle] = useState<DatasetLoadBundle>(staticBundle);
   const [importError, setImportError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('recall');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('flow');
+  const [moreTool, setMoreTool] = useState<MoreToolTab>('recall');
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_USER_SETTINGS);
   const [bookmarks, setBookmarks] = useState<BookmarkRecord[]>([]);
   const [retentionItems, setRetentionItems] = useState<RetentionItemRecord[]>([]);
@@ -303,8 +306,8 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
                 </div>
                 <p className="truncate text-[0.6875rem] text-slate-500">
                   {lang === 'bm'
-                    ? 'Latihan Pra-Solat Luar Talian • Bukan untuk dilihat semasa solat'
-                    : 'Offline Pre-Prayer Trainer • Never for live in-prayer viewing'}
+                    ? 'Panduan Solat & Maksud Baris demi Baris • Latihan Pra-Solat'
+                    : 'Solat Walkthrough & Line-by-Line Meaning • Pre-Prayer Guide'}
                 </p>
               </div>
             </div>
@@ -385,27 +388,12 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
         </div>
       </header>
 
-      {/* Responsive Navigation: Fixed Bottom Tab Bar on Phone (<md), Top Tab Strip on Desktop (md+) */}
+      {/* Responsive Navigation: Focused 3-Tab Bar (Solat Walkthrough First, Secondary Tools in More) */}
       <nav
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md md:static md:inset-auto md:z-auto md:border-b md:border-t-0 md:bg-white md:px-0 md:py-2 md:shadow-none"
         aria-label="Main navigation"
       >
-        <div className="mx-auto grid max-w-5xl grid-cols-4 gap-1 md:flex md:items-center md:gap-1.5 md:px-4">
-          <button
-            type="button"
-            onClick={() => setActiveTab('recall')}
-            aria-current={activeTab === 'recall' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
-              activeTab === 'recall'
-                ? 'bg-teal-700 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }`}
-          >
-            <Brain className="h-4 w-4 shrink-0" />
-            <span className="max-w-full truncate">
-              {lang === 'bm' ? 'Kuiz 2 Minit' : '2-Min Active Recall'}
-            </span>
-          </button>
+        <div className="mx-auto grid max-w-5xl grid-cols-3 gap-1 md:flex md:items-center md:gap-1.5 md:px-4">
           <button
             type="button"
             onClick={() => setActiveTab('flow')}
@@ -423,21 +411,6 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('matrix')}
-            aria-current={activeTab === 'matrix' ? 'page' : undefined}
-            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
-              activeTab === 'matrix'
-                ? 'bg-teal-700 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }`}
-          >
-            <Scale className="h-4 w-4 shrink-0" />
-            <span className="max-w-full truncate">
-              {lang === 'bm' ? 'Matriks Mazhab' : 'Mazhab Matrix'}
-            </span>
-          </button>
-          <button
-            type="button"
             onClick={() => setActiveTab('bookmarks')}
             aria-current={activeTab === 'bookmarks' ? 'page' : undefined}
             className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
@@ -449,6 +422,21 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             <Bookmark className="h-4 w-4 shrink-0" />
             <span className="max-w-full truncate">
               {lang === 'bm' ? 'Tanda Buku' : 'Bookmarks'} ({bookmarks.length})
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('more')}
+            aria-current={activeTab === 'more' ? 'page' : undefined}
+            className={`flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.625rem] font-bold leading-tight transition active:scale-[0.97] md:min-h-0 md:flex-row md:gap-1.5 md:px-3.5 md:py-2 md:text-xs ${
+              activeTab === 'more'
+                ? 'bg-teal-700 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+          >
+            <LayoutGrid className="h-4 w-4 shrink-0" />
+            <span className="max-w-full truncate">
+              {lang === 'bm' ? 'Lagi' : 'More'}
             </span>
           </button>
         </div>
@@ -521,47 +509,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           </section>
         )}
 
-        {/* Tab 1: Primary Landing Viewport — Elevated 2-Min Active Recall */}
-        {activeTab === 'recall' && (
-          <div className="space-y-4 sm:space-y-5">
-            <ActiveRecallQuiz
-              dataset={bundle.dataset}
-              language={lang}
-              activeMazhab={settings.activeMazhab}
-              retentionItems={retentionItems}
-              recentSessions={recentSessions}
-              onRecordRetention={handleRecordRetention}
-              onCompleteSession={handleCompleteSession}
-            />
-
-            {!bundle.isEmpty && (
-              <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-bold text-slate-900">
-                    {lang === 'bm'
-                      ? 'Ingin semak langkah solat, diagram 2D & pecah kata?'
-                      : 'Ready to inspect posture diagrams & word-by-word meanings?'}
-                  </p>
-                  <p className="text-xs text-slate-600">
-                    {lang === 'bm'
-                      ? 'Terokai panduan langkah demi langkah lengkap dengan lencana fiqh dan rujukan kitab.'
-                      : 'Open the step-by-step walkthrough with dual-scope fiqh badges and citations.'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('flow')}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white active:scale-[0.98] hover:bg-teal-800 sm:w-auto"
-                >
-                  <Compass className="h-4 w-4" />
-                  <span>{lang === 'bm' ? 'Buka Aliran Solat' : 'Open Solat Flow'}</span>
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Tab 2: Step-by-Step Solat Flow (Fardhu & Sunnah + Dynamic Mazhab Rewrites) */}
+        {/* Tab 1 (Primary Home): Step-by-Step Solat Walkthrough & Line-by-Line Meaning */}
         {activeTab === 'flow' && (
           <SolatFlow
             dataset={bundle.dataset}
@@ -578,18 +526,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
           />
         )}
 
-        {/* Tab 3: Multi-Mazhab Jurisprudential Matrix (Phase 4) */}
-        {activeTab === 'matrix' && (
-          <MazhabMatrix
-            dataset={bundle.dataset}
-            activeMazhab={settings.activeMazhab}
-            language={lang}
-            onSelectMazhab={(m) => void updateSettings({ activeMazhab: m, activeStepIndex: 0 })}
-            onInspectRule={(rule, scope) => setDrawerState({ rule, scope })}
-          />
-        )}
-
-        {/* Tab 4: Bookmarks */}
+        {/* Tab 2: Bookmarks */}
         {activeTab === 'bookmarks' && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-bold text-slate-900">
@@ -651,6 +588,80 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
               </ul>
             )}
           </section>
+        )}
+
+        {/* Tab 3 (Secondary Tools in the Back): Active Recall & Mazhab Matrix */}
+        {activeTab === 'more' && (
+          <div className="space-y-4 sm:space-y-5" data-testid="more-tools-panel">
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">
+                  {lang === 'bm' ? 'Alat Tambahan' : 'Additional Study Tools'}
+                </h2>
+                <p className="text-xs text-slate-500">
+                  {lang === 'bm'
+                    ? 'Latihan ingatan & perbandingan mazhab sebagai sokongan kepada Aliran Solat.'
+                    : 'Optional active recall & mazhab comparison supporting the Solat Walkthrough.'}
+                </p>
+              </div>
+              <div
+                className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold"
+                role="tablist"
+                aria-label={lang === 'bm' ? 'Pilih alat tambahan' : 'Choose additional tool'}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={moreTool === 'recall'}
+                  onClick={() => setMoreTool('recall')}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                    moreTool === 'recall'
+                      ? 'bg-white text-teal-800 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Brain className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{lang === 'bm' ? 'Kuiz 2 Minit' : '2-Min Active Recall'}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={moreTool === 'matrix'}
+                  onClick={() => setMoreTool('matrix')}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
+                    moreTool === 'matrix'
+                      ? 'bg-white text-teal-800 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{lang === 'bm' ? 'Matriks Mazhab' : 'Mazhab Matrix'}</span>
+                </button>
+              </div>
+            </section>
+
+            {moreTool === 'recall' ? (
+              <ActiveRecallQuiz
+                dataset={bundle.dataset}
+                language={lang}
+                activeMazhab={settings.activeMazhab}
+                retentionItems={retentionItems}
+                recentSessions={recentSessions}
+                onRecordRetention={handleRecordRetention}
+                onCompleteSession={handleCompleteSession}
+              />
+            ) : (
+              <MazhabMatrix
+                dataset={bundle.dataset}
+                activeMazhab={settings.activeMazhab}
+                language={lang}
+                onSelectMazhab={(m) =>
+                  void updateSettings({ activeMazhab: m, activeStepIndex: 0 })
+                }
+                onInspectRule={(rule, scope) => setDrawerState({ rule, scope })}
+              />
+            )}
+          </div>
         )}
       </main>
 
