@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
-  KhushukDataset,
+  KhusyukDataset,
   PrayerStep,
   PrayerTemplate,
   Recitation,
@@ -32,7 +32,7 @@ export function loadRawDatasetFromDir(dataDir: string): {
 export function loadValidatedDatasetFromDir(
   dataDir: string,
   options: ValidateDatasetOptions = {}
-): { dataset: KhushukDataset; result: ValidationResult } {
+): { dataset: KhusyukDataset; result: ValidationResult } {
   const raw = loadRawDatasetFromDir(dataDir);
   const result = validateRawDataset(raw, options);
   if (!result.valid) {

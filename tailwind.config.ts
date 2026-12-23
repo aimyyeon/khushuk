@@ -17,7 +17,7 @@ const config: Config = {
           haiat: '#059669',
           wajib: '#B45309',
         },
-        khushuk: {
+        khusyuk: {
           primary: '#0F766E',
           'primary-dark': '#115E59',
           surface: '#F8FAFC',

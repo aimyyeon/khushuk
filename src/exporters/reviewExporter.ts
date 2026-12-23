@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
   FiqhClassification,
-  KhushukDataset,
+  KhusyukDataset,
   PrayerStep,
   PrayerTemplate,
   Recitation,
@@ -131,8 +131,8 @@ function generateRecitationsCsv(recitations: Recitation[]): string {
     'Full Arabic',
     'Translation (BM)',
     'Translation (EN)',
-    'Khushuk Note (BM)',
-    'Khushuk Note (EN)',
+    'Khusyuk Note (BM)',
+    'Khusyuk Note (EN)',
     'Source Citation',
     'Verification Status',
     'Verified By',
@@ -151,8 +151,8 @@ function generateRecitationsCsv(recitations: Recitation[]): string {
       rec.fullArabic,
       rec.fullTranslationBM,
       rec.fullTranslationEN,
-      rec.khushukNoteBM ?? '',
-      rec.khushukNoteEN ?? '',
+      rec.khusyukNoteBM ?? '',
+      rec.khusyukNoteEN ?? '',
       rec.sourceCitation,
       rec.verificationStatus,
       rec.verifiedBy ?? '',
@@ -196,11 +196,11 @@ function generateTokensCsv(recitations: Recitation[]): string {
   return buildCsv(headers, rows);
 }
 
-function generateMarkdown(dataset: KhushukDataset, generatedDate: string): string {
+function generateMarkdown(dataset: KhusyukDataset, generatedDate: string): string {
   const lines: string[] = [];
   const sortedSteps = [...dataset.steps].sort((a, b) => a.order - b.order);
 
-  lines.push('# Khushuk — Asatizah Verification & Review Package');
+  lines.push('# Khusyuk — Asatizah Verification & Review Package');
   lines.push('');
   lines.push(`- **Generated Date:** ${generatedDate}`);
   lines.push('- **Primary Mazhab Scope:** Mazhab Syafi\'i (Phase 1)');
@@ -255,9 +255,9 @@ function generateMarkdown(dataset: KhushukDataset, generatedDate: string): strin
       lines.push(`- **Full Arabic:** <span dir="rtl" lang="ar">${rec.fullArabic}</span>`);
       lines.push(`- **Translation (BM):** ${rec.fullTranslationBM}`);
       lines.push(`- **Translation (EN):** ${rec.fullTranslationEN}`);
-      if (rec.khushukNoteBM || rec.khushukNoteEN) {
+      if (rec.khusyukNoteBM || rec.khusyukNoteEN) {
         lines.push(
-          `- **Khushuk Reflection:** ${rec.khushukNoteBM ?? '-'} / ${rec.khushukNoteEN ?? '-'}`
+          `- **Khusyuk Reflection:** ${rec.khusyukNoteBM ?? '-'} / ${rec.khusyukNoteEN ?? '-'}`
         );
       }
       lines.push('');
@@ -308,7 +308,7 @@ function renderHtmlBadge(classification: FiqhClassification | undefined): string
   return `<span class="badge" style="background:${color};color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap;">${escapeHtml(label)}</span>`;
 }
 
-function generateGoogleDocsHtml(dataset: KhushukDataset, generatedDate: string): string {
+function generateGoogleDocsHtml(dataset: KhusyukDataset, generatedDate: string): string {
   const sortedSteps = [...dataset.steps].sort((a, b) => a.order - b.order);
 
   const stepsRowsHtml =
@@ -389,7 +389,7 @@ ${tokenRows}
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Khushuk — Asatizah Verification &amp; Review Package (${escapeHtml(generatedDate)})</title>
+  <title>Khusyuk — Asatizah Verification &amp; Review Package (${escapeHtml(generatedDate)})</title>
   <style>
     body { font-family: Arial, Helvetica, sans-serif; color: #111827; line-height: 1.5; max-width: 1100px; margin: 24px auto; padding: 0 16px; }
     h1, h2, h3 { color: #0F172A; }
@@ -403,7 +403,7 @@ ${tokenRows}
   </style>
 </head>
 <body>
-  <h1>Khushuk — Asatizah Verification &amp; Review Package</h1>
+  <h1>Khusyuk — Asatizah Verification &amp; Review Package</h1>
   <div class="meta-box">
     <strong>Generated Date:</strong> ${escapeHtml(generatedDate)}<br>
     <strong>Primary Mazhab Scope:</strong> Mazhab Syafi'i (Phase 1)<br>
@@ -451,7 +451,7 @@ ${prayersRowsHtml}
 }
 
 export function buildReviewArtifacts(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   options: ExportReviewOptions = {}
 ): ExportReviewArtifacts {
   const generatedDate = options.generatedDate ?? new Date().toISOString().slice(0, 10);
@@ -465,7 +465,7 @@ export function buildReviewArtifacts(
 }
 
 export function writeReviewArtifacts(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   exportDir: string,
   options: ExportReviewOptions = {}
 ): string[] {
@@ -473,11 +473,11 @@ export function writeReviewArtifacts(
   const artifacts = buildReviewArtifacts(dataset, options);
 
   const outputs: Array<{ filename: string; content: string }> = [
-    { filename: 'khushuk-asatizah-review.md', content: artifacts.markdown },
-    { filename: 'khushuk-asatizah-review-steps.csv', content: artifacts.stepsCsv },
-    { filename: 'khushuk-asatizah-review-recitations.csv', content: artifacts.recitationsCsv },
-    { filename: 'khushuk-asatizah-review-tokens.csv', content: artifacts.tokensCsv },
-    { filename: 'khushuk-asatizah-review.html', content: artifacts.googleDocsHtml },
+    { filename: 'khusyuk-asatizah-review.md', content: artifacts.markdown },
+    { filename: 'khusyuk-asatizah-review-steps.csv', content: artifacts.stepsCsv },
+    { filename: 'khusyuk-asatizah-review-recitations.csv', content: artifacts.recitationsCsv },
+    { filename: 'khusyuk-asatizah-review-tokens.csv', content: artifacts.tokensCsv },
+    { filename: 'khusyuk-asatizah-review.html', content: artifacts.googleDocsHtml },
   ];
 
   const writtenPaths: string[] = [];

@@ -4,8 +4,8 @@ import { writeReviewArtifacts } from '../src/exporters/reviewExporter.js';
 import { loadValidatedDatasetFromDir } from '../src/validators/datasetFsLoader.js';
 
 function main(): void {
-  const dataDir = resolve(process.cwd(), process.env.KHUSHUK_DATA_DIR ?? 'src/data');
-  const exportDir = resolve(process.cwd(), process.env.KHUSHUK_EXPORT_DIR ?? 'exports');
+  const dataDir = resolve(process.cwd(), process.env.KHUSYUK_DATA_DIR ?? 'src/data');
+  const exportDir = resolve(process.cwd(), process.env.KHUSYUK_EXPORT_DIR ?? 'exports');
 
   try {
     const { dataset, result } = loadValidatedDatasetFromDir(dataDir, { strictVerified: false });

@@ -16,7 +16,7 @@
   - Malaysian government references: JAKIM e-Solat (`e-solat.gov.my`, doa/niat pages) for teaching examples and Pejabat Mufti Wilayah Persekutuan (*Irsyad al-Fatwa* Siri ke-815 on verbal niyyah; *al-Kafi li al-Fatawi* #1905 on reciting a surah after al-Fatihah).
 - Lifecycle states:
   `draft` -> `peer_reviewed` -> `verified_by_asatizah`
-- Production builds (`KHUSHUK_STRICT_VERIFIED=true` or `--production`) MUST reject any record not in `verified_by_asatizah` or missing `verifiedBy` / `verifiedDate` (`YYYY-MM-DD`). Drafts in `src/data` are expected to fail `npm run validate:data:prod` until *asatizah* sign-off.
+- Production builds (`KHUSYUK_STRICT_VERIFIED=true` or `--production`) MUST reject any record not in `verified_by_asatizah` or missing `verifiedBy` / `verifiedDate` (`YYYY-MM-DD`). Drafts in `src/data` are expected to fail `npm run validate:data:prod` until *asatizah* sign-off.
 
 ## 3. Multi-Mazhab Decoupling
 - Zod validation requires a `syafii` entry in `rulesByMazhab` for every `PrayerStep` and `Recitation`.

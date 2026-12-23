@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Khushuk Mobile/Phone GUI & PWA Readiness Auditor (Zero External Dependencies).
+Khusyuk Mobile/Phone GUI & PWA Readiness Auditor (Zero External Dependencies).
 
 Verifies phone-ergonomic PWA metadata, safe-area inset CSS, touch interaction rules,
 and strict RTL Arabic isolation across HTML, CSS, and React component sources.
@@ -111,7 +111,7 @@ def audit_mobile_gui(root_dir: Path) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Audit Khushuk mobile/phone GUI & PWA readiness."
+        description="Audit Khusyuk mobile/phone GUI & PWA readiness."
     )
     parser.add_argument(
         "--root",

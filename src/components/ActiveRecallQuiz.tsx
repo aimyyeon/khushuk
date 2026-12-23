@@ -5,7 +5,7 @@ import type {
   QuizModuleType,
   QuizSessionRecord,
   RetentionItemRecord,
-} from '../db/khushukDb.js';
+} from '../db/khusyukDb.js';
 import {
   evaluateQuizAnswer,
   generateActiveRecallQuiz,
@@ -17,13 +17,13 @@ import {
   computeNextReview,
   computeRetentionSummary,
 } from '../engine/spacedRepetition.js';
-import type { KhushukDataset, MazhabId } from '../types/domain.js';
+import type { KhusyukDataset, MazhabId } from '../types/domain.js';
 import { scrollToStepTop } from './scrollHelpers.js';
 
 const QUIZ_DURATION_SECONDS = 120;
 
 export interface ActiveRecallQuizProps {
-  dataset: KhushukDataset;
+  dataset: KhusyukDataset;
   language: AppLanguage;
   activeMazhab: MazhabId;
   retentionItems: RetentionItemRecord[];
@@ -370,7 +370,7 @@ export function ActiveRecallQuiz({
               className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 px-3 md:bottom-4 md:px-4"
             >
               <div
-                className={`khushuk-drawer-enter mx-auto flex max-w-5xl flex-col gap-2.5 rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4 ${
+                className={`khusyuk-drawer-enter mx-auto flex max-w-5xl flex-col gap-2.5 rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4 ${
                   selectedChoice === currentQuestion.correctChoiceId
                     ? 'border-emerald-300 bg-emerald-50/95'
                     : 'border-red-300 bg-red-50/95'

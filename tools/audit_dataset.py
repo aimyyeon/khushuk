@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Khushuk Dataset Lexical & Harakat Audit Utility (Zero External Dependencies).
+Khusyuk Dataset Lexical & Harakat Audit Utility (Zero External Dependencies).
 
 Inspects static curated JSON stores in src/data/ for:
   - Arabic diacritic (harakat) presence & Unicode normalization (NFC)
@@ -116,7 +116,7 @@ def audit_dataset(data_dir: Path) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit Khushuk static JSON datasets.")
+    parser = argparse.ArgumentParser(description="Audit Khusyuk static JSON datasets.")
     parser.add_argument(
         "--data-dir",
         type=Path,

@@ -78,7 +78,7 @@ describe('Asatizah Review Exporter', () => {
 
   it('writes all 5 scholar review files to disk', () => {
     const dataset = createSyntheticDataset();
-    const outDir = mkdtempSync(join(tmpdir(), 'khushuk-export-'));
+    const outDir = mkdtempSync(join(tmpdir(), 'khusyuk-export-'));
     tempDirs.push(outDir);
 
     const written = writeReviewArtifacts(dataset, outDir);
@@ -96,12 +96,12 @@ describe('Asatizah Review Exporter', () => {
     sparseStep.rulesByMazhab = {};
     const sparseRecA = structuredClone(dataset.recitations[1]!);
     delete sparseRecA.variantGroup;
-    sparseRecA.khushukNoteBM = 'Nota BM sahaja.';
+    sparseRecA.khusyukNoteBM = 'Nota BM sahaja.';
     sparseRecA.rulesByMazhab = {};
     const sparseRecB = structuredClone(dataset.recitations[1]!);
     sparseRecB.id = 'sample_rec_en_only';
     delete sparseRecB.variantGroup;
-    sparseRecB.khushukNoteEN = 'EN note only.';
+    sparseRecB.khusyukNoteEN = 'EN note only.';
 
     const artifacts = buildReviewArtifacts({
       steps: [sparseStep],

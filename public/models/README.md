@@ -3,7 +3,7 @@
 Place an optional rigged, faceless `.glb` mannequin at:
 
 ```
-public/models/khushuk-mannequin.glb
+public/models/khusyuk-mannequin.glb
 ```
 
 Expected animation clip keys (matching `PrayerStep.model3DAnimationKey`):

@@ -1,4 +1,4 @@
-package com.khushuk.verifier;
+package com.khusyuk.verifier;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -7,7 +7,7 @@ import java.nio.file.Path;
  * Self-contained Java test runner verifying lifecycle transitions, SHA-256 determinism,
  * and dataset citation/production gating without external test jars.
  */
-public final class KhushukVerifierTest {
+public final class KhusyukVerifierTest {
     private static void assertTrue(boolean condition, String message) {
         if (!condition) {
             throw new AssertionError("Assertion failed: " + message);
@@ -39,7 +39,7 @@ public final class KhushukVerifierTest {
         assertTrue(hash1.equals(hash2) && hash1.length() == 64, "SHA-256 must be deterministic 64-char hex");
 
         // 3. Directory audit in dev vs production modes using temporary non-religious fixtures
-        Path tmpDir = Files.createTempDirectory("khushuk-java-verifier-");
+        Path tmpDir = Files.createTempDirectory("khusyuk-java-verifier-");
         try {
             Files.writeString(
                 tmpDir.resolve("steps.json"),
@@ -48,12 +48,12 @@ public final class KhushukVerifierTest {
             Files.writeString(tmpDir.resolve("recitations.json"), "[]");
             Files.writeString(tmpDir.resolve("prayers.json"), "[]");
 
-            KhushukDatasetVerifier verifier = new KhushukDatasetVerifier();
-            KhushukDatasetVerifier.AuditReport devReport = verifier.verifyDirectory(tmpDir, false);
+            KhusyukDatasetVerifier verifier = new KhusyukDatasetVerifier();
+            KhusyukDatasetVerifier.AuditReport devReport = verifier.verifyDirectory(tmpDir, false);
             assertTrue(devReport.isValid(), "Dev mode should accept cited draft entries");
             assertTrue(devReport.citationCount() == 1, "Expected 1 citation");
 
-            KhushukDatasetVerifier.AuditReport prodReport = verifier.verifyDirectory(tmpDir, true);
+            KhusyukDatasetVerifier.AuditReport prodReport = verifier.verifyDirectory(tmpDir, true);
             assertTrue(!prodReport.isValid(), "Production mode must reject draft entries");
         } finally {
             Files.deleteIfExists(tmpDir.resolve("steps.json"));

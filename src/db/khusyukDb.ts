@@ -90,13 +90,13 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   activeStepIndex: 0,
 };
 
-export class KhushukDatabase extends Dexie {
+export class KhusyukDatabase extends Dexie {
   preferences!: Table<UserPreferenceRecord, string>;
   bookmarks!: Table<BookmarkRecord, string>;
   retentionItems!: Table<RetentionItemRecord, string>;
   quizSessions!: Table<QuizSessionRecord, number>;
 
-  constructor(name = 'khushuk_mvp_db') {
+  constructor(name = 'khusyuk_mvp_db') {
     super(name);
     this.version(1).stores({
       preferences: 'key',
@@ -107,13 +107,13 @@ export class KhushukDatabase extends Dexie {
   }
 }
 
-export function createKhushukDb(name = 'khushuk_mvp_db'): KhushukDatabase {
-  return new KhushukDatabase(name);
+export function createKhusyukDb(name = 'khusyuk_mvp_db'): KhusyukDatabase {
+  return new KhusyukDatabase(name);
 }
 
-export const khushukDb = createKhushukDb();
+export const khusyukDb = createKhusyukDb();
 
-export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise<UserSettings> {
+export async function loadUserSettings(db: KhusyukDatabase = khusyukDb): Promise<UserSettings> {
   const rows = await db.preferences.toArray();
   const map = new Map(rows.map((r) => [r.key, r.value]));
 
@@ -142,7 +142,7 @@ export async function loadUserSettings(db: KhushukDatabase = khushukDb): Promise
 
 export async function saveUserSettings(
   patch: Partial<UserSettings>,
-  db: KhushukDatabase = khushukDb
+  db: KhusyukDatabase = khusyukDb
 ): Promise<UserSettings> {
   const entries: UserPreferenceRecord[] = [];
   if (patch.language !== undefined) {
@@ -173,7 +173,7 @@ export async function saveUserSettings(
 export async function toggleBookmark(
   kind: 'step' | 'recitation',
   targetId: string,
-  db: KhushukDatabase = khushukDb,
+  db: KhusyukDatabase = khusyukDb,
   nowMs: number = Date.now()
 ): Promise<boolean> {
   const id = `${kind}:${targetId}`;
@@ -186,33 +186,33 @@ export async function toggleBookmark(
   return true;
 }
 
-export async function listBookmarks(db: KhushukDatabase = khushukDb): Promise<BookmarkRecord[]> {
+export async function listBookmarks(db: KhusyukDatabase = khusyukDb): Promise<BookmarkRecord[]> {
   return db.bookmarks.orderBy('createdAt').reverse().toArray();
 }
 
 export async function saveQuizSession(
   session: Omit<QuizSessionRecord, 'id'>,
-  db: KhushukDatabase = khushukDb
+  db: KhusyukDatabase = khusyukDb
 ): Promise<number> {
   return db.quizSessions.add(session);
 }
 
 export async function listRecentQuizSessions(
   limit = 10,
-  db: KhushukDatabase = khushukDb
+  db: KhusyukDatabase = khusyukDb
 ): Promise<QuizSessionRecord[]> {
   return db.quizSessions.orderBy('completedAt').reverse().limit(limit).toArray();
 }
 
 export async function upsertRetentionItem(
   record: RetentionItemRecord,
-  db: KhushukDatabase = khushukDb
+  db: KhusyukDatabase = khusyukDb
 ): Promise<void> {
   await db.retentionItems.put(record);
 }
 
 export async function listRetentionItems(
-  db: KhushukDatabase = khushukDb
+  db: KhusyukDatabase = khusyukDb
 ): Promise<RetentionItemRecord[]> {
   return db.retentionItems.toArray();
 }

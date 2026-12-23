@@ -1,4 +1,4 @@
-"""Unit tests for Khushuk Python auditing & manifest tools (non-religious fixtures)."""
+"""Unit tests for Khusyuk Python auditing & manifest tools (non-religious fixtures)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from audit_mobile_ui import audit_mobile_gui  # noqa: E402
 from generate_manifest import build_integrity_manifest  # noqa: E402
 
 
-class TestKhushukPythonTools(unittest.TestCase):
+class TestKhusyukPythonTools(unittest.TestCase):
     def test_count_arabic_metrics(self) -> None:
         # Arabic letters with tashkeel marks (synthetic non-religious sequence)
         sample = "\u0643\u064e\u062a\u064e\u0628\u064e"

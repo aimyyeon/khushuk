@@ -1,6 +1,6 @@
 import type {
   FiqhRule,
-  KhushukDataset,
+  KhusyukDataset,
   MazhabId,
 } from '../types/domain.js';
 
@@ -150,7 +150,7 @@ export interface MatrixRow {
   rules: Partial<Record<MazhabId, FiqhRule>>;
 }
 
-export function buildJurisprudentialMatrix(dataset: KhushukDataset): MatrixRow[] {
+export function buildJurisprudentialMatrix(dataset: KhusyukDataset): MatrixRow[] {
   const stepRows: MatrixRow[] = [...dataset.steps]
     .sort((a, b) => a.order - b.order)
     .map((step) => ({

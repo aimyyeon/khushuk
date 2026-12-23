@@ -10,7 +10,7 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import {
   computeAudioSyncCoverage,
   findActiveTokenPositionAtMs,
@@ -142,8 +142,8 @@ export function WordExplorer({
     }
   };
 
-  const khushukNote =
-    language === 'bm' ? activeRecitation.khushukNoteBM : activeRecitation.khushukNoteEN;
+  const khusyukNote =
+    language === 'bm' ? activeRecitation.khusyukNoteBM : activeRecitation.khusyukNoteEN;
   const isMultiLine = readingLines.length > 1;
 
   return (
@@ -506,14 +506,14 @@ export function WordExplorer({
         </div>
       )}
 
-      {/* Khushuk Reflection Note (placed calmly below the reading lines) */}
-      {khushukNote && (
+      {/* Khusyuk Reflection Note (placed calmly below the reading lines) */}
+      {khusyukNote && (
         <div className="mt-3.5 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/70 p-3.5">
           <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-teal-800">
             <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-            <span>{language === 'bm' ? 'Refleksi Khushuk' : 'Khushuk Reflection'}</span>
+            <span>{language === 'bm' ? 'Refleksi Khusyuk' : 'Khusyuk Reflection'}</span>
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-slate-800">{khushukNote}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-800">{khusyukNote}</p>
         </div>
       )}
 

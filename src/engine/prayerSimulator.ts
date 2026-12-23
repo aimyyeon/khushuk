@@ -1,6 +1,6 @@
 import type {
   FiqhRule,
-  KhushukDataset,
+  KhusyukDataset,
   MazhabId,
   PrayerTemplate,
   Recitation,
@@ -248,7 +248,7 @@ function estimateBaseDurationMs(tokenCount: number, repeatCount: number): number
  * repetition counts (e.g. 3x tasbih), and beginner movement cues.
  */
 export function buildPrayerSimulationScript(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   prayer: PrayerTemplate,
   activeMazhab: MazhabId = 'syafii',
   variantOverrides: Readonly<Record<string, string>> = {}

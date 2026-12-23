@@ -14,7 +14,7 @@ import {
   Volume1,
   Volume2,
 } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import { getVariantTabLabel } from '../engine/datasetLoader.js';
 import { getStandingHandPosture } from '../engine/mazhabResolver.js';
 import {
@@ -24,13 +24,13 @@ import {
   type SimulationCue,
   type SimulationPace,
 } from '../engine/prayerSimulator.js';
-import type { FiqhRule, KhushukDataset, MazhabId, PrayerTemplate } from '../types/domain.js';
+import type { FiqhRule, KhusyukDataset, MazhabId, PrayerTemplate } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
 import { scrollToStepTop } from './scrollHelpers.js';
 
 export interface PrayerSimulatorProps {
-  dataset: KhushukDataset;
+  dataset: KhusyukDataset;
   prayer: PrayerTemplate;
   language: AppLanguage;
   activeMazhab: MazhabId;

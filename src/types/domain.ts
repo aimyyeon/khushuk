@@ -1,4 +1,4 @@
-// Core Data Contracts for Khushuk Domain (aligned with README.md Section 5)
+// Core Data Contracts for Khusyuk Domain (aligned with README.md Section 5)
 
 export type MazhabId = 'syafii' | 'hanafi' | 'maliki' | 'hanbali';
 
@@ -56,8 +56,8 @@ export interface Recitation extends VerificationMeta {
   isDefaultVariant: boolean;
   titleBM: string;
   titleEN: string;
-  khushukNoteBM?: string; // Spiritual/contextual reflection for focus
-  khushukNoteEN?: string;
+  khusyukNoteBM?: string; // Spiritual/contextual reflection for focus
+  khusyukNoteEN?: string;
   fullArabic: string;
   transliteration?: string;
   fullTranslationBM: string;
@@ -95,7 +95,7 @@ export interface PrayerTemplate {
   stepSequence: PrayerStepSequenceItem[];
 }
 
-export interface KhushukDataset {
+export interface KhusyukDataset {
   steps: PrayerStep[];
   recitations: Recitation[];
   prayers: PrayerTemplate[];

@@ -1,4 +1,4 @@
-# AGENTS.md — Khushuk Global Policy Manifest
+# AGENTS.md — Khusyuk Global Policy Manifest
 
 These baseline constraints are immutable across every autonomous coding session in this repository:
 

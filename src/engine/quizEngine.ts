@@ -1,5 +1,5 @@
-import type { AppLanguage, QuizModuleType, RetentionItemRecord } from '../db/khushukDb.js';
-import type { FiqhClassification, KhushukDataset, MazhabId } from '../types/domain.js';
+import type { AppLanguage, QuizModuleType, RetentionItemRecord } from '../db/khusyukDb.js';
+import type { FiqhClassification, KhusyukDataset, MazhabId } from '../types/domain.js';
 import { MAZHAB_PROFILES, resolveRuleForMazhab } from './mazhabResolver.js';
 
 export type FiqhBucket = 'rukun' | 'sunat_abad' | 'sunat_haiat';
@@ -87,7 +87,7 @@ function shuffleWithRng<T>(items: ReadonlyArray<T>, rng: () => number): T[] {
 }
 
 function buildWordMeaningQuestions(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   language: AppLanguage,
   rng: () => number
 ): QuizQuestion[] {
@@ -135,7 +135,7 @@ function buildWordMeaningQuestions(
 }
 
 function buildFillBlankQuestions(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   language: AppLanguage,
   rng: () => number
 ): QuizQuestion[] {
@@ -188,7 +188,7 @@ function buildFillBlankQuestions(
 }
 
 function buildFiqhSortQuestions(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   language: AppLanguage,
   activeMazhab: MazhabId
 ): QuizQuestion[] {
@@ -300,7 +300,7 @@ function prioritizeBySpacedRepetition(
 }
 
 export function generateActiveRecallQuiz(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   options: GenerateQuizOptions
 ): QuizQuestion[] {
   const maxQuestions = options.maxQuestions ?? 8;

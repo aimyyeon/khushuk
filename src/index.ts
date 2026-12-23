@@ -7,4 +7,4 @@ export * from './engine/quizEngine.js';
 export * from './engine/spacedRepetition.js';
 export * from './engine/audioSyncEngine.js';
 export * from './engine/postureKinematics.js';
-export * from './db/khushukDb.js';
+export * from './db/khusyukDb.js';

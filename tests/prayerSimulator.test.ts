@@ -6,9 +6,9 @@ import {
   buildPrayerSimulationScript,
   getCueDurationForPace,
 } from '../src/engine/prayerSimulator.js';
-import type { KhushukDataset, PrayerStep, PrayerTemplate, Recitation } from '../src/types/domain.js';
+import type { KhusyukDataset, PrayerStep, PrayerTemplate, Recitation } from '../src/types/domain.js';
 
-const fullDataset: KhushukDataset = {
+const fullDataset: KhusyukDataset = {
   steps: rawSteps as PrayerStep[],
   recitations: rawRecitations as Recitation[],
   prayers: rawPrayers as PrayerTemplate[],

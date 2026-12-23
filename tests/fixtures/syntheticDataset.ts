@@ -1,11 +1,11 @@
-import type { KhushukDataset, PrayerStep, PrayerTemplate, Recitation } from '../../src/types/domain.js';
+import type { KhusyukDataset, PrayerStep, PrayerTemplate, Recitation } from '../../src/types/domain.js';
 
 /**
  * Strictly non-religious synthetic fixtures used exclusively to exercise
  * Phase 1 Zod schemas, cross-reference validators, and scholar export tables
  * without generating or simulating any real religious text.
  */
-export function createSyntheticDataset(): KhushukDataset {
+export function createSyntheticDataset(): KhusyukDataset {
   const recitations: Recitation[] = [
     {
       id: 'sample_recitation_primary',
@@ -13,8 +13,8 @@ export function createSyntheticDataset(): KhushukDataset {
       isDefaultVariant: true,
       titleBM: 'Contoh Bacaan Utama',
       titleEN: 'Sample Primary Recitation',
-      khushukNoteBM: 'Nota fokus sintetik untuk ujian unit.',
-      khushukNoteEN: 'Synthetic focus note for unit testing.',
+      khusyukNoteBM: 'Nota fokus sintetik untuk ujian unit.',
+      khusyukNoteEN: 'Synthetic focus note for unit testing.',
       fullArabic: '[SYNTHETIC_ARABIC_TEXT_1]',
       transliteration: 'synthetic-translit-1',
       fullTranslationBM: 'Terjemahan contoh pertama.',

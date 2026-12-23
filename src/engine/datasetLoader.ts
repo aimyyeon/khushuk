@@ -1,6 +1,6 @@
 import type {
   FiqhRule,
-  KhushukDataset,
+  KhusyukDataset,
   MazhabId,
   PrayerStep,
   PrayerTemplate,
@@ -23,14 +23,14 @@ export interface ResolvedStepEntry {
 }
 
 export interface DatasetLoadBundle {
-  dataset: KhushukDataset;
+  dataset: KhusyukDataset;
   validation: ValidationResult;
   isEmpty: boolean;
   isPreviewMode: boolean;
 }
 
 export function resolvePrayerSequence(
-  dataset: KhushukDataset,
+  dataset: KhusyukDataset,
   prayer: PrayerTemplate,
   activeMazhab: MazhabId = 'syafii'
 ): ResolvedStepEntry[] {
@@ -177,7 +177,7 @@ export function parseAndValidateDatasetBundle(
   isPreviewMode = false
 ): DatasetLoadBundle {
   const validation = validateRawDataset(raw, { strictVerified: false });
-  const dataset: KhushukDataset = validation.valid
+  const dataset: KhusyukDataset = validation.valid
     ? {
         steps: raw.steps as PrayerStep[],
         recitations: raw.recitations as Recitation[],
@@ -204,7 +204,7 @@ export function parseAndValidateDatasetBundle(
  * Sunnah prayer template, 3D kinematics, and Active Recall Quiz) without
  * generating any religious text.
  */
-export function createStructuralPreviewDataset(): KhushukDataset {
+export function createStructuralPreviewDataset(): KhusyukDataset {
   const recitations: Recitation[] = [
     {
       id: 'preview_rec_opening',
@@ -212,10 +212,10 @@ export function createStructuralPreviewDataset(): KhushukDataset {
       isDefaultVariant: true,
       titleBM: '[Pratonton] Bacaan Pembukaan A',
       titleEN: '[Preview] Opening Recitation A',
-      khushukNoteBM:
-        'Kad Refleksi Khushuk (Pratonton Struktur): Di sinilah penghayatan rohani dipaparkan sebelum pecah kata.',
-      khushukNoteEN:
-        'Khushuk Reflection Card (Structural Preview): Spiritual context appears here above the lexical breakdown.',
+      khusyukNoteBM:
+        'Kad Refleksi Khusyuk (Pratonton Struktur): Di sinilah penghayatan rohani dipaparkan sebelum pecah kata.',
+      khusyukNoteEN:
+        'Khusyuk Reflection Card (Structural Preview): Spiritual context appears here above the lexical breakdown.',
       fullArabic: '[نص عربي تجريبي ١] [نص عربي تجريبي ٢] [نص عربي تجريبي ٣]',
       transliteration: '[preview-rumi-1] [preview-rumi-2] [preview-rumi-3]',
       fullTranslationBM: '[Pratonton] Terjemahan penuh bacaan pembukaan untuk semakan antaramuka.',
@@ -323,8 +323,8 @@ export function createStructuralPreviewDataset(): KhushukDataset {
       isDefaultVariant: true,
       titleBM: '[Pratonton] Bacaan Postur Tunduk',
       titleEN: '[Preview] Bowing Posture Recitation',
-      khushukNoteBM: "Pratonton kad refleksi bagi postur tunduk dengan keperluan tuma'ninah.",
-      khushukNoteEN: 'Preview reflection card for bowing posture paired with tumaninah.',
+      khusyukNoteBM: "Pratonton kad refleksi bagi postur tunduk dengan keperluan tuma'ninah.",
+      khusyukNoteEN: 'Preview reflection card for bowing posture paired with tumaninah.',
       fullArabic: '[تسبيح تجريبي ١] [تسبيح تجريبي ٢]',
       fullTranslationBM: '[Pratonton] Terjemahan bacaan postur tunduk.',
       fullTranslationEN: '[Preview] Bowing posture recitation translation.',

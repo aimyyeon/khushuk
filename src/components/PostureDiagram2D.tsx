@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import type { StandingHandPosture } from '../engine/mazhabResolver.js';
 
 export type PostureViewMode = 'side' | 'front';
@@ -46,7 +46,7 @@ const POSTURE_SPECS: Record<string, PostureSpec> = {
         cy: 42,
         titleBM: 'Pandangan ke Tempat Sujud',
         titleEN: 'Gaze Toward Place of Sujud',
-        detailBM: 'Kepala tunduk sedikit menghala ke tempat sujud bagi membantu fokus dan khushuk.',
+        detailBM: 'Kepala tunduk sedikit menghala ke tempat sujud bagi membantu fokus dan khusyuk.',
         detailEN: 'Keep the gaze directed toward the place of prostration to support focus.',
       },
       {

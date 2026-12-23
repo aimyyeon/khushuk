@@ -10,7 +10,7 @@ import {
   PlayCircle,
   X,
 } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import {
   groupRecitationsByVariant,
   resolvePrayerSequence,
@@ -19,7 +19,7 @@ import {
   MAZHAB_PROFILES,
   getStandingHandPosture,
 } from '../engine/mazhabResolver.js';
-import type { FiqhRule, KhushukDataset, MazhabId } from '../types/domain.js';
+import type { FiqhRule, KhusyukDataset, MazhabId } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
 import { PrayerSimulator } from './PrayerSimulator.js';
@@ -29,7 +29,7 @@ import { WordExplorer } from './WordExplorer.js';
 const LazyPostureViewport3D = lazy(() => import('./PostureViewport3D.js'));
 
 export interface SolatFlowProps {
-  dataset: KhushukDataset;
+  dataset: KhusyukDataset;
   language: AppLanguage;
   activeMazhab: MazhabId;
   showTransliteration: boolean;
@@ -525,7 +525,7 @@ export function SolatFlow({
                   language === 'bm' ? 'Senarai langkah solat' : 'Solat step table of contents'
                 }
                 onClick={(e) => e.stopPropagation()}
-                className="khushuk-drawer-enter max-h-[78dvh] w-full overflow-y-auto rounded-t-3xl border border-teal-200 bg-white p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl md:max-h-none md:rounded-2xl md:p-4 md:shadow-sm"
+                className="khusyuk-drawer-enter max-h-[78dvh] w-full overflow-y-auto rounded-t-3xl border border-teal-200 bg-white p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl md:max-h-none md:rounded-2xl md:p-4 md:shadow-sm"
               >
                 <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200 md:hidden" />
                 <div className="mb-3 flex items-center justify-between gap-2 md:hidden">

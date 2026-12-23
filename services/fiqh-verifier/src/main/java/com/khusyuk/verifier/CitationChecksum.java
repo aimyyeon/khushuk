@@ -1,4 +1,4 @@
-package com.khushuk.verifier;
+package com.khusyuk.verifier;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -8,7 +8,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * Deterministic SHA-256 cryptographic fingerprinting for curated Khushuk JSON datasets
+ * Deterministic SHA-256 cryptographic fingerprinting for curated Khusyuk JSON datasets
  * and scholar-verified source citations.
  */
 public final class CitationChecksum {

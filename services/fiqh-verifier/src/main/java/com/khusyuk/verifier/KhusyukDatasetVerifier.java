@@ -1,4 +1,4 @@
-package com.khushuk.verifier;
+package com.khusyuk.verifier;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Zero-dependency Java 21 cryptographic & citation governance gate for Khushuk datasets.
+ * Zero-dependency Java 21 cryptographic & citation governance gate for Khusyuk datasets.
  *
  * Audits src/data/{steps,recitations,prayers}.json for:
  *   1. File presence & valid JSON array root framing
@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  *   3. VerificationStatus lifecycle compliance (and strict verified_by_asatizah in --production)
  *   4. Deterministic SHA-256 bundle fingerprint for asatizah release sign-off
  */
-public final class KhushukDatasetVerifier {
+public final class KhusyukDatasetVerifier {
     private static final List<String> REQUIRED_FILES = List.of(
         "steps.json",
         "recitations.json",
@@ -109,7 +109,7 @@ public final class KhushukDatasetVerifier {
             }
         }
 
-        KhushukDatasetVerifier verifier = new KhushukDatasetVerifier();
+        KhusyukDatasetVerifier verifier = new KhusyukDatasetVerifier();
         AuditReport report = verifier.verifyDirectory(dataDir, strictProduction);
 
         System.out.printf(

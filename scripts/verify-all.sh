@@ -13,10 +13,10 @@ python3 tools/generate_manifest.py --data-dir src/data --out exports/dataset-int
 echo "==> [3/6] Compiling & running Java 21 Fiqh Citation Verifier (when javac available)..."
 if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
   javac -d services/fiqh-verifier/build \
-    services/fiqh-verifier/src/main/java/com/khushuk/verifier/*.java \
-    services/fiqh-verifier/src/test/java/com/khushuk/verifier/*.java
-  java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukVerifierTest
-  java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukDatasetVerifier --data-dir src/data
+    services/fiqh-verifier/src/main/java/com/khusyuk/verifier/*.java \
+    services/fiqh-verifier/src/test/java/com/khusyuk/verifier/*.java
+  java -cp services/fiqh-verifier/build com.khusyuk.verifier.KhusyukVerifierTest
+  java -cp services/fiqh-verifier/build com.khusyuk.verifier.KhusyukDatasetVerifier --data-dir src/data
 else
   echo "[java-verifier] Skipped locally (javac not installed in WSL; verified in GitHub Actions Java 21)."
 fi
@@ -30,4 +30,4 @@ npm run export:review
 echo "==> [6/6] Running TypeScript strict check & Vite PWA production build..."
 npm run build
 
-echo "All Khushuk verification checks passed cleanly."
+echo "All Khusyuk verification checks passed cleanly."

@@ -14,16 +14,16 @@ vi.mock('@react-three/drei', () => ({
   OrbitControls: () => null,
 }));
 import { App } from '../src/App.js';
-import { createKhushukDb, type KhushukDatabase } from '../src/db/khushukDb.js';
+import { createKhusyukDb, type KhusyukDatabase } from '../src/db/khusyukDb.js';
 import {
   createStructuralPreviewDataset,
   parseAndValidateDatasetBundle,
 } from '../src/engine/datasetLoader.js';
 
-const openDbs: KhushukDatabase[] = [];
+const openDbs: KhusyukDatabase[] = [];
 
 function makeTestDb() {
-  const db = createKhushukDb(`ui_test_${Date.now()}_${Math.random()}`);
+  const db = createKhusyukDb(`ui_test_${Date.now()}_${Math.random()}`);
   openDbs.push(db);
   return db;
 }
@@ -50,8 +50,8 @@ describe('Phase 2 MVP Web App UI', () => {
 
     expect(screen.getByText(/Menunggu Set Data Terkawal/i)).toBeInTheDocument();
     expect(screen.getByText(/Rumi:\s*OFF/i)).toBeInTheDocument();
-    const logoImg = screen.getByRole('img', { name: /Khushuk logo/i });
-    expect(logoImg).toHaveAttribute('src', expect.stringContaining('khushuk-logo.jpeg'));
+    const logoImg = screen.getByRole('img', { name: /Khusyuk logo/i });
+    expect(logoImg).toHaveAttribute('src', expect.stringContaining('khusyuk-logo.jpeg'));
 
     await user.click(screen.getByRole('button', { name: /Muat Pratonton Struktur/i }));
     expect(screen.getByText(/Mod Pratonton Struktur Aktif/i)).toBeInTheDocument();

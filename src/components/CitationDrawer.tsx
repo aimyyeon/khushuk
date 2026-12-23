@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BookOpen, CheckCircle2, Clock, ShieldAlert, X } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import { MAZHAB_PROFILES } from '../engine/mazhabResolver.js';
 import type { FiqhClassification, FiqhRule } from '../types/domain.js';
 import { getClassificationLabel } from './FiqhBadge.js';
@@ -103,7 +103,7 @@ export function CitationDrawer({ rule, scope, language, onClose }: CitationDrawe
       aria-label={language === 'bm' ? 'Rujukan Fiqh' : 'Fiqh Citation Drawer'}
     >
       <div
-        className="khushuk-drawer-enter max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:p-6"
+        className="khusyuk-drawer-enter max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div

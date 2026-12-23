@@ -1,20 +1,20 @@
 /* Arabic RTL Typography, Harakat Preservation & Print Styles */
 
 :root {
-  --khushuk-arabic-font: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
-  --khushuk-arabic-display: 'Scheherazade New', 'Amiri', serif;
-  --khushuk-emerald: #0f766e;
-  --khushuk-emerald-dark: #115e59;
-  --khushuk-rukun: #dc2626;
-  --khushuk-abad: #2563eb;
-  --khushuk-haiat: #059669;
-  --khushuk-surface: #f8fafc;
-  --khushuk-safe-top: env(safe-area-inset-top, 0px);
-  --khushuk-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --khusyuk-arabic-font: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+  --khusyuk-arabic-display: 'Scheherazade New', 'Amiri', serif;
+  --khusyuk-emerald: #0f766e;
+  --khusyuk-emerald-dark: #115e59;
+  --khusyuk-rukun: #dc2626;
+  --khusyuk-abad: #2563eb;
+  --khusyuk-haiat: #059669;
+  --khusyuk-surface: #f8fafc;
+  --khusyuk-safe-top: env(safe-area-inset-top, 0px);
+  --khusyuk-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .arabic-script {
-  font-family: var(--khushuk-arabic-font);
+  font-family: var(--khusyuk-arabic-font);
   direction: rtl;
   unicode-bidi: isolate;
   font-feature-settings: 'kern' 1, 'liga' 1, 'mark' 1, 'mkmk' 1;
@@ -29,11 +29,11 @@
 
 .arabic-audio-synced {
   background: linear-gradient(135deg, #ccfbf1 0%, #fef3c7 100%);
-  border-color: var(--khushuk-emerald);
+  border-color: var(--khusyuk-emerald);
   box-shadow: 0 4px 14px -2px rgba(15, 118, 110, 0.28);
 }
 
-@keyframes khushukSlideUp {
+@keyframes khusyukSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -44,8 +44,8 @@
   }
 }
 
-.khushuk-drawer-enter {
-  animation: khushukSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.khusyuk-drawer-enter {
+  animation: khusyukSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (max-width: 640px) {
@@ -62,7 +62,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .khushuk-drawer-enter {
+  .khusyuk-drawer-enter {
     animation: none;
   }
   .arabic-chip-active {

@@ -6,9 +6,9 @@ import { validateRawDataset } from '../src/validators/datasetValidator.js';
 function main(): void {
   const args = new Set(process.argv.slice(2));
   const strictVerified =
-    args.has('--production') || process.env.KHUSHUK_STRICT_VERIFIED === 'true';
+    args.has('--production') || process.env.KHUSYUK_STRICT_VERIFIED === 'true';
 
-  const dataDir = resolve(process.cwd(), process.env.KHUSHUK_DATA_DIR ?? 'src/data');
+  const dataDir = resolve(process.cwd(), process.env.KHUSYUK_DATA_DIR ?? 'src/data');
 
   let raw: ReturnType<typeof loadRawDatasetFromDir>;
   try {

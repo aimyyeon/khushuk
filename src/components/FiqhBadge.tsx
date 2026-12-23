@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import type { FiqhClassification, FiqhRule } from '../types/domain.js';
 
 export interface FiqhBadgeProps {

@@ -2,7 +2,7 @@
 description: Run schema validation, unit tests, and TypeScript strict build sequentially.
 ---
 
-Run the standard Khushuk local verification pipeline and report any failures:
+Run the standard Khusyuk local verification pipeline and report any failures:
 
 1. `npm run validate:data`
 2. `npm test`

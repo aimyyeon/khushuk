@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 function writeTempDataset(raw: { steps: unknown; recitations: unknown; prayers: unknown }): string {
-  const dir = mkdtempSync(join(tmpdir(), 'khushuk-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'khusyuk-test-'));
   tempDirs.push(dir);
   writeFileSync(join(dir, 'steps.json'), JSON.stringify(raw.steps), 'utf-8');
   writeFileSync(join(dir, 'recitations.json'), JSON.stringify(raw.recitations), 'utf-8');

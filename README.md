@@ -1,12 +1,12 @@
-# Khushuk — Interactive Solat Meaning & Fiqh Companion
+# Khusyuk — Interactive Solat Meaning & Fiqh Companion
 
-![CI & Deploy](https://github.com/aimyyeon/khushuk/actions/workflows/ci-deploy.yml/badge.svg)
+![CI & Deploy](https://github.com/aimyyeon/khusyuk/actions/workflows/ci-deploy.yml/badge.svg)
 ![Live Demo](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0F766E?logo=githubpages&logoColor=white)
 ![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
 ![Multi-Mazhab](https://img.shields.io/badge/Mazhab-Syafi'i%20%7C%20Hanafi%20%7C%20Maliki%20%7C%20Hanbali-059669)
 ![Sourced & Cited Religious Content](https://img.shields.io/badge/Policy-Sourced%20%7C%20Cited%20%7C%20Scholar--Reviewed-0F766E)
 
-> **Live App:** [https://aimyyeon.github.io/khushuk/](https://aimyyeon.github.io/khushuk/)  
+> **Live App:** [https://aimyyeon.github.io/khusyuk/](https://aimyyeon.github.io/khusyuk/)  
 > **Offline-capable pre-prayer trainer & active-recall engine** for learning word-by-word solat meanings alongside source-verified fiqh rulings (*Rukun* vs. *Sunat Ab'ad* vs. *Sunat Hai'at*) across all four Sunni mazhabs. Designed strictly for **pre-prayer study**, never live in-prayer viewing.
 
 ## Quick Start
@@ -32,11 +32,11 @@ npm run dev
 
 ## Deployment (GitHub Pages)
 
-Automated CI verification and GitHub Pages deployment are configured in [`.github/workflows/ci-deploy.yml`](.github/workflows/ci-deploy.yml). Every push to `main` validates schemas, runs the Python *harakat* audit, passes coverage gates, builds the PWA with `VITE_BASE_PATH=/khushuk/`, and publishes `./dist` to GitHub Pages.
+Automated CI verification and GitHub Pages deployment are configured in [`.github/workflows/ci-deploy.yml`](.github/workflows/ci-deploy.yml). Every push to `main` validates schemas, runs the Python *harakat* audit, passes coverage gates, builds the PWA with `VITE_BASE_PATH=/khusyuk/`, and publishes `./dist` to GitHub Pages.
 
 ---
 
-# **Product Requirements Document (PRD): Khushuk — Interactive Solat Meaning & Fiqh Companion**
+# **Product Requirements Document (PRD): Khusyuk — Interactive Solat Meaning & Fiqh Companion**
 
 System-Level Architectural & Product Specification \| Target Engine: OpenCode
 
@@ -44,9 +44,9 @@ System-Level Architectural & Product Specification \| Target Engine: OpenCode
 
 ## **Product Vision**
 
-To empower Muslims to achieve deeper spiritual presence and cognitive focus (*khushuk*) during prayer. Khushuk bridges the comprehension gap by enabling users to learn and retain the exact word-by-word meanings of recitations alongside source-verified physical and legal rulings (*Rukun* versus *Sunat* postures).
+To empower Muslims to achieve deeper spiritual presence and cognitive focus (*khusyuk*) during prayer. Khusyuk bridges the comprehension gap by enabling users to learn and retain the exact word-by-word meanings of recitations alongside source-verified physical and legal rulings (*Rukun* versus *Sunat* postures).
 
-## **The Khushuk Paradox (Core Design Constraint)**
+## **The Khusyuk Paradox (Core Design Constraint)**
 
 A worshipper cannot and must not interact with or view a screen while performing solat. Consequently, this system is architected as an **offline-capable pre-prayer trainer and active-recall engine**, strictly rejecting in-prayer teleprompter or head-up display mechanics. Mental presence in prayer is earned through prior internalization, not live digital assistance.
 
@@ -116,7 +116,7 @@ Because religious scholars (*asatizah*) will not audit raw JSON data structures 
 
 * Renders Arabic text in high-legibility Unicode, constrained strictly to right-to-left (`dir="rtl"`) context.  
 * Features a persistent dual-language toggle for Bahasa Melayu (BM) and English (EN) translations. Rumi transliteration is **opt-in (OFF by default)** accompanied by an explicit theological disclaimer noting that Latin scripts cannot accurately represent Arabic *makhraj* or elongated vowels (*mad*).  
-* **Khushuk Reflection Card:** Displays a contextual "Khushuk Meaning Chunk" above or alongside the word breakdown to contextualize the spiritual and emotional arc of each passage (e.g., Surah Al-Fatihah as an intimate dialogue between servant and Allah, or *Ruku'* as physical surrender) rather than presenting disjointed lexical fragments.  
+* **Khusyuk Reflection Card:** Displays a contextual "Khusyuk Meaning Chunk" above or alongside the word breakdown to contextualize the spiritual and emotional arc of each passage (e.g., Surah Al-Fatihah as an intimate dialogue between servant and Allah, or *Ruku'* as physical surrender) rather than presenting disjointed lexical fragments.  
 * Every recitation sentence is parsed into discrete, tappable lexical word chips.  
 * Selecting a word chip opens an inspection panel detailing: root word (*kata akar*), literal meaning, and full contextual meaning. MVP playback is powered by **phrase/sentence-level verified human audio** per recitation; word-level millisecond offset slicing remains an optional progressive enhancement.
 
@@ -157,7 +157,7 @@ Because religious scholars (*asatizah*) will not audit raw JSON data structures 
 ## **Multi-Mazhab Relational Data Schema**
 
 ```ts
-// Core Data Contracts for Khushuk Domain
+// Core Data Contracts for Khusyuk Domain
 export type MazhabId = 'syafii' | 'hanafi' | 'maliki' | 'hanbali';
 
 export type FiqhClassification =
@@ -210,8 +210,8 @@ export interface Recitation extends VerificationMeta {
   isDefaultVariant: boolean;
   titleBM: string;
   titleEN: string;
-  khushukNoteBM?: string; // Spiritual/contextual reflection for focus
-  khushukNoteEN?: string;
+  khusyukNoteBM?: string; // Spiritual/contextual reflection for focus
+  khusyukNoteEN?: string;
   fullArabic: string;
   transliteration?: string;
   fullTranslationBM: string;

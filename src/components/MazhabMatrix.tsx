@@ -1,15 +1,15 @@
 import { Scale } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import {
   MAZHAB_LIST,
   MAZHAB_PROFILES,
   buildJurisprudentialMatrix,
 } from '../engine/mazhabResolver.js';
-import type { FiqhRule, KhushukDataset, MazhabId } from '../types/domain.js';
+import type { FiqhRule, KhusyukDataset, MazhabId } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 
 export interface MazhabMatrixProps {
-  dataset: KhushukDataset;
+  dataset: KhusyukDataset;
   activeMazhab: MazhabId;
   language: AppLanguage;
   onSelectMazhab: (mazhab: MazhabId) => void;

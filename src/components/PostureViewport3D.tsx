@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { Box, Users } from 'lucide-react';
-import type { AppLanguage } from '../db/khushukDb.js';
+import type { AppLanguage } from '../db/khusyukDb.js';
 import {
   SUJUD_SEVEN_POINTS,
   getMannequinPose,
@@ -51,7 +51,7 @@ function FacelessMannequinRig({ pose }: { pose: MannequinPose }) {
   const headColor = '#E2E8F0';
 
   return (
-    <group name="khushuk-faceless-mannequin">
+    <group name="khusyuk-faceless-mannequin">
       {/* Faceless stylized head sphere */}
       <mesh position={pose.head.position} rotation={pose.head.rotation} castShadow>
         <sphereGeometry args={[0.115, 24, 24]} />

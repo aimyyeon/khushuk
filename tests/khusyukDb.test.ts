@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  createKhushukDb,
+  createKhusyukDb,
   listBookmarks,
   listRecentQuizSessions,
   listRetentionItems,
@@ -9,13 +9,13 @@ import {
   saveUserSettings,
   toggleBookmark,
   upsertRetentionItem,
-  type KhushukDatabase,
-} from '../src/db/khushukDb.js';
+  type KhusyukDatabase,
+} from '../src/db/khusyukDb.js';
 
-const openDbs: KhushukDatabase[] = [];
+const openDbs: KhusyukDatabase[] = [];
 
-function createTestDb(suffix: string): KhushukDatabase {
-  const db = createKhushukDb(`khushuk_test_${suffix}_${Date.now()}_${Math.random()}`);
+function createTestDb(suffix: string): KhusyukDatabase {
+  const db = createKhusyukDb(`khusyuk_test_${suffix}_${Date.now()}_${Math.random()}`);
   openDbs.push(db);
   return db;
 }
@@ -27,7 +27,7 @@ afterEach(async () => {
   }
 });
 
-describe('Dexie IndexedDB Store (khushukDb)', () => {
+describe('Dexie IndexedDB Store (khusyukDb)', () => {
   it('defaults to BM language with Rumi transliteration OFF and persists updates', async () => {
     const db = createTestDb('settings');
 

@@ -10,10 +10,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['khushuk-logo.jpeg', 'offline.html'],
+      includeAssets: ['khusyuk-logo.jpeg', 'offline.html'],
       manifest: {
-        name: 'Khushuk — Interactive Solat Meaning & Fiqh Companion',
-        short_name: 'Khushuk',
+        name: 'Khusyuk — Interactive Solat Meaning & Fiqh Companion',
+        short_name: 'Khusyuk',
         description:
           "Offline-capable pre-prayer trainer and active-recall companion for Mazhab Syafi'i solat comprehension.",
         theme_color: '#0F766E',
@@ -24,7 +24,7 @@ export default defineConfig({
         scope: basePath,
         icons: [
           {
-            src: 'khushuk-logo.jpeg',
+            src: 'khusyuk-logo.jpeg',
             sizes: '2048x2048',
             type: 'image/jpeg',
             purpose: 'any maskable',
@@ -39,7 +39,7 @@ export default defineConfig({
             urlPattern: /\.(?:opus|mp3|ogg|m4a)$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'khushuk-verified-audio-v1',
+              cacheName: 'khusyuk-verified-audio-v1',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 90,
@@ -54,7 +54,7 @@ export default defineConfig({
             urlPattern: /\.glb$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'khushuk-3d-assets-v1',
+              cacheName: 'khusyuk-3d-assets-v1',
               expiration: {
                 maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

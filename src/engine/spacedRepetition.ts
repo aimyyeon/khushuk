@@ -1,4 +1,4 @@
-import type { QuizModuleType, RetentionItemRecord } from '../db/khushukDb.js';
+import type { QuizModuleType, RetentionItemRecord } from '../db/khusyukDb.js';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const MIN_EASE_FACTOR = 1.3;
@@ -12,7 +12,7 @@ export interface RetentionSummary {
 }
 
 /**
- * Pure SM-2 inspired spaced-repetition update for Khushuk active recall items.
+ * Pure SM-2 inspired spaced-repetition update for Khusyuk active recall items.
  */
 export function computeNextReview(
   existing: RetentionItemRecord | undefined,

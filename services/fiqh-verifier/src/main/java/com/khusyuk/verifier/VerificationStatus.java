@@ -1,4 +1,4 @@
-package com.khushuk.verifier;
+package com.khusyuk.verifier;
 
 /**
  * Canonical theological verification lifecycle defined in README.md Section 2:

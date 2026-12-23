@@ -1,4 +1,4 @@
-name: CI & Deploy Khushuk PWA
+name: CI & Deploy Khusyuk PWA
 
 on:
   push:
@@ -51,17 +51,17 @@ jobs:
       - name: Compile & run Java 21 Fiqh Citation Verifier
         run: |
           javac -d services/fiqh-verifier/build \
-            services/fiqh-verifier/src/main/java/com/khushuk/verifier/*.java \
-            services/fiqh-verifier/src/test/java/com/khushuk/verifier/*.java
-          java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukVerifierTest
-          java -cp services/fiqh-verifier/build com.khushuk.verifier.KhushukDatasetVerifier --data-dir src/data
+            services/fiqh-verifier/src/main/java/com/khusyuk/verifier/*.java \
+            services/fiqh-verifier/src/test/java/com/khusyuk/verifier/*.java
+          java -cp services/fiqh-verifier/build com.khusyuk.verifier.KhusyukVerifierTest
+          java -cp services/fiqh-verifier/build com.khusyuk.verifier.KhusyukDatasetVerifier --data-dir src/data
 
       - name: Run Vitest unit suite & coverage gate
         run: npm run test:coverage
 
       - name: Build production PWA bundle
         env:
-          VITE_BASE_PATH: /khushuk/
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
 
       - name: Upload GitHub Pages artifact

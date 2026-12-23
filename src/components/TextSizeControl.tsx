@@ -6,7 +6,7 @@ import {
   TEXT_SIZE_STEP_PERCENT,
   normalizeTextSizePercent,
   type AppLanguage,
-} from '../db/khushukDb.js';
+} from '../db/khusyukDb.js';
 
 export function stepTextSizePercent(current: number, delta: -1 | 1): number {
   const safeCurrent = normalizeTextSizePercent(current);

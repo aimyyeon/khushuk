@@ -16,7 +16,7 @@ import rawRecitations from './data/recitations.json';
 import rawSteps from './data/steps.json';
 import {
   DEFAULT_USER_SETTINGS,
-  khushukDb,
+  khusyukDb,
   listBookmarks,
   listRecentQuizSessions,
   listRetentionItems,
@@ -27,11 +27,11 @@ import {
   upsertRetentionItem,
   type AppLanguage,
   type BookmarkRecord,
-  type KhushukDatabase,
+  type KhusyukDatabase,
   type QuizSessionRecord,
   type RetentionItemRecord,
   type UserSettings,
-} from './db/khushukDb.js';
+} from './db/khusyukDb.js';
 import {
   createStructuralPreviewDataset,
   parseAndValidateDatasetBundle,
@@ -50,11 +50,11 @@ type ActiveTab = 'flow' | 'bookmarks' | 'more';
 type MoreToolTab = 'recall' | 'matrix';
 
 export interface AppProps {
-  db?: KhushukDatabase;
+  db?: KhusyukDatabase;
   initialBundle?: DatasetLoadBundle;
 }
 
-export function App({ db = khushukDb, initialBundle }: AppProps) {
+export function App({ db = khusyukDb, initialBundle }: AppProps) {
   const staticBundle = useMemo(
     () =>
       initialBundle ??
@@ -86,7 +86,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     document.documentElement.dataset.textSize = percentStr;
     document.documentElement.style.fontSize = `${settings.textSize}%`;
     try {
-      window.localStorage.setItem('khushuk_text_size', percentStr);
+      window.localStorage.setItem('khusyuk_text_size', percentStr);
     } catch {
       // Ignore storage restrictions in private browsing or test sandboxes
     }
@@ -257,21 +257,21 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   const lang = settings.language;
 
   return (
-    <div className="min-h-[100dvh] bg-khushuk-surface text-slate-900">
+    <div className="min-h-[100dvh] bg-khusyuk-surface text-slate-900">
       {/* Sticky Top App Bar (Compact on Phone, Full on Desktop) */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md">
         <div className="relative mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <img
-                src={`${import.meta.env.BASE_URL}khushuk-logo.jpeg`}
-                alt="Khushuk logo"
+                src={`${import.meta.env.BASE_URL}khusyuk-logo.jpeg`}
+                alt="Khusyuk logo"
                 className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/80 bg-[#f5f5f0] object-cover shadow-sm sm:h-10 sm:w-10"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <h1 className="text-base font-extrabold tracking-tight text-slate-900">
-                    Khushuk
+                    Khusyuk
                   </h1>
                   <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-teal-800 ring-1 ring-teal-200">
                     {MAZHAB_PROFILES[settings.activeMazhab].shortLabel}

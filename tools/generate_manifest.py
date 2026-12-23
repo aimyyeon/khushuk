@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Khushuk Offline Dataset Integrity & SHA-256 Manifest Generator.
+Khusyuk Offline Dataset Integrity & SHA-256 Manifest Generator.
 
 Produces a deterministic cryptographic manifest of curated JSON stores in
 src/data/ so asatizah sign-offs and CI pipelines can detect silent dataset drift.
@@ -55,7 +55,7 @@ def build_integrity_manifest(data_dir: Path, generated_at: str | None = None) ->
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate SHA-256 manifest for Khushuk datasets.")
+    parser = argparse.ArgumentParser(description="Generate SHA-256 manifest for Khusyuk datasets.")
     parser.add_argument("--data-dir", type=Path, default=Path("src/data"))
     parser.add_argument(
         "--out",
