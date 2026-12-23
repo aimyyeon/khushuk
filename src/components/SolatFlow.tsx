@@ -23,6 +23,7 @@ import type { FiqhRule, KhushukDataset, MazhabId } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
 import { PrayerSimulator } from './PrayerSimulator.js';
+import { scrollToStepTop } from './scrollHelpers.js';
 import { WordExplorer } from './WordExplorer.js';
 
 const LazyPostureViewport3D = lazy(() => import('./PostureViewport3D.js'));
@@ -62,16 +63,8 @@ export function SolatFlow({
     return matched?.type ?? 'fardhu';
   });
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const stepTopRef = useRef<HTMLElement | null>(null);
   const prevStepKeyRef = useRef<string | null>(null);
-
-  const scrollToTop = () => {
-    if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
-    try {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    } catch {
-      window.scrollTo(0, 0);
-    }
-  };
 
   useEffect(() => {
     if (!activePrayerId) return;
@@ -104,7 +97,7 @@ export function SolatFlow({
   useEffect(() => {
     if (!stepKey) return;
     if (prevStepKeyRef.current !== null && prevStepKeyRef.current !== stepKey) {
-      scrollToTop();
+      scrollToStepTop(stepTopRef.current);
     }
     prevStepKeyRef.current = stepKey;
   }, [stepKey]);
@@ -134,9 +127,7 @@ export function SolatFlow({
   const stepBookmarked = currentEntry ? isBookmarked('step', currentEntry.step.id) : false;
 
   const goToStep = (nextIndex: number) => {
-    if (nextIndex === clampedIndex) {
-      scrollToTop();
-    }
+    scrollToStepTop(stepTopRef.current);
     onSelectStepIndex(nextIndex);
   };
 
@@ -287,7 +278,8 @@ export function SolatFlow({
         <>
           {/* Zone 2: Unified Step Hero, Progress & Quick-Skip Card */}
           <section
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            ref={stepTopRef}
+            className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -528,9 +520,13 @@ export function SolatFlow({
             </div>
           )}
 
-          {/* Zone 3: Focused Study Area (Posture Viewer + Word-by-Word Recitations) */}
+          {/* Zone 3: Focused Study Area (Recitation first on mobile, side-by-side on desktop) */}
           <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-start">
-            <div className="space-y-2.5 lg:sticky lg:top-24 lg:col-span-5">
+            <div
+              className={`space-y-2.5 lg:sticky lg:top-24 lg:order-1 lg:col-span-5 ${
+                groupedRecitations.length > 0 ? 'order-2' : 'order-1'
+              }`}
+            >
               {currentEntry.step.postureDiagram2D === 'tertib' ? (
                 <div
                   data-testid="tertib-info-card"
@@ -625,7 +621,11 @@ export function SolatFlow({
               )}
             </div>
 
-            <div className="space-y-4 lg:col-span-7">
+            <div
+              className={`space-y-4 lg:order-2 lg:col-span-7 ${
+                groupedRecitations.length > 0 ? 'order-1' : 'order-2'
+              }`}
+            >
               {groupedRecitations.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 sm:p-6">
                   {language === 'bm'

@@ -79,6 +79,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   }>({ rule: null, scope: 'posture' });
   const [textSizeOpen, setTextSizeOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const settingsTouchedRef = useRef(false);
 
   useEffect(() => {
     document.documentElement.dataset.textSize = settings.textSize;
@@ -129,7 +130,9 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             listRecentQuizSessions(10, db),
           ]);
         if (!mounted) return;
-        setSettings(loadedSettings);
+        if (!settingsTouchedRef.current) {
+          setSettings(loadedSettings);
+        }
         setBookmarks(loadedBookmarks);
         setRetentionItems(loadedRetention);
         setRecentSessions(loadedSessions);
@@ -145,6 +148,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
 
   const updateSettings = useCallback(
     async (patch: Partial<UserSettings>) => {
+      settingsTouchedRef.current = true;
       setSettings((prev) => ({ ...prev, ...patch }));
       try {
         const next = await saveUserSettings(patch, db);

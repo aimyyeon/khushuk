@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Brain, CheckCircle2, Clock, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Brain, CheckCircle2, ChevronRight, Clock, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import type {
   AppLanguage,
   QuizModuleType,
@@ -18,6 +18,7 @@ import {
   computeRetentionSummary,
 } from '../engine/spacedRepetition.js';
 import type { KhushukDataset, MazhabId } from '../types/domain.js';
+import { scrollToStepTop } from './scrollHelpers.js';
 
 const QUIZ_DURATION_SECONDS = 120;
 
@@ -90,6 +91,7 @@ export function ActiveRecallQuiz({
   const [results, setResults] = useState<QuizAnswerResult[]>([]);
   const [remainingSec, setRemainingSec] = useState(QUIZ_DURATION_SECONDS);
   const [phase, setPhase] = useState<'idle' | 'active' | 'finished'>('idle');
+  const quizCardRef = useRef<HTMLElement | null>(null);
 
   const retentionSummary = computeRetentionSummary(retentionItems);
 
@@ -166,10 +168,12 @@ export function ActiveRecallQuiz({
   const handleNext = () => {
     if (currentIndex + 1 >= questions.length) {
       void finishSession(results, QUIZ_DURATION_SECONDS - remainingSec);
+      scrollToStepTop(quizCardRef.current);
       return;
     }
     setCurrentIndex((prev) => prev + 1);
     setSelectedChoice(null);
+    scrollToStepTop(quizCardRef.current);
   };
 
   const currentQuestion = questions[currentIndex];
@@ -258,7 +262,11 @@ export function ActiveRecallQuiz({
 
       {/* Active Quiz Session */}
       {phase === 'active' && currentQuestion && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className={selectedChoice !== null ? 'pb-44 md:pb-28' : undefined}>
+          <section
+            ref={quizCardRef}
+            className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+          >
           <div className="flex items-center justify-between gap-3 pb-2.5">
             <span className="text-xs font-bold uppercase tracking-wide text-teal-700">
               {language === 'bm'
@@ -357,49 +365,66 @@ export function ActiveRecallQuiz({
           </div>
 
           {selectedChoice !== null && (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:mt-5">
-              <div className="flex items-center gap-2 text-sm font-bold">
-                {selectedChoice === currentQuestion.correctChoiceId ? (
-                  <>
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                    <span className="text-emerald-800">
-                      {language === 'bm' ? 'Tepat!' : 'Correct!'}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <XCircle className="h-5 w-5 text-red-600" />
-                    <span className="text-red-800">
-                      {language === 'bm' ? 'Cuba ingat lagi' : 'Keep practicing'}
-                    </span>
-                  </>
-                )}
-              </div>
-              <p className="mt-1.5 text-sm text-slate-700">
-                {language === 'bm'
-                  ? currentQuestion.explanationBM
-                  : currentQuestion.explanationEN}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                {language === 'bm' ? 'Rujukan:' : 'Source:'} {currentQuestion.sourceCitation}
-              </p>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="mt-4 min-h-[44px] w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white active:scale-[0.98] hover:bg-teal-800 sm:w-auto sm:py-2"
+            <div
+              data-testid="quiz-next-dock"
+              className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 px-3 md:bottom-4 md:px-4"
+            >
+              <div
+                className={`khushuk-drawer-enter mx-auto flex max-w-5xl flex-col gap-2.5 rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4 ${
+                  selectedChoice === currentQuestion.correctChoiceId
+                    ? 'border-emerald-300 bg-emerald-50/95'
+                    : 'border-red-300 bg-red-50/95'
+                }`}
               >
-                {currentIndex + 1 >= questions.length
-                  ? language === 'bm'
-                    ? 'Lihat Keputusan'
-                    : 'View Summary'
-                  : language === 'bm'
-                    ? 'Soalan Seterusnya'
-                    : 'Next Question'}
-              </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 text-sm font-bold">
+                    {selectedChoice === currentQuestion.correctChoiceId ? (
+                      <>
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                        <span className="text-emerald-900">
+                          {language === 'bm' ? 'Tepat!' : 'Correct!'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-5 w-5 shrink-0 text-red-600" />
+                        <span className="text-red-900">
+                          {language === 'bm' ? 'Cuba ingat lagi' : 'Keep practicing'}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-800 sm:text-sm">
+                    {language === 'bm'
+                      ? currentQuestion.explanationBM
+                      : currentQuestion.explanationEN}
+                  </p>
+                  <p className="mt-0.5 truncate text-[0.6875rem] text-slate-600">
+                    {language === 'bm' ? 'Rujukan:' : 'Source:'} {currentQuestion.sourceCitation}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition active:scale-[0.98] hover:bg-teal-800 sm:w-auto"
+                >
+                  <span>
+                    {currentIndex + 1 >= questions.length
+                      ? language === 'bm'
+                        ? 'Lihat Keputusan'
+                        : 'View Summary'
+                      : language === 'bm'
+                        ? 'Soalan Seterusnya'
+                        : 'Next Question'}
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
-        </section>
+          </section>
+        </div>
       )}
 
       {/* Finished Summary */}

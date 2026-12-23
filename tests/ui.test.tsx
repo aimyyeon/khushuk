@@ -116,9 +116,13 @@ describe('Phase 2 MVP Web App UI', () => {
     await user.click(screen.getByRole('button', { name: /Modul C: Pengelasan Fiqh/i }));
     expect(screen.getByText(/Soalan 1 \//i)).toBeInTheDocument();
 
-    // Answer the first question and wait for retention update to persist
+    // Answer the first question and verify the fixed bottom Next Question dock appears
     await user.click(screen.getByRole('button', { name: /Rukun \/ Wajib/i }));
-    expect(await screen.findByRole('button', { name: /Soalan Seterusnya/i })).toBeInTheDocument();
+    const nextDock = await screen.findByTestId('quiz-next-dock');
+    expect(nextDock).toHaveClass('fixed');
+    const nextBtn = within(nextDock).getByRole('button', { name: /Soalan Seterusnya/i });
+    await user.click(nextBtn);
+    expect(await screen.findByText(/Soalan 2 \//i)).toBeInTheDocument();
   });
 
   it('lazy-loads the Phase 3 3D Posture Engine with gender toggles and 7 Sujud markers', async () => {
@@ -317,6 +321,12 @@ describe('Phase 2 MVP Web App UI', () => {
       const quickJump = screen.getByTestId('solat-quick-jump');
       await user.click(within(quickJump).getByRole('button', { name: /^R2$/i }));
       expect(await screen.findByText(/Rakaat 2 of 2/i)).toBeInTheDocument();
+      expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+
+      // Also verify Recitation Simulator scrolls to top on Next Cue
+      await user.click(screen.getByRole('button', { name: /Recitation Simulator/i }));
+      scrollToSpy.mockClear();
+      await user.click(screen.getByRole('button', { name: /Next Cue/i }));
       expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
     } finally {
       scrollToSpy.mockRestore();

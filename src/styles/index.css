@@ -9,6 +9,7 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: contain;
+    overflow-anchor: none;
   }
 
   html[data-text-size='sm'] {

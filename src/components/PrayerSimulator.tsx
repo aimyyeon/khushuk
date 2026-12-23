@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDownUp,
@@ -27,6 +27,7 @@ import {
 import type { FiqhRule, KhushukDataset, MazhabId, PrayerTemplate } from '../types/domain.js';
 import { FiqhBadge } from './FiqhBadge.js';
 import { PostureDiagram2D } from './PostureDiagram2D.js';
+import { scrollToStepTop } from './scrollHelpers.js';
 
 export interface PrayerSimulatorProps {
   dataset: KhushukDataset;
@@ -72,6 +73,7 @@ export function PrayerSimulator({
   const [isPlaying, setIsPlaying] = useState(false);
   const [pace, setPace] = useState<SimulationPace>('normal');
   const [inspectedTokenPos, setInspectedTokenPos] = useState<number | null>(null);
+  const cueTopRef = useRef<HTMLElement | null>(null);
 
   const cues = useMemo(
     () => buildPrayerSimulationScript(dataset, prayer, activeMazhab, variantOverrides),
@@ -145,12 +147,14 @@ export function PrayerSimulator({
   const handleSelectCue = (nextIndex: number) => {
     setCueIndex(Math.min(Math.max(0, nextIndex), cues.length - 1));
     setInspectedTokenPos(null);
+    scrollToStepTop(cueTopRef.current);
   };
 
   const handleRestart = () => {
     setIsPlaying(false);
     setCueIndex(0);
     setInspectedTokenPos(null);
+    scrollToStepTop(cueTopRef.current);
   };
 
   const handleTogglePlay = () => {
@@ -264,7 +268,8 @@ export function PrayerSimulator({
       {/* Active Cue Stage: Action Guidance + Arabic Recitation + Posture Preview */}
       <div className="grid gap-4 lg:grid-cols-12">
         <section
-          className={`rounded-2xl border p-4 shadow-sm sm:p-5 lg:col-span-7 ${
+          ref={cueTopRef}
+          className={`scroll-mt-24 rounded-2xl border p-4 shadow-sm sm:p-5 lg:col-span-7 ${
             currentCue.isTakbirTransition
               ? 'border-amber-300 bg-amber-50/40'
               : 'border-slate-200 bg-white'
