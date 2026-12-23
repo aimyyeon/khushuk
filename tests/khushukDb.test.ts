@@ -36,7 +36,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
       language: 'bm',
       activeMazhab: 'syafii',
       showTransliteration: false,
-      textSize: 'md',
+      textSize: 100,
       activePrayerId: null,
       activeStepIndex: 0,
     });
@@ -46,7 +46,7 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
         language: 'en',
         activeMazhab: 'maliki',
         showTransliteration: true,
-        textSize: 'lg',
+        textSize: 120,
         activePrayerId: 'subuh',
         activeStepIndex: 3,
       },
@@ -56,19 +56,33 @@ describe('Dexie IndexedDB Store (khushukDb)', () => {
       language: 'en',
       activeMazhab: 'maliki',
       showTransliteration: true,
-      textSize: 'lg',
+      textSize: 120,
       activePrayerId: 'subuh',
       activeStepIndex: 3,
     });
 
-    await saveUserSettings({ textSize: 'sm' }, db);
-    expect((await loadUserSettings(db)).textSize).toBe('sm');
-    await saveUserSettings({ textSize: 'xl' }, db);
-    expect((await loadUserSettings(db)).textSize).toBe('xl');
+    await saveUserSettings({ textSize: 80 }, db);
+    expect((await loadUserSettings(db)).textSize).toBe(80);
+    await saveUserSettings({ textSize: 150 }, db);
+    expect((await loadUserSettings(db)).textSize).toBe(150);
 
-    // Invalid textSize falls back safely to 'md'
+    // Clamps out-of-range percentages safely
+    await saveUserSettings({ textSize: 20 }, db);
+    expect((await loadUserSettings(db)).textSize).toBe(70);
+    await saveUserSettings({ textSize: 250 }, db);
+    expect((await loadUserSettings(db)).textSize).toBe(150);
+
+    // Legacy preset values migrate cleanly to percentages
+    await db.preferences.put({ key: 'textSize', value: 'sm' });
+    expect((await loadUserSettings(db)).textSize).toBe(90);
+    await db.preferences.put({ key: 'textSize', value: 'lg' });
+    expect((await loadUserSettings(db)).textSize).toBe(115);
+    await db.preferences.put({ key: 'textSize', value: 'xl' });
+    expect((await loadUserSettings(db)).textSize).toBe(130);
+
+    // Invalid textSize falls back safely to 100
     await db.preferences.put({ key: 'textSize', value: 'huge' });
-    expect((await loadUserSettings(db)).textSize).toBe('md');
+    expect((await loadUserSettings(db)).textSize).toBe(100);
 
     await saveUserSettings({ activeMazhab: 'hanafi' }, db);
     expect((await loadUserSettings(db)).activeMazhab).toBe('hanafi');

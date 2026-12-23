@@ -31,7 +31,6 @@ import {
   type KhushukDatabase,
   type QuizSessionRecord,
   type RetentionItemRecord,
-  type TextSizePreset,
   type UserSettings,
 } from './db/khushukDb.js';
 import {
@@ -46,7 +45,7 @@ import { ActiveRecallQuiz } from './components/ActiveRecallQuiz.js';
 import { CitationDrawer } from './components/CitationDrawer.js';
 import { MazhabMatrix } from './components/MazhabMatrix.js';
 import { SolatFlow } from './components/SolatFlow.js';
-import { TextSizeButton, TextSizePanel } from './components/TextSizeControl.js';
+import { TextSizeControl } from './components/TextSizeControl.js';
 
 type ActiveTab = 'flow' | 'bookmarks' | 'more';
 type MoreToolTab = 'recall' | 'matrix';
@@ -80,46 +79,18 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     rule: FiqhRule | null;
     scope: 'posture' | 'recitation';
   }>({ rule: null, scope: 'posture' });
-  const [textSizeOpen, setTextSizeOpen] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
   const settingsTouchedRef = useRef(false);
 
   useEffect(() => {
-    document.documentElement.dataset.textSize = settings.textSize;
+    const percentStr = String(settings.textSize);
+    document.documentElement.dataset.textSize = percentStr;
+    document.documentElement.style.fontSize = `${settings.textSize}%`;
     try {
-      window.localStorage.setItem('khushuk_text_size', settings.textSize);
+      window.localStorage.setItem('khushuk_text_size', percentStr);
     } catch {
       // Ignore storage restrictions in private browsing or test sandboxes
     }
   }, [settings.textSize]);
-
-  useEffect(() => {
-    if (!textSizeOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setTextSizeOpen(false);
-      }
-    };
-    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      if (
-        headerRef.current &&
-        event.target instanceof Node &&
-        !headerRef.current.contains(event.target)
-      ) {
-        setTextSizeOpen(false);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('touchstart', handlePointerDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('touchstart', handlePointerDown);
-    };
-  }, [textSizeOpen]);
 
   useEffect(() => {
     let mounted = true;
@@ -172,7 +143,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     void updateSettings({ showTransliteration: !settings.showTransliteration });
   };
 
-  const handleChangeTextSize = (nextSize: TextSizePreset) => {
+  const handleChangeTextSize = (nextSize: number) => {
     void updateSettings({ textSize: nextSize });
   };
 
@@ -285,10 +256,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   return (
     <div className="min-h-[100dvh] bg-khushuk-surface text-slate-900">
       {/* Sticky Top App Bar (Compact on Phone, Full on Desktop) */}
-      <header
-        ref={headerRef}
-        className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md"
-      >
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md">
         <div className="relative mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
@@ -313,78 +281,70 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:gap-2">
-            {/* Global Mazhab Switcher (Phase 4) */}
-            <label className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-900">
-              <Scale className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-              <select
-                aria-label={lang === 'bm' ? 'Pilih Mazhab' : 'Select Mazhab'}
-                value={settings.activeMazhab}
-                onChange={(e) =>
-                  void updateSettings({
-                    activeMazhab: e.target.value as MazhabId,
-                    activeStepIndex: 0,
-                  })
+          <div className="flex flex-wrap items-center justify-between gap-1.5 sm:justify-end sm:gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {/* Global Mazhab Switcher (Phase 4) */}
+              <label className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-900">
+                <Scale className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                <select
+                  aria-label={lang === 'bm' ? 'Pilih Mazhab' : 'Select Mazhab'}
+                  value={settings.activeMazhab}
+                  onChange={(e) =>
+                    void updateSettings({
+                      activeMazhab: e.target.value as MazhabId,
+                      activeStepIndex: 0,
+                    })
+                  }
+                  className="bg-transparent text-xs font-bold text-teal-900 focus:outline-none"
+                >
+                  {MAZHAB_LIST.map((m) => (
+                    <option key={m} value={m}>
+                      {MAZHAB_PROFILES[m].shortLabel}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {/* Persistent BM / EN Language Toggle (shows target language to switch to) */}
+              <button
+                type="button"
+                onClick={handleToggleLanguage}
+                className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 active:scale-[0.98] hover:bg-slate-100 sm:px-3"
+                aria-label="Toggle language BM or EN"
+                title={
+                  lang === 'bm'
+                    ? 'Tukar ke Bahasa Inggeris (EN)'
+                    : 'Switch to Bahasa Melayu (BM)'
                 }
-                className="bg-transparent text-xs font-bold text-teal-900 focus:outline-none"
               >
-                {MAZHAB_LIST.map((m) => (
-                  <option key={m} value={m}>
-                    {MAZHAB_PROFILES[m].shortLabel}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {/* Persistent BM / EN Language Toggle (shows target language to switch to) */}
-            <button
-              type="button"
-              onClick={handleToggleLanguage}
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 active:scale-[0.98] hover:bg-slate-100"
-              aria-label="Toggle language BM or EN"
-              title={
-                lang === 'bm'
-                  ? 'Tukar ke Bahasa Inggeris (EN)'
-                  : 'Switch to Bahasa Melayu (BM)'
-              }
-            >
-              <Languages className="h-3.5 w-3.5 text-teal-700" />
-              <span>{lang === 'en' ? 'BM' : 'EN'}</span>
-            </button>
+                <Languages className="h-3.5 w-3.5 text-teal-700" />
+                <span>{lang === 'en' ? 'BM' : 'EN'}</span>
+              </button>
 
-            {/* Opt-In Rumi Transliteration Toggle (OFF by default per PRD FR-3) */}
-            <button
-              type="button"
-              onClick={handleToggleTransliteration}
-              aria-pressed={settings.showTransliteration}
-              className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
-                settings.showTransliteration
-                  ? 'border-amber-300 bg-amber-50 text-amber-900'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-              }`}
-            >
-              <span>
-                {lang === 'bm' ? 'Rumi:' : 'Rumi:'}{' '}
-                {settings.showTransliteration ? 'ON' : 'OFF'}
-              </span>
-            </button>
+              {/* Opt-In Rumi Transliteration Toggle (OFF by default per PRD FR-3) */}
+              <button
+                type="button"
+                onClick={handleToggleTransliteration}
+                aria-pressed={settings.showTransliteration}
+                className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition active:scale-[0.98] sm:px-3 ${
+                  settings.showTransliteration
+                    ? 'border-amber-300 bg-amber-50 text-amber-900'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <span>
+                  {lang === 'bm' ? 'Rumi:' : 'Rumi:'}{' '}
+                  {settings.showTransliteration ? 'ON' : 'OFF'}
+                </span>
+              </button>
+            </div>
 
-            {/* Persistent Text Size Adjustment Control (visible on every page) */}
-            <TextSizeButton
-              value={settings.textSize}
-              language={lang}
-              isOpen={textSizeOpen}
-              onToggleOpen={() => setTextSizeOpen((prev) => !prev)}
-            />
-          </div>
-
-          {textSizeOpen && (
-            <TextSizePanel
+            {/* Persistent Percentage Text Size Control (- 100% +) across all pages */}
+            <TextSizeControl
               value={settings.textSize}
               language={lang}
               onChange={handleChangeTextSize}
-              onClose={() => setTextSizeOpen(false)}
             />
-          )}
+          </div>
         </div>
       </header>
 

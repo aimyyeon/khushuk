@@ -502,13 +502,13 @@ export function PostureDiagram2D({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 lg:p-4">
+      <div className="mb-2 flex items-center justify-between gap-2 lg:mb-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-teal-700 lg:text-xs">
             {language === 'bm' ? 'Diagram Postur 2D' : '2D Posture Diagram'}
           </p>
-          <h3 className="text-sm font-bold text-slate-900">
+          <h3 className="truncate text-xs font-bold text-slate-900 sm:text-sm">
             {language === 'bm' ? spec.labelBM : spec.labelEN}
           </h3>
         </div>
@@ -520,7 +520,7 @@ export function PostureDiagram2D({
           <button
             type="button"
             onClick={() => handleViewChange('side')}
-            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
+            className={`min-h-[30px] rounded-md px-2.5 py-0.5 transition lg:min-h-[34px] lg:px-3 lg:py-1 ${
               view === 'side' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -529,7 +529,7 @@ export function PostureDiagram2D({
           <button
             type="button"
             onClick={() => handleViewChange('front')}
-            className={`min-h-[34px] rounded-md px-3 py-1 transition ${
+            className={`min-h-[30px] rounded-md px-2.5 py-0.5 transition lg:min-h-[34px] lg:px-3 lg:py-1 ${
               view === 'front' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -538,86 +538,89 @@ export function PostureDiagram2D({
         </div>
       </div>
 
-      <div className="relative flex justify-center rounded-xl border border-slate-100 bg-slate-50/70 p-2">
-        <svg
-          viewBox="0 0 240 212"
-          className="h-52 w-full max-w-[260px] sm:h-56"
-          role="img"
-          aria-label={language === 'bm' ? spec.labelBM : spec.labelEN}
-        >
-          {renderPostureFigure(spec.key, view, handPosture)}
-          {hotspots.map((spot) => {
-            const isSelected = currentHotspot?.id === spot.id;
-            return (
-              <g
-                key={spot.id}
-                role="button"
-                tabIndex={0}
-                aria-label={language === 'bm' ? spot.titleBM : spot.titleEN}
-                onClick={() => setActiveId(spot.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveId(spot.id);
-                  }
-                }}
-                className="cursor-pointer focus:outline-none"
-              >
-                {/* Invisible enlarged hit area for phone touch ergonomics */}
-                <circle cx={spot.cx} cy={spot.cy} r={18} fill="transparent" />
-                <circle
-                  cx={spot.cx}
-                  cy={spot.cy}
-                  r={isSelected ? 11 : 9}
-                  fill={isSelected ? '#DC2626' : '#0F766E'}
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                />
-                <text
-                  x={spot.cx}
-                  y={spot.cy + 3.5}
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  {spot.number}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {currentHotspot && (
-        <div className="mt-3 rounded-xl border border-teal-100 bg-teal-50/60 p-3">
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+      {/* Compact side-by-side posture strip on phone; full stacked layout on desktop */}
+      <div className="flex items-center gap-2.5 sm:gap-3 lg:block">
+        <div className="relative flex shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50/70 p-1.5 lg:p-2">
+          <svg
+            viewBox="0 0 240 212"
+            className="h-28 w-32 sm:h-32 sm:w-36 lg:h-56 lg:w-full lg:max-w-[260px]"
+            role="img"
+            aria-label={language === 'bm' ? spec.labelBM : spec.labelEN}
+          >
+            {renderPostureFigure(spec.key, view, handPosture)}
             {hotspots.map((spot) => {
-              const isSelected = spot.id === currentHotspot.id;
+              const isSelected = currentHotspot?.id === spot.id;
               return (
-                <button
+                <g
                   key={spot.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={language === 'bm' ? spot.titleBM : spot.titleEN}
                   onClick={() => setActiveId(spot.id)}
-                  className={`min-h-[34px] min-w-[36px] rounded-full px-3 py-1 text-xs font-semibold transition active:scale-[0.97] ${
-                    isSelected
-                      ? 'bg-red-600 text-white'
-                      : 'bg-white text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100'
-                  }`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveId(spot.id);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
                 >
-                  #{spot.number}
-                </button>
+                  {/* Invisible enlarged hit area for phone touch ergonomics */}
+                  <circle cx={spot.cx} cy={spot.cy} r={18} fill="transparent" />
+                  <circle
+                    cx={spot.cx}
+                    cy={spot.cy}
+                    r={isSelected ? 11 : 9}
+                    fill={isSelected ? '#DC2626' : '#0F766E'}
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                  />
+                  <text
+                    x={spot.cx}
+                    y={spot.cy + 3.5}
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize="10"
+                    fontWeight="700"
+                  >
+                    {spot.number}
+                  </text>
+                </g>
               );
             })}
-          </div>
-          <p className="text-sm font-semibold text-slate-900">
-            {language === 'bm' ? currentHotspot.titleBM : currentHotspot.titleEN}
-          </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-700">
-            {language === 'bm' ? currentHotspot.detailBM : currentHotspot.detailEN}
-          </p>
+          </svg>
         </div>
-      )}
+
+        {currentHotspot && (
+          <div className="min-w-0 flex-1 rounded-xl border border-teal-100 bg-teal-50/60 p-2.5 lg:mt-3 lg:p-3">
+            <div className="mb-1.5 flex flex-wrap items-center gap-1 lg:mb-2 lg:gap-1.5">
+              {hotspots.map((spot) => {
+                const isSelected = spot.id === currentHotspot.id;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => setActiveId(spot.id)}
+                    className={`min-h-[28px] min-w-[30px] rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold transition active:scale-[0.97] lg:min-h-[34px] lg:min-w-[36px] lg:px-3 lg:py-1 lg:text-xs ${
+                      isSelected
+                        ? 'bg-red-600 text-white'
+                        : 'bg-white text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100'
+                    }`}
+                  >
+                    #{spot.number}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs font-semibold text-slate-900 lg:text-sm">
+              {language === 'bm' ? currentHotspot.titleBM : currentHotspot.titleEN}
+            </p>
+            <p className="mt-0.5 text-[0.6875rem] leading-snug text-slate-700 lg:text-xs lg:leading-relaxed">
+              {language === 'bm' ? currentHotspot.detailBM : currentHotspot.detailEN}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

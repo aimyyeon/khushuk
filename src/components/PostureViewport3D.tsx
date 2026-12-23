@@ -204,7 +204,7 @@ export function PostureViewport3D({
   const webglSupported = useMemo(() => isWebGLAvailable(), []);
 
   const fallbackBox = (
-    <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-600">
+    <div className="flex h-40 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-600 sm:h-48 lg:h-64 lg:p-4">
       <Box className="mb-2 h-7 w-7 text-teal-700" />
       <p className="font-semibold text-slate-800">
         {language === 'bm'
@@ -220,8 +220,8 @@ export function PostureViewport3D({
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3.5 lg:p-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 lg:mb-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
             {language === 'bm'
@@ -269,7 +269,7 @@ export function PostureViewport3D({
 
       {webglSupported ? (
         <WebGLErrorBoundary fallback={fallbackBox}>
-          <div className="h-60 w-full touch-none overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-b from-slate-50 to-slate-100 sm:h-64">
+          <div className="h-40 w-full touch-none overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-b from-slate-50 to-slate-100 sm:h-48 lg:h-64">
             <Canvas shadows camera={{ position: [1.85, 1.35, 1.85], fov: 40 }}>
               <ambientLight intensity={0.7} />
               <directionalLight position={[3, 5, 3]} intensity={1.0} castShadow />
@@ -294,7 +294,7 @@ export function PostureViewport3D({
       )}
 
       {/* Kinematic Gender Posture Note */}
-      <div className="mt-3 rounded-xl border border-teal-100 bg-teal-50/50 p-3 text-xs text-slate-700">
+      <div className="mt-2.5 rounded-xl border border-teal-100 bg-teal-50/50 p-2.5 text-xs text-slate-700 lg:mt-3 lg:p-3">
         <p className="font-semibold text-teal-900">
           {language === 'bm' ? pose.elbowSpreadNoteBM : pose.elbowSpreadNoteEN}
         </p>

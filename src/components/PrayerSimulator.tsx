@@ -73,7 +73,7 @@ export function PrayerSimulator({
   const [isPlaying, setIsPlaying] = useState(false);
   const [pace, setPace] = useState<SimulationPace>('normal');
   const [inspectedTokenPos, setInspectedTokenPos] = useState<number | null>(null);
-  const cueTopRef = useRef<HTMLElement | null>(null);
+  const cueTopRef = useRef<HTMLDivElement | null>(null);
 
   const cues = useMemo(
     () => buildPrayerSimulationScript(dataset, prayer, activeMazhab, variantOverrides),
@@ -263,13 +263,105 @@ export function PrayerSimulator({
             ))}
           </div>
         </div>
+        {/* Prominent Rakaah Skipper & Step Cue Selector inside Simulator */}
+        <div
+          data-testid="simulator-quick-jump"
+          className="mt-3 space-y-2 rounded-xl border border-teal-200/80 bg-white/90 p-2.5 sm:p-3"
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[0.6875rem] font-extrabold uppercase tracking-wide text-teal-900">
+              {language === 'bm' ? 'Lompat Rakaat:' : 'Skip to Rakaah:'}
+            </span>
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label={language === 'bm' ? 'Pilih rakaat simulasi' : 'Jump to simulation rakaah'}
+            >
+              {timelineByRakaat.map(([rakaat, items]) => {
+                const firstCue = items[0];
+                if (!firstCue) return null;
+                const isActiveRakaat = rakaat === currentCue.rakaatIndex;
+                return (
+                  <button
+                    key={rakaat}
+                    type="button"
+                    onClick={() => handleSelectCue(firstCue.index)}
+                    aria-pressed={isActiveRakaat}
+                    className={`min-h-[32px] rounded-lg px-2.5 py-1 text-xs font-bold transition active:scale-[0.97] ${
+                      isActiveRakaat
+                        ? 'bg-teal-700 text-white shadow-sm'
+                        : 'border border-teal-200 bg-teal-50/50 text-teal-900 hover:bg-teal-100'
+                    }`}
+                  >
+                    {language === 'bm' ? `Rakaat ${rakaat}` : `Rakaah ${rakaat}`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={clampedIndex === 0}
+              onClick={() => handleSelectCue(clampedIndex - 1)}
+              aria-label={language === 'bm' ? 'Undur satu bacaan' : 'Go back one cue'}
+              className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-900 transition hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <select
+              aria-label={language === 'bm' ? 'Lompat ke bacaan' : 'Skip to recitation cue'}
+              value={clampedIndex}
+              onChange={(e) => {
+                const parsed = Number(e.target.value);
+                if (Number.isInteger(parsed) && parsed >= 0 && parsed < cues.length) {
+                  handleSelectCue(parsed);
+                }
+              }}
+              className="min-h-[38px] min-w-0 flex-1 rounded-xl border-2 border-teal-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 focus:border-teal-600 focus:outline-none sm:text-sm"
+            >
+              {timelineByRakaat.map(([rakaat, items]) => (
+                <optgroup
+                  key={rakaat}
+                  label={language === 'bm' ? `Rakaat ${rakaat}` : `Rakaah ${rakaat}`}
+                >
+                  {items.map((item) => (
+                    <option key={item.index} value={item.index}>
+                      {item.index + 1}.{' '}
+                      {language === 'bm'
+                        ? item.isTakbirTransition
+                          ? `Takbir Intiqal → ${item.stepNameBM}`
+                          : item.recitation.titleBM
+                        : item.isTakbirTransition
+                          ? `Transition Takbir → ${item.stepNameEN}`
+                          : item.recitation.titleEN}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            <button
+              type="button"
+              disabled={isLastCue}
+              onClick={() => handleSelectCue(clampedIndex + 1)}
+              aria-label={language === 'bm' ? 'Maju satu bacaan' : 'Advance one cue'}
+              className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Active Cue Stage: Action Guidance + Arabic Recitation + Posture Preview */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      {/* Active Cue Stage: Compact Posture on top on Phone followed by Sentences; Side-by-Side on Desktop */}
+      <div
+        ref={cueTopRef}
+        className="scroll-mt-24 grid gap-3.5 sm:gap-4 lg:grid-cols-12 lg:items-start"
+      >
         <section
-          ref={cueTopRef}
-          className={`scroll-mt-24 rounded-2xl border p-4 shadow-sm sm:p-5 lg:col-span-7 ${
+          data-testid="simulator-sentences-section"
+          className={`order-2 rounded-2xl border p-4 shadow-sm sm:p-5 lg:order-1 lg:col-span-7 ${
             currentCue.isTakbirTransition
               ? 'border-amber-300 bg-amber-50/40'
               : 'border-slate-200 bg-white'
@@ -484,8 +576,11 @@ export function PrayerSimulator({
           )}
         </section>
 
-        {/* Companion Posture Visual */}
-        <div className="lg:col-span-5">
+        {/* Companion Posture Visual (Top & Compact on Phone, Sticky Right on Desktop) */}
+        <div
+          data-testid="simulator-posture-section"
+          className="order-1 lg:sticky lg:top-24 lg:order-2 lg:col-span-5"
+        >
           <PostureDiagram2D
             diagramRef={currentCue.postureDiagram2D}
             language={language}

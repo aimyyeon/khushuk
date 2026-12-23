@@ -162,6 +162,7 @@ export function SolatFlow({
     tocByRakaat.set(item.rakaatIndex, list);
   }
 
+  const currentRakaatItems = currentEntry ? (tocByRakaat.get(currentEntry.rakaatIndex) ?? []) : [];
   const nextEntry = clampedIndex < sequence.length - 1 ? sequence[clampedIndex + 1] : undefined;
 
   return (
@@ -291,20 +292,19 @@ export function SolatFlow({
               />
             </div>
 
-            {/* Integrated Step Position & Skip-to-Part Toolbar */}
+            {/* Prominent Rakaah & Step Switcher Toolbar */}
             <div
               data-testid="solat-quick-jump"
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5 sm:px-5"
+              className="space-y-2.5 border-b border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-white to-emerald-50/70 px-3.5 py-3 sm:px-5 sm:py-3.5"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-slate-700">
-                  {language === 'bm'
-                    ? `Rakaat ${currentEntry.rakaatIndex} daripada ${selectedPrayer.rakaatCount} • Langkah ${clampedIndex + 1} / ${sequence.length}`
-                    : `Rakaat ${currentEntry.rakaatIndex} of ${selectedPrayer.rakaatCount} • Step ${clampedIndex + 1} / ${sequence.length}`}
-                </span>
-                {tocByRakaat.size > 1 && (
+              {/* Row 1: Rakaah Skip Bar + Progress Counter */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[0.6875rem] font-extrabold uppercase tracking-wide text-teal-900">
+                    {language === 'bm' ? 'Lompat Rakaat:' : 'Skip to Rakaah:'}
+                  </span>
                   <div
-                    className="inline-flex rounded-lg bg-white p-0.5 ring-1 ring-slate-200"
+                    className="flex flex-wrap items-center gap-1.5"
                     role="group"
                     aria-label={language === 'bm' ? 'Pilih rakaat' : 'Jump to rakaat'}
                   >
@@ -318,21 +318,39 @@ export function SolatFlow({
                           type="button"
                           onClick={() => goToStep(firstStep.sequenceIndex)}
                           aria-pressed={isActiveRakaat}
-                          className={`min-h-[28px] rounded-md px-2 py-0.5 text-xs font-bold transition ${
+                          className={`min-h-[34px] rounded-xl px-3 py-1 text-xs font-bold transition active:scale-[0.97] ${
                             isActiveRakaat
-                              ? 'bg-teal-700 text-white shadow-sm'
-                              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                              ? 'bg-teal-700 text-white shadow-sm ring-1 ring-teal-800/20'
+                              : 'border border-teal-200 bg-white text-teal-900 hover:bg-teal-100/70'
                           }`}
                         >
-                          R{rakaat}
+                          {language === 'bm' ? `Rakaat ${rakaat}` : `Rakaah ${rakaat}`}
                         </button>
                       );
                     })}
                   </div>
-                )}
+                </div>
+
+                <span className="rounded-full bg-teal-900/10 px-2.5 py-1 text-xs font-extrabold text-teal-950">
+                  {language === 'bm'
+                    ? `Rakaat ${currentEntry.rakaatIndex}/${selectedPrayer.rakaatCount} • Langkah ${clampedIndex + 1} / ${sequence.length}`
+                    : `Rakaah ${currentEntry.rakaatIndex} of ${selectedPrayer.rakaatCount} • Step ${clampedIndex + 1} / ${sequence.length}`}
+                </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Row 2: High-Visibility Step Selector + Quick Prev/Next + Full TOC */}
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  disabled={clampedIndex === 0}
+                  onClick={() => goToStep(clampedIndex - 1)}
+                  aria-label={language === 'bm' ? 'Undur satu langkah' : 'Go back one step'}
+                  title={language === 'bm' ? 'Undur satu langkah' : 'Go back one step'}
+                  className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-900 shadow-sm transition active:scale-[0.96] hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+
                 <select
                   aria-label={
                     language === 'bm' ? 'Pilih bahagian solat' : 'Skip to part of prayer'
@@ -344,10 +362,13 @@ export function SolatFlow({
                       goToStep(parsed);
                     }
                   }}
-                  className="min-h-[36px] max-w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-teal-500 focus:outline-none sm:max-w-[230px]"
+                  className="min-h-[40px] min-w-0 flex-1 rounded-xl border-2 border-teal-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm focus:border-teal-600 focus:outline-none sm:text-sm"
                 >
                   {Array.from(tocByRakaat.entries()).map(([rakaat, items]) => (
-                    <optgroup key={rakaat} label={`Rakaat ${rakaat}`}>
+                    <optgroup
+                      key={rakaat}
+                      label={language === 'bm' ? `Rakaat ${rakaat}` : `Rakaah ${rakaat}`}
+                    >
                       {items.map((item) => (
                         <option key={item.sequenceIndex} value={item.sequenceIndex}>
                           {item.sequenceIndex + 1}.{' '}
@@ -360,18 +381,63 @@ export function SolatFlow({
 
                 <button
                   type="button"
+                  disabled={clampedIndex >= sequence.length - 1}
+                  onClick={() => goToStep(clampedIndex + 1)}
+                  aria-label={language === 'bm' ? 'Maju satu langkah' : 'Advance one step'}
+                  title={language === 'bm' ? 'Maju satu langkah' : 'Advance one step'}
+                  className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm transition active:scale-[0.96] hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setTocOpen((v) => !v)}
                   aria-expanded={tocOpen}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-sm transition active:scale-[0.98] ${
                     tocOpen
-                      ? 'border-teal-300 bg-teal-50 text-teal-900'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                      ? 'border-teal-600 bg-teal-700 text-white'
+                      : 'border-teal-200 bg-white text-teal-900 hover:bg-teal-50'
                   }`}
                 >
-                  <ListOrdered className="h-3.5 w-3.5 text-teal-700" />
+                  <ListOrdered className="h-3.5 w-3.5 shrink-0" />
                   <span>{language === 'bm' ? 'Isi Kandungan (Tertib)' : 'Jumpable TOC (Tertib)'}</span>
                 </button>
               </div>
+
+              {/* Row 3: Quick Step Pill Strip for Current Rakaat */}
+              {currentRakaatItems.length > 1 && (
+                <div
+                  data-testid="rakaat-step-pills"
+                  className="flex snap-x gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+                  role="group"
+                  aria-label={
+                    language === 'bm'
+                      ? `Langkah dalam Rakaat ${currentEntry.rakaatIndex}`
+                      : `Steps in Rakaah ${currentEntry.rakaatIndex}`
+                  }
+                >
+                  {currentRakaatItems.map((item) => {
+                    const isCurrent = item.sequenceIndex === clampedIndex;
+                    return (
+                      <button
+                        key={item.sequenceIndex}
+                        type="button"
+                        onClick={() => goToStep(item.sequenceIndex)}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        className={`min-h-[32px] shrink-0 snap-start rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.97] ${
+                          isCurrent
+                            ? 'bg-teal-700 text-white shadow-sm'
+                            : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900'
+                        }`}
+                      >
+                        {item.sequenceIndex + 1}.{' '}
+                        {language === 'bm' ? item.step.nameBM : item.step.nameEN}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Active Step Title, Ruling & Mandatory Tuma'ninah */}
@@ -520,13 +586,14 @@ export function SolatFlow({
             </div>
           )}
 
-          {/* Zone 3: Focused Study Area (Line-by-Line Reading primary, Companion Posture beside/below) */}
-          <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-start">
+          {/* Zone 3: Focused Study Area (Compact Posture on top on Phone followed by Sentences; Side-by-Side on Desktop) */}
+          <div className="grid gap-3.5 sm:gap-5 lg:grid-cols-12 lg:items-start">
             <div
-              className={`space-y-4 ${
+              data-testid="step-sentences-section"
+              className={`order-2 space-y-3.5 sm:space-y-4 ${
                 groupedRecitations.length > 0
-                  ? 'order-1 lg:order-1 lg:col-span-7'
-                  : 'order-2 lg:order-2 lg:col-span-5'
+                  ? 'lg:order-1 lg:col-span-7'
+                  : 'lg:order-2 lg:col-span-5'
               }`}
             >
               {groupedRecitations.length === 0 ? (
@@ -568,10 +635,11 @@ export function SolatFlow({
             </div>
 
             <div
-              className={`space-y-2.5 lg:sticky lg:top-24 ${
+              data-testid="step-posture-section"
+              className={`order-1 space-y-2 lg:sticky lg:top-24 ${
                 groupedRecitations.length > 0
-                  ? 'order-2 lg:order-2 lg:col-span-5'
-                  : 'order-1 lg:order-1 lg:col-span-7'
+                  ? 'lg:order-2 lg:col-span-5'
+                  : 'lg:order-1 lg:col-span-7'
               }`}
             >
               {currentEntry.step.postureDiagram2D === 'tertib' ? (
@@ -648,7 +716,7 @@ export function SolatFlow({
                   ) : (
                     <Suspense
                       fallback={
-                        <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xs font-semibold text-slate-500">
+                        <div className="flex h-40 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xs font-semibold text-slate-500 sm:h-48 lg:h-64">
                           {language === 'bm'
                             ? 'Memuatkan Enjin Postur 3D...'
                             : 'Loading 3D Posture Engine...'}

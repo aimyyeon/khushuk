@@ -12,22 +12,6 @@
     overflow-anchor: none;
   }
 
-  html[data-text-size='sm'] {
-    font-size: 90%;
-  }
-
-  html[data-text-size='md'] {
-    font-size: 100%;
-  }
-
-  html[data-text-size='lg'] {
-    font-size: 115%;
-  }
-
-  html[data-text-size='xl'] {
-    font-size: 130%;
-  }
-
   body {
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;

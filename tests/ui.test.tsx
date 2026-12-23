@@ -243,57 +243,59 @@ describe('Phase 2 MVP Web App UI', () => {
     expect(screen.getByText(/2 \/ 7/i)).toBeInTheDocument();
   });
 
-  it('provides a persistent text size adjustment button on every page and persists selection', async () => {
+  it('provides a persistent percentage +/- text size control across every page and persists selection', async () => {
     const user = userEvent.setup();
     const db = makeTestDb();
     const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
 
     render(<App db={db} initialBundle={previewBundle} />);
 
-    // Default text size is md (100%)
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'md');
+    // Default text size is 100%
+    expect(document.documentElement).toHaveAttribute('data-text-size', '100');
+    expect(document.documentElement.style.fontSize).toBe('100%');
 
-    const getSizeButton = () => screen.getByRole('button', { name: /Laraskan saiz teks/i });
-    expect(getSizeButton()).toHaveTextContent('Aa');
+    const getControl = () => screen.getByTestId('text-size-control');
+    expect(getControl()).toHaveTextContent('100%');
 
-    // Open text size panel on Active Recall landing page and increase to Large (115%)
-    await user.click(getSizeButton());
-    const panel = screen.getByRole('region', { name: /Kawalan saiz teks/i });
-    await user.click(within(panel).getByRole('button', { name: /Besarkan saiz teks/i }));
+    // Click + directly (no S/M/L presets or popup panel required) -> 110% then 120%
+    await user.click(within(getControl()).getByRole('button', { name: /Besarkan saiz teks/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', '110');
+    expect(document.documentElement.style.fontSize).toBe('110%');
+    expect(getControl()).toHaveTextContent('110%');
 
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'lg');
-    expect(getSizeButton()).toHaveTextContent('115%');
+    await user.click(within(getControl()).getByRole('button', { name: /Besarkan saiz teks/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', '120');
+    expect(getControl()).toHaveTextContent('120%');
 
-    // Close with Escape
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('region', { name: /Kawalan saiz teks/i })).not.toBeInTheDocument();
-
-    // Navigate across every other page (Bookmarks and More) and verify the button remains present & active
+    // Navigate across every other page (More -> Recall & Matrix, Bookmarks) and verify +/- percentage control stays visible
     await user.click(screen.getByRole('button', { name: /^Lagi$/i }));
-    expect(getSizeButton()).toHaveTextContent('115%');
+    expect(getControl()).toHaveTextContent('120%');
+
+    await user.click(screen.getByRole('tab', { name: /Matriks Mazhab/i }));
+    expect(getControl()).toHaveTextContent('120%');
 
     await user.click(screen.getByRole('button', { name: /Tanda Buku/i }));
-    expect(getSizeButton()).toHaveTextContent('115%');
+    expect(getControl()).toHaveTextContent('120%');
 
-    // Adjust via preset buttons (XL -> S -> Reset to 100%)
-    await user.click(getSizeButton());
-    const panelOnBookmarks = screen.getByRole('region', { name: /Kawalan saiz teks/i });
-    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Sangat Besar \(130%\)/i }));
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'xl');
-    expect(getSizeButton()).toHaveTextContent('130%');
-    expect(within(panelOnBookmarks).getByRole('button', { name: /Besarkan saiz teks/i })).toBeDisabled();
+    // Decrease with - back to 110%, then click percentage badge to reset directly to 100%
+    await user.click(within(getControl()).getByRole('button', { name: /Kecilkan saiz teks/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', '110');
+    expect(getControl()).toHaveTextContent('110%');
 
-    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Kecil \(90%\)/i }));
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'sm');
-    expect(getSizeButton()).toHaveTextContent('90%');
-    expect(within(panelOnBookmarks).getByRole('button', { name: /Kecilkan saiz teks/i })).toBeDisabled();
+    await user.click(within(getControl()).getByRole('button', { name: /110%/i }));
+    expect(document.documentElement).toHaveAttribute('data-text-size', '100');
+    expect(document.documentElement.style.fontSize).toBe('100%');
+    expect(getControl()).toHaveTextContent('100%');
 
-    await user.click(within(panelOnBookmarks).getByRole('button', { name: /Set Semula \(100%\)/i }));
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'md');
-    expect(getSizeButton()).toHaveTextContent('Aa');
+    // Decrease down to minimum (70%) and verify - disables cleanly
+    for (let i = 0; i < 3; i += 1) {
+      await user.click(within(getControl()).getByRole('button', { name: /Kecilkan saiz teks/i }));
+    }
+    expect(document.documentElement).toHaveAttribute('data-text-size', '70');
+    expect(within(getControl()).getByRole('button', { name: /Kecilkan saiz teks/i })).toBeDisabled();
   });
 
-  it('shows target language on language toggle, scrolls to top on Next, and lets user skip directly to any prayer part', async () => {
+  it('shows prominent step & rakaah toggles, places compact posture visual above sentences on mobile, and scrolls to top on step change', async () => {
     const user = userEvent.setup();
     const db = makeTestDb();
     const previewBundle = parseAndValidateDatasetBundle(createStructuralPreviewDataset(), true);
@@ -310,6 +312,11 @@ describe('Phase 2 MVP Web App UI', () => {
 
       // Already on Solat Walkthrough as default home page
       await screen.findByRole('button', { name: /Solat Walkthrough/i });
+
+      // On phone (< lg), posture visual is ordered on top (order-1) followed by sentences (order-2)
+      expect(screen.getByTestId('step-posture-section')).toHaveClass('order-1');
+      expect(screen.getByTestId('step-sentences-section')).toHaveClass('order-2');
+
       scrollToSpy.mockClear();
 
       // Press Next Step -> advances step and scrolls back to top
@@ -324,15 +331,26 @@ describe('Phase 2 MVP Web App UI', () => {
       expect(await screen.findByText(/Step 3 \//i)).toBeInTheDocument();
       expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
 
-      // Skip directly to Rakaat 2 via R2 quick-jump pill
+      // Tap a direct step pill inside the current rakaah strip to jump back to step 1
+      const stepPills = screen.getByTestId('rakaat-step-pills');
+      await user.click(within(stepPills).getByRole('button', { name: /^1\./i }));
+      expect(await screen.findByText(/Step 1 \//i)).toBeInTheDocument();
+
+      // Skip directly to Rakaah 2 via prominent Rakaah 2 pill
       scrollToSpy.mockClear();
       const quickJump = screen.getByTestId('solat-quick-jump');
-      await user.click(within(quickJump).getByRole('button', { name: /^R2$/i }));
-      expect(await screen.findByText(/Rakaat 2 of 2/i)).toBeInTheDocument();
+      await user.click(within(quickJump).getByRole('button', { name: /^Rakaah 2$/i }));
+      expect(await screen.findByText(/Rakaah 2 of 2/i)).toBeInTheDocument();
       expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
 
-      // Also verify Recitation Simulator scrolls to top on Next Cue
+      // Verify Recitation Simulator also puts posture above sentences on mobile and has Rakaah skip
       await user.click(screen.getByRole('button', { name: /Recitation Simulator/i }));
+      expect(screen.getByTestId('simulator-posture-section')).toHaveClass('order-1');
+      expect(screen.getByTestId('simulator-sentences-section')).toHaveClass('order-2');
+      const simQuickJump = screen.getByTestId('simulator-quick-jump');
+      await user.click(within(simQuickJump).getByRole('button', { name: /^Rakaah 2$/i }));
+      expect(await screen.findByText(/Rak'ah 2\/2/i)).toBeInTheDocument();
+
       scrollToSpy.mockClear();
       await user.click(screen.getByRole('button', { name: /Next Cue/i }));
       expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
