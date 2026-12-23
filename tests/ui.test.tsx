@@ -50,6 +50,8 @@ describe('Phase 2 MVP Web App UI', () => {
 
     expect(screen.getByText(/Menunggu Set Data Terkawal/i)).toBeInTheDocument();
     expect(screen.getByText(/Rumi:\s*OFF/i)).toBeInTheDocument();
+    const logoImg = screen.getByRole('img', { name: /Khushuk logo/i });
+    expect(logoImg).toHaveAttribute('src', expect.stringContaining('khushuk-logo.jpeg'));
 
     await user.click(screen.getByRole('button', { name: /Muat Pratonton Struktur/i }));
     expect(screen.getByText(/Mod Pratonton Struktur Aktif/i)).toBeInTheDocument();

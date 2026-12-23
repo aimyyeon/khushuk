@@ -4,22 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0F766E" />
+    <link rel="icon" type="image/jpeg" href="./khushuk-logo.jpeg" />
+    <link rel="apple-touch-icon" href="./khushuk-logo.jpeg" />
     <title>Khushuk — Offline Ready</title>
     <style>
       * {
         box-sizing: border-box;
-      }
-      html[data-text-size='sm'] {
-        font-size: 90%;
-      }
-      html[data-text-size='md'] {
-        font-size: 100%;
-      }
-      html[data-text-size='lg'] {
-        font-size: 115%;
-      }
-      html[data-text-size='xl'] {
-        font-size: 130%;
       }
       body {
         margin: 0;
@@ -49,17 +39,55 @@
         justify-content: space-between;
         gap: 0.75rem;
       }
-      .text-size-btn {
-        margin-top: 0;
-        width: auto;
-        min-height: 36px;
+      .logo {
+        display: block;
+        width: 88px;
+        height: 88px;
+        margin: 1rem auto 0.25rem;
+        border-radius: 1.25rem;
+        border: 1px solid #e2e8f0;
+        object-fit: cover;
+        background: #f5f5f0;
+      }
+      .text-size-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
         background: #f1f5f9;
-        color: #0f172a;
         border: 1px solid #cbd5e1;
         border-radius: 0.75rem;
-        padding: 0.35rem 0.75rem;
+        padding: 0.15rem;
+      }
+      .text-size-step {
+        margin-top: 0;
+        width: 32px;
+        min-height: 32px;
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.55rem;
+        padding: 0;
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .text-size-step:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .text-size-pct {
+        margin-top: 0;
+        width: auto;
+        min-width: 3.1rem;
+        min-height: 32px;
+        background: transparent;
+        color: #0f172a;
+        border: 0;
+        border-radius: 0.5rem;
+        padding: 0 0.35rem;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 800;
         cursor: pointer;
         touch-action: manipulation;
       }
@@ -74,14 +102,14 @@
       }
       h1 {
         font-size: 1.3rem;
-        margin: 0.9rem 0 0.5rem;
+        margin: 0.75rem 0 0.5rem;
       }
       p {
         font-size: 0.92rem;
         line-height: 1.65;
         color: #475569;
       }
-      button {
+      .retry-btn {
         margin-top: 1.25rem;
         width: 100%;
         min-height: 48px;
@@ -95,7 +123,7 @@
         cursor: pointer;
         touch-action: manipulation;
       }
-      button:active {
+      .retry-btn:active {
         transform: scale(0.98);
       }
     </style>
@@ -104,56 +132,55 @@
     <main class="card">
       <div class="card-header">
         <span class="badge">Khushuk PWA • Offline Mode</span>
-        <button
-          id="text-size-toggle"
-          type="button"
-          class="text-size-btn"
-          aria-label="Laraskan saiz teks / Adjust text size"
-        >
-          Aa 100%
-        </button>
+        <div class="text-size-group" role="group" aria-label="Laraskan saiz teks / Adjust text size">
+          <button id="text-size-dec" type="button" class="text-size-step" aria-label="Decrease text size">-</button>
+          <button id="text-size-pct" type="button" class="text-size-pct" aria-label="Text size percentage">100%</button>
+          <button id="text-size-inc" type="button" class="text-size-step" aria-label="Increase text size">+</button>
+        </div>
       </div>
+      <img src="./khushuk-logo.jpeg" alt="Khushuk logo" class="logo" />
       <h1>Anda sedang berada di luar talian</h1>
       <p>
         Khushuk direka sebagai latihan pra-solat luar talian. Muat semula halaman apabila
         sambungan tersedia untuk menyegerakkan aset terkini.
       </p>
-      <button type="button" onclick="window.location.reload()">Muat Semula / Retry</button>
+      <button type="button" class="retry-btn" onclick="window.location.reload()">Muat Semula / Retry</button>
     </main>
     <script>
       (function () {
-        var presets = [
-          { id: 'sm', pct: 90 },
-          { id: 'md', pct: 100 },
-          { id: 'lg', pct: 115 },
-          { id: 'xl', pct: 130 },
-        ];
+        var MIN = 70, MAX = 150, STEP = 10, DEFAULT = 100;
+        var legacy = { sm: 90, md: 100, lg: 115, xl: 130 };
         var key = 'khushuk_text_size';
-        var btn = document.getElementById('text-size-toggle');
-        var current = 'md';
+        var dec = document.getElementById('text-size-dec');
+        var pctBtn = document.getElementById('text-size-pct');
+        var inc = document.getElementById('text-size-inc');
+        var current = DEFAULT;
         try {
           var saved = window.localStorage.getItem(key);
-          if (saved && presets.some(function (p) { return p.id === saved; })) {
-            current = saved;
+          if (saved) {
+            if (legacy[saved]) {
+              current = legacy[saved];
+            } else {
+              var n = Number(saved.replace(/%$/, ''));
+              if (Number.isFinite(n)) current = Math.min(MAX, Math.max(MIN, Math.round(n)));
+            }
           }
         } catch (e) {}
-        function apply(id) {
-          current = id;
-          document.documentElement.dataset.textSize = id;
-          var match = presets.find(function (p) { return p.id === id; }) || presets[1];
-          if (btn) btn.textContent = 'Aa ' + match.pct + '%';
+        function apply(val) {
+          current = Math.min(MAX, Math.max(MIN, Math.round(val)));
+          document.documentElement.dataset.textSize = String(current);
+          document.documentElement.style.fontSize = current + '%';
+          if (pctBtn) pctBtn.textContent = current + '%';
+          if (dec) dec.disabled = current <= MIN;
+          if (inc) inc.disabled = current >= MAX;
           try {
-            window.localStorage.setItem(key, id);
+            window.localStorage.setItem(key, String(current));
           } catch (e) {}
         }
         apply(current);
-        if (btn) {
-          btn.addEventListener('click', function () {
-            var idx = presets.findIndex(function (p) { return p.id === current; });
-            var next = presets[(idx + 1) % presets.length];
-            apply(next.id);
-          });
-        }
+        if (dec) dec.addEventListener('click', function () { apply(current - STEP); });
+        if (inc) inc.addEventListener('click', function () { apply(current + STEP); });
+        if (pctBtn) pctBtn.addEventListener('click', function () { apply(DEFAULT); });
       })();
     </script>
   </body>

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
-  BookOpenCheck,
   Bookmark,
   Brain,
   Compass,
@@ -80,6 +79,7 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
     scope: 'posture' | 'recitation';
   }>({ rule: null, scope: 'posture' });
   const settingsTouchedRef = useRef(false);
+  const settingsWriteSeqRef = useRef(0);
 
   useEffect(() => {
     const percentStr = String(settings.textSize);
@@ -123,10 +123,13 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
   const updateSettings = useCallback(
     async (patch: Partial<UserSettings>) => {
       settingsTouchedRef.current = true;
+      const writeSeq = ++settingsWriteSeqRef.current;
       setSettings((prev) => ({ ...prev, ...patch }));
       try {
         const next = await saveUserSettings(patch, db);
-        setSettings(next);
+        if (writeSeq === settingsWriteSeqRef.current) {
+          setSettings(next);
+        }
       } catch {
         // Keep optimistic UI state if persistence is interrupted during unmount
       }
@@ -260,9 +263,11 @@ export function App({ db = khushukDb, initialBundle }: AppProps) {
         <div className="relative mx-auto flex max-w-5xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
-                <BookOpenCheck className="h-4 w-4 sm:h-5 sm:w-5" />
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}khushuk-logo.jpeg`}
+                alt="Khushuk logo"
+                className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/80 bg-[#f5f5f0] object-cover shadow-sm sm:h-10 sm:w-10"
+              />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <h1 className="text-base font-extrabold tracking-tight text-slate-900">

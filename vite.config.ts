@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'offline.html', 'icons/khushuk-icon.svg'],
+      includeAssets: ['khushuk-logo.jpeg', 'offline.html'],
       manifest: {
         name: 'Khushuk — Interactive Solat Meaning & Fiqh Companion',
         short_name: 'Khushuk',
@@ -24,15 +24,15 @@ export default defineConfig({
         scope: basePath,
         icons: [
           {
-            src: 'icons/khushuk-icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
+            src: 'khushuk-logo.jpeg',
+            sizes: '2048x2048',
+            type: 'image/jpeg',
             purpose: 'any maskable',
           },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpeg,jpg,png,woff,woff2,json}'],
         runtimeCaching: [
           {
             // Lazy-cache verified human audio files per prayer sequence on demand
